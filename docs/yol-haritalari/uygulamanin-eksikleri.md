@@ -10,8 +10,8 @@ Boy: **küçük** bir iki dosya, **orta** yeni bir parça ya da tablo, **büyük
 ### A1 Gerçek tarayıcıda test
 
 Bugünkü testler jsdom'da çalışır: kuralları, formları ve ekran okuyucu adlarını sınar ama ekrana çizmez.
-Sürükleme, fotoğraf kırpma, çizim, PDF, yazdırma, ses, tuvale çizilen oyunlar, satrancın ayrı iş parçacığı ve
-koyu tema gerçek bir tarayıcıda sınanmadı.
+Sürükleme, fotoğraf kırpma, çizim, PDF, yazdırma, ses ve satrancın ayrı iş parçacığı gerçek bir tarayıcıda
+sınanmadı. Görünüm ve koyu tema Chrome'da bir kez gözden geçirildi; kendiliğinden yinelenen bir denetimi yoktur.
 
 - **Adımlar:**
   1. `@playwright/test` (1.66.1); Chromium, Firefox ve WebKit, bir masaüstü ve bir telefon boyu.
@@ -20,8 +20,8 @@ koyu tema gerçek bir tarayıcıda sınanmadı.
      davulun ve piyanonun sesi, görsel şakada yazı sürükleme.
   3. `@axe-core/playwright` (4.14.1) ile her sayfada karşıtlık denetimi, açık ve koyu temada.
   4. Ekran görüntüsü karşılaştırması yalnız birkaç sayfada; yazı tipi farkları yüzünden tek işletim sisteminde.
-  5. [Ekran görüntüleri](../ekran-goruntuleri/README.md) `page.screenshot()` ile yeniden alınır; bugünküler
-     jsdom çıktısından çizildi, tarayıcıdan değil.
+  5. [Ekran görüntüleri](../ekran-goruntuleri/README.md) `page.screenshot()` ile, tek komutla alınır; bugünküler
+     Chrome'dan alındı ama onları üreten betik depoda değil.
 - **Seçim:** Vitest'in tarayıcı kipi bileşen denemesi için iyidir, mevcut testlere daha yakındır. Uçtan uca
   akış, çok sekme ve yazdırma için Playwright daha uygundur.
 - **Boy:** orta. **Bitti:** `npm run test:e2e` üç tarayıcıda geçiyor.
