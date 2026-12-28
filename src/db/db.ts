@@ -22,15 +22,32 @@ import type {
   Habit,
   HabitLog,
   Note,
+  Play,
+  Program,
+  Quiz,
   Rate,
+  Recipe,
   Review,
+  Story,
+  StorySave,
   Task,
+  Workout,
 } from './schema';
 
 /** CV, kartvizit, sayaç gibi listesi olmayan kayıtların satırı. */
 interface StoredDocument {
   key: DocumentKey;
   value: Documents[DocumentKey];
+}
+
+/**
+ * Dış servisten gelen son yanıt. Kullanıcının kaydı değildir, yeniden indirilebilir; bu yüzden
+ * yedeğe girmez (backup.ts). `value`yu okuyan, kendi şemasıyla denetler.
+ */
+export interface CachedResponse {
+  key: string;
+  value: unknown;
+  fetchedAt: number;
 }
 
 class AjandaDatabase extends Dexie {
@@ -50,6 +67,14 @@ class AjandaDatabase extends Dexie {
   declare reviews: EntityTable<Review, 'id'>;
   declare applications: EntityTable<Application, 'id'>;
   declare focusSessions: EntityTable<FocusSession, 'id'>;
+  declare recipes: EntityTable<Recipe, 'id'>;
+  declare programs: EntityTable<Program, 'id'>;
+  declare workouts: EntityTable<Workout, 'id'>;
+  declare plays: EntityTable<Play, 'id'>;
+  declare quizzes: EntityTable<Quiz, 'id'>;
+  declare stories: EntityTable<Story, 'id'>;
+  declare storySaves: EntityTable<StorySave, 'storyId'>;
+  declare remoteCache: EntityTable<CachedResponse, 'key'>;
   declare documents: Table<StoredDocument, DocumentKey>;
 
   constructor() {
@@ -75,6 +100,26 @@ class AjandaDatabase extends Dexie {
       focusSessions: 'id, day, taskId',
       documents: 'key',
     });
+    // Yaşam ve Mola bölümleri. Yalnız yeni tablolar yazılır, öbürleri olduğu gibi kalır.
+    this.version(2)
+      .stores({
+        recipes: 'id, title',
+        programs: 'id, order',
+        workouts: 'id, day, programId',
+        plays: 'id, game, day',
+        quizzes: 'id, updatedAt',
+        stories: 'id, updatedAt',
+        storySaves: 'storyId',
+        remoteCache: 'key',
+      })
+      .upgrade((transaction) =>
+        transaction
+          .table<Application>('applications')
+          .toCollection()
+          .modify((application) => {
+            application.email ??= '';
+          }),
+      );
   }
 }
 
@@ -111,6 +156,12 @@ export const emptyDocuments: Documents = {
     taskId: null,
     minutes: { focus: 25, short: 5, long: 15 },
   },
+  services: { weather: false, github: false, cats: false, jokes: false },
+  weatherPlace: null,
+  chess: { moves: [], side: 'w', level: 'easy' },
+  blackjack: { chips: 100 },
+  drums: { bpm: 96, steps: {} },
+  piano: { notes: [] },
 };
 
 /**

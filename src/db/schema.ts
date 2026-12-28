@@ -131,6 +131,8 @@ export const applicationSchema = z.object({
   stage: z.enum(stages),
   order,
   url: z.string(),
+  /** “Şirkete yaz” penceresinde kullanılan adres. Sonradan eklendi; eski yedekte yoktur. */
+  email: z.string().default(''),
   /** İlanın metni. */
   ad: z.string(),
   notes: z.string(),
@@ -145,6 +147,150 @@ export const focusSessionSchema = z.object({
   day,
   startedAt: z.number(),
   minutes: z.number(),
+});
+
+/** Tarif. Adımlar düz metin değil listedir: pişirirken tek tek gösterilir. */
+export const recipeSchema = z.object({
+  id,
+  title: z.string(),
+  /** Miktarların yazıldığı kişi sayısı; ekranda başka sayıya göre ölçeklenir. */
+  servings: z.number().int().positive(),
+  minutes: z.number().int().nonnegative().nullable(),
+  ingredients: z.array(
+    z.object({
+      id,
+      /** “Göz kararı” malzemede `null`. */
+      amount: z.number().positive().nullable(),
+      unit: z.string(),
+      name: z.string(),
+    }),
+  ),
+  steps: z.array(z.object({ id, text: z.string() })),
+  notes: z.string(),
+  createdAt: z.number(),
+});
+
+/** Antrenman programı: hangi hareket, kaç set, kaç tekrar, arada kaç saniye. */
+export const programSchema = z.object({
+  id,
+  title: z.string(),
+  order,
+  exercises: z.array(
+    z.object({
+      id,
+      name: z.string(),
+      sets: z.number().int().positive(),
+      reps: z.number().int().positive(),
+      /** Setler arası dinlenme, saniye. */
+      rest: z.number().int().nonnegative(),
+    }),
+  ),
+});
+/** Yapılmış ya da süren antrenman. Adları kendinde taşır: program sonradan değişse de okunur. */
+export const workoutSchema = z.object({
+  id,
+  programId: id,
+  title: z.string(),
+  day,
+  startedAt: z.number(),
+  finishedAt: z.number().nullable(),
+  sets: z.array(
+    z.object({
+      id,
+      exerciseId: id,
+      exercise: z.string(),
+      /** Kilogram; vücut ağırlığıyla yapılıyorsa `null`. */
+      weight: z.number().nonnegative().nullable(),
+      reps: z.number().int().nonnegative(),
+      done: z.boolean(),
+    }),
+  ),
+});
+
+/** Sonucu tutulan oyunlar. */
+export const games = [
+  'chess',
+  'ticTacToe',
+  'rockPaperScissors',
+  'color',
+  'blackjack',
+  'dino',
+  'typing',
+] as const;
+/** Bitmiş bir oyun. Kazananı olmayan oyunda `outcome`, puanı olmayanda `score` boştur. */
+export const playSchema = z.object({
+  id,
+  game: z.enum(games),
+  day,
+  playedAt: z.number(),
+  outcome: z.enum(['win', 'loss', 'draw']).nullable(),
+  score: z.number().nullable(),
+  /** Zorluk gibi kısa ek bilgi. */
+  detail: z.string(),
+});
+
+/** Kullanıcının yazdığı “hangisisin” testi. */
+export const quizSchema = z.object({
+  id,
+  title: z.string(),
+  intro: z.string(),
+  results: z.array(z.object({ id, title: z.string(), text: z.string() })),
+  questions: z.array(
+    z.object({
+      id,
+      text: z.string(),
+      options: z.array(
+        z.object({
+          id,
+          text: z.string(),
+          /** Sonucun kimliğinden, bu seçeneğin ona verdiği puana. Sıfır puan yazılmaz. */
+          points: z.record(z.string(), z.number()),
+        }),
+      ),
+    }),
+  ),
+  updatedAt: z.number(),
+});
+
+/**
+ * Seçimli hikâye. Seçeneği olmayan sahne sondur. Koşullar yalnız işaretlerle kurulur: bir seçenek
+ * işaret verir (`gives`), işaret ister (`needs`) ya da işaret varken gizlenir (`lacks`); boş metin
+ * “koşul yok” demektir.
+ */
+export const storySchema = z.object({
+  id,
+  title: z.string(),
+  intro: z.string(),
+  /** İlk sahnenin kimliği. */
+  startId: z.string(),
+  scenes: z.array(
+    z.object({
+      id,
+      title: z.string(),
+      text: z.string(),
+      choices: z.array(
+        z.object({
+          id,
+          text: z.string(),
+          /** Gidilen sahne; henüz seçilmediyse boş. */
+          to: z.string(),
+          gives: z.string(),
+          needs: z.string(),
+          lacks: z.string(),
+        }),
+      ),
+    }),
+  ),
+  updatedAt: z.number(),
+});
+/** Hikâyede kalınan yer. Hazır macera da burada, kendi sabit kimliğiyle durur. */
+export const storySaveSchema = z.object({
+  storyId: id,
+  sceneId: z.string(),
+  flags: z.array(z.string()),
+  /** Geçilen sahneler, sırayla; ilki başlangıçtır. */
+  path: z.array(z.string()),
+  updatedAt: z.number(),
 });
 
 const cvItem = z.object({
@@ -217,6 +363,42 @@ export const timerSchema = z.object({
   minutes: z.object({ focus: z.number(), short: z.number(), long: z.number() }),
 });
 
+/** Dış servislerin izinleri. Hepsi kapalı başlar; açılmadan hiçbirine istek gitmez. */
+export const servicesSchema = z.object({
+  weather: z.boolean(),
+  github: z.boolean(),
+  cats: z.boolean(),
+  jokes: z.boolean(),
+});
+/** Hava durumunun yeri; seçilmediyse `null`. */
+export const weatherPlaceSchema = z
+  .object({
+    name: z.string(),
+    region: z.string(),
+    latitude: z.number(),
+    longitude: z.number(),
+  })
+  .nullable();
+
+/** Süren satranç oyunu. Taşların yeri saklanmaz, hamleler baştan oynanarak bulunur. */
+export const chessSchema = z.object({
+  /** Hamleler, kısa cebirsel yazımla (SAN). */
+  moves: z.array(z.string()),
+  side: z.enum(['w', 'b']),
+  level: z.enum(['easy', 'medium', 'hard']),
+});
+/** Yirmi bir. Fiş yalnız puandır, parayla ilgisi yoktur. */
+export const blackjackSchema = z.object({ chips: z.number().int().nonnegative() });
+/** Davul kalıbı: sesin adından on altı adıma. */
+export const drumsSchema = z.object({
+  bpm: z.number(),
+  steps: z.record(z.string(), z.array(z.boolean())),
+});
+/** Piyanoda son kaydedilen çalış; `at` ve `length` saniye. */
+export const pianoSchema = z.object({
+  notes: z.array(z.object({ note: z.string(), at: z.number(), length: z.number() })),
+});
+
 /**
  * Listesi olmayan, tek kopya duran kayıtlar. Hepsi `documents` tablosunda, buradaki adıyla
  * saklanır; ilk hâlleri db.ts'deki `emptyDocuments`tedir. `photo` bir data URL'dir, fotoğraf yoksa
@@ -230,6 +412,12 @@ export const documentSchemas = {
   bill: billSchema,
   savings: savingsSchema,
   timer: timerSchema,
+  services: servicesSchema,
+  weatherPlace: weatherPlaceSchema,
+  chess: chessSchema,
+  blackjack: blackjackSchema,
+  drums: drumsSchema,
+  piano: pianoSchema,
 };
 
 export type Documents = {
@@ -254,9 +442,25 @@ export type Review = z.infer<typeof reviewSchema>;
 export type Stage = (typeof stages)[number];
 export type Application = z.infer<typeof applicationSchema>;
 export type FocusSession = z.infer<typeof focusSessionSchema>;
+export type Recipe = z.infer<typeof recipeSchema>;
+export type Ingredient = Recipe['ingredients'][number];
+export type Program = z.infer<typeof programSchema>;
+export type Exercise = Program['exercises'][number];
+export type Workout = z.infer<typeof workoutSchema>;
+export type WorkoutSet = Workout['sets'][number];
+export type Game = (typeof games)[number];
+export type Play = z.infer<typeof playSchema>;
+export type Quiz = z.infer<typeof quizSchema>;
+export type Story = z.infer<typeof storySchema>;
+export type Scene = Story['scenes'][number];
+export type Choice = Scene['choices'][number];
+export type StorySave = z.infer<typeof storySaveSchema>;
 export type Cv = Documents['cv'];
 export type CvItem = Cv['experience'][number];
 export type BusinessCard = Documents['businessCard'];
 export type Bill = Documents['bill'];
 export type Savings = Documents['savings'];
 export type Timer = Documents['timer'];
+export type Services = Documents['services'];
+export type ServiceName = keyof Services;
+export type WeatherPlace = NonNullable<Documents['weatherPlace']>;

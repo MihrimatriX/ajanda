@@ -1,8 +1,8 @@
 /**
- * Görünüm tercihleri: tema ve kapak rengi. Bunlar localStorage'da durur, kayıtlar IndexedDB'de.
+ * Cihaz tercihleri: tema, kapak rengi, oyun sesi. Bunlar localStorage'da durur, kayıtlar IndexedDB'de.
  * Neden: görünüm ilk boyamadan önce, eşzamanlı okunmalı; yoksa sayfa bir an yanlış renkte görünür.
  *
- * Aynı anahtarı ve alan adlarını index.html'deki betik de okur; birini değiştiren öbürünü de
+ * Tema ve kapağı, aynı anahtar ve alan adlarıyla index.html'deki betik de okur; birini değiştiren öbürünü de
  * değiştirmelidir.
  *
  * Değer modülde durur, bileşenler `useSyncExternalStore` ile dinler: Context sağlayıcısı gerekmez,
@@ -18,6 +18,8 @@ const schema = z.object({
     .string()
     .regex(/^#[\da-f]{6}$/i)
     .catch('#1d4d3f'),
+  /** Mola'daki oyunların sesi; davul, piyano ve odak zili buna bakmaz. */
+  sound: z.boolean().catch(true),
 });
 
 export type Preferences = z.infer<typeof schema>;

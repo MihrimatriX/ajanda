@@ -12,6 +12,7 @@ import { ageOn, formatDay, parseTurkishDate, type DayKey } from '@/lib/dates';
 import { clamp, formatNumber, parseNumber } from '@/lib/numbers';
 import { fold, matches } from '@/lib/text';
 import { convert } from '../money/rates';
+import { playGroups } from '../play/play-list';
 import { calculate } from './calculate';
 import {
   makePassphrase,
@@ -45,6 +46,11 @@ const pages = [
   { to: '/kariyer/fotograf', label: 'Fotoğraf' },
   { to: '/kariyer/kartvizit', label: 'Kartvizit ve karekod' },
   { to: '/kariyer/imza', label: 'İmza' },
+  { to: '/kariyer/github', label: 'GitHub profili' },
+  { to: '/yasam', label: 'Tarifler' },
+  { to: '/yasam/antrenman', label: 'Antrenman' },
+  { to: '/yasam/hava', label: 'Hava durumu' },
+  ...playGroups.flatMap(({ items }) => items),
   ...utilities,
 ];
 

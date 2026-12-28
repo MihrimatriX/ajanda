@@ -11,6 +11,7 @@ const items = [
   { to: '/kariyer/fotograf', label: 'Fotoğraf' },
   { to: '/kariyer/kartvizit', label: 'Kartvizit' },
   { to: '/kariyer/imza', label: 'İmza' },
+  { to: '/kariyer/github', label: 'GitHub' },
 ];
 
 export function CareerLayout() {

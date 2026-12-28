@@ -14,6 +14,7 @@ const application: Application = {
   stage: 'wish',
   order: 0,
   url: '',
+  email: '',
   ad: '',
   notes: '',
   appliedOn: null,

@@ -1,0 +1,53 @@
+.help {
+  margin-top: var(--s6);
+  border-top: 1px solid var(--line);
+  max-width: 65ch;
+}
+
+.help summary {
+  padding: var(--s3) 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.keys {
+  display: grid;
+  gap: var(--s2);
+}
+
+.keys > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: baseline;
+}
+
+.keys kbd {
+  font-family: inherit;
+  font-weight: 650;
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.score dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s6);
+}
+
+.score dl > div {
+  display: grid;
+  gap: var(--s1);
+}
+
+.score dd {
+  font-size: 1.75rem;
+}

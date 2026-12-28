@@ -21,6 +21,8 @@ const contentTables = () => [
   db.goals,
   db.habits,
   db.countdowns,
+  db.recipes,
+  db.programs,
 ];
 
 /** Ajandada ne var: hiç kayıt yok, örnekler duruyor ya da yalnız kullanıcının kayıtları. */

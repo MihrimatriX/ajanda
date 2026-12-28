@@ -22,14 +22,22 @@ import {
   habitLogSchema,
   habitSchema,
   noteSchema,
+  playSchema,
+  programSchema,
+  quizSchema,
   rateSchema,
+  recipeSchema,
   reviewSchema,
+  storySaveSchema,
+  storySchema,
   taskSchema,
+  workoutSchema,
 } from './schema';
 
 /**
  * Yedeğe giren tablolar. db.ts'ye eklenen tablo buraya da eklenmelidir: yoksa yedekte eksik kalır,
- * `restoreBackup` ise onu yine de boşaltır.
+ * `restoreBackup` ise onu yine de boşaltır. Tek istisna `remoteCache`tir: dış servislerin yanıtı
+ * kullanıcının kaydı değildir, yeniden indirilir.
  */
 const tableSchemas = {
   tasks: z.array(taskSchema),
@@ -47,6 +55,14 @@ const tableSchemas = {
   reviews: z.array(reviewSchema),
   applications: z.array(applicationSchema),
   focusSessions: z.array(focusSessionSchema),
+  // Sonradan eklenen tablolar. `default`: onlardan önce alınmış yedek de yüklenebilsin.
+  recipes: z.array(recipeSchema).default([]),
+  programs: z.array(programSchema).default([]),
+  workouts: z.array(workoutSchema).default([]),
+  plays: z.array(playSchema).default([]),
+  quizzes: z.array(quizSchema).default([]),
+  stories: z.array(storySchema).default([]),
+  storySaves: z.array(storySaveSchema).default([]),
 };
 
 const backupSchema = z.object({
