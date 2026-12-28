@@ -1,0 +1,192 @@
+/* Okuma ve düzenleme ekranlarının ortak dosyası; pişirme ekranınınki cook-view.module.css. */
+/* Izgara değil: ızgarada yapışkan öğe kendi satırından çıkamaz, `.editing` hiç yapışmazdı. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: calc(var(--s3) * -1);
+}
+
+/* Uzun formun neresinde olunursa olunsun “Bitti” görünür. */
+.editing {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-inline-end: 0;
+  padding-block: var(--s2);
+  background: var(--paper);
+}
+
+.title {
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4) var(--s6);
+}
+
+.facts :global(.numeral) {
+  font-size: 2.75rem;
+  color: var(--accent);
+}
+
+.servings {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.servings button {
+  width: 3rem;
+  min-height: 3rem;
+}
+
+/* İki haneye geçince “+” düğmesi parmağın altından kaymasın. */
+.servings output {
+  min-width: 6.25rem;
+  text-align: center;
+}
+
+.start {
+  align-self: start;
+  min-height: 3.25rem;
+  padding-inline: var(--s5);
+  font-size: var(--text-l);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--s6) var(--s7);
+  margin-top: var(--s3);
+}
+
+.ingredients li {
+  border-top: 1px solid var(--line);
+}
+
+.ingredients label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+  min-height: 3rem;
+  padding-block: var(--s2);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.ingredients input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.ingredients input:checked + span {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.shopping {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--s3);
+  padding-block: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.steps li > :first-child {
+  font-size: 2.25rem;
+  color: var(--accent);
+}
+
+.steps p {
+  max-width: 60ch;
+}
+
+.steps p,
+.notes {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Düzenleme. */
+.basics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem 7rem;
+  gap: var(--s3);
+}
+
+.row {
+  display: grid;
+  align-items: start;
+  gap: var(--s2);
+  padding-block: var(--s2);
+  border-top: 1px solid var(--line);
+}
+
+.ingredient {
+  grid-template-columns: 5rem minmax(0, 2fr) minmax(0, 3fr) auto;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bottom {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 52rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Telefonda malzeme iki satıra iner; ad bütün genişliği alır. */
+@media (max-width: 34rem) {
+  .start {
+    align-self: stretch;
+  }
+
+  .basics {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .basics > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ingredient {
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+  }
+
+  .ingredient > :nth-child(4) {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .ingredient > button {
+    grid-area: 1 / 3;
+  }
+}

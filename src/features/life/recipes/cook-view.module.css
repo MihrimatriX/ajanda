@@ -1,0 +1,89 @@
+/* Izgara değil: ızgarada yapışkan öğe kendi satırından çıkamaz, `.dock` hiç yapışmazdı. */
+.cook {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  max-width: 46rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-inline-end: calc(var(--s3) * -1);
+}
+
+.head h2 {
+  overflow-wrap: anywhere;
+}
+
+.head h2:focus {
+  outline: none;
+}
+
+/* Kısa adımda da uzun adımda da altındakiler aynı yerde başlasın. */
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s4);
+  min-height: 16rem;
+  padding-top: var(--s4);
+  border-top: 2px solid var(--ink);
+}
+
+.position {
+  font-size: var(--text-l);
+}
+
+.position > :global(.numeral) {
+  font-size: 4.5rem;
+  color: var(--accent);
+}
+
+/* Tezgâhtan, kol boyu uzaktan okunur. */
+.text {
+  font-size: clamp(1.5rem, 6vw, 2.125rem);
+  font-weight: 550;
+  line-height: 1.35;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.large {
+  min-height: 3.25rem;
+}
+
+.ingredients {
+  border-block: 1px solid var(--line);
+}
+
+.ingredients summary {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Düğmeler adımdan adıma yer değiştirmez; başparmak bakmadan bulur. */
+.dock {
+  position: sticky;
+  bottom: var(--nav-height, 0px);
+  z-index: 2;
+  background: var(--paper);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--s2);
+  padding-block: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.buttons > * {
+  min-height: 3.75rem;
+  font-size: var(--text-l);
+}
