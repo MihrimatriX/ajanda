@@ -28,12 +28,16 @@ const contentLook = cn(
 /**
  * Kapanınca odağı pencereyi açan öğeye verir. Radix bunu yalnız kendi `Trigger`ı varsa yapar; burada
  * pencereyi açan düğme üst bileşenin herhangi bir yerindedir.
+ *
+ * Bu, pencere söküldükten bir an sonra çalışır. Kapatan iş odağı bu arada başka yere verdiyse (emoji
+ * seçilince nota) oraya dokunulmaz; sahipsiz odak `body`dedir.
  */
 function useReturnFocus() {
   const [opener] = useState(() => document.activeElement);
   return (event: Event) => {
     event.preventDefault();
-    if (opener instanceof HTMLElement) opener.focus();
+    const taken = document.activeElement !== null && document.activeElement !== document.body;
+    if (!taken && opener instanceof HTMLElement) opener.focus();
   };
 }
 
