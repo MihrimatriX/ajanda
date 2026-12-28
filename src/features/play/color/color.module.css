@@ -1,0 +1,194 @@
+/* Boya kataloğu gibi: düz renk blokları, altında kodu. Bloğun rengi içeriktir, temaya uymaz. */
+.game,
+.question,
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  align-content: start;
+}
+
+.game {
+  max-width: 42rem;
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  max-width: 34rem;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Odak buraya yalnız ekran okuyucu için kodla gelir; basılacak bir şey olmadığından halka yok. */
+.question h2:focus,
+.result:focus {
+  outline: none;
+}
+
+.code {
+  display: block;
+  margin-top: var(--s3);
+  font-size: clamp(3.25rem, 15vw, 5.5rem);
+}
+
+.asked {
+  height: clamp(7rem, 30vw, 11rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4) var(--s3);
+}
+
+.swatches button,
+.codes button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.question [aria-disabled='true'] {
+  cursor: default;
+}
+
+.swatches button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+  align-content: start;
+}
+
+.swatches .swatch {
+  height: clamp(4.5rem, 20vw, 8rem);
+}
+
+.swatch,
+.chip {
+  display: block;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.swatches button[aria-disabled='false']:hover .swatch {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Doğru blok kalın çerçeve alır; “Doğrusu” yazısıyla birlikte, renge güvenmeden ayrılır. */
+.swatches [data-state='right'] .swatch {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.label {
+  display: grid;
+  gap: var(--s1);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatches .label {
+  font-size: var(--text-s);
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--text-s);
+}
+
+.codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+  gap: var(--s2);
+}
+
+.codes button {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 3.5rem;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.codes button[aria-disabled='false']:hover {
+  background: var(--paper-sunk);
+}
+
+.codes [data-state='right'] {
+  outline: 2px solid var(--ink);
+}
+
+.codes .swatch {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.codes .label {
+  gap: 0;
+}
+
+/* Boşken de düğme kadar yer tutar; cevap verilince sayfa zıplamaz. */
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: var(--control);
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s3);
+}
+
+.result > :first-child {
+  font-size: clamp(5rem, 18vw, 8rem);
+  color: var(--accent);
+}
+
+.missed li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.missed li > div {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.missed li > div > :last-child {
+  display: grid;
+  min-width: 0;
+}
+
+.chip {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}

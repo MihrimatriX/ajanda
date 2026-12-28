@@ -1,0 +1,174 @@
+/* Kâğıda kalemle çizilmiş XOX: ince çizgiler, mürekkeple X, kapak rengiyle O. */
+.table {
+  display: grid;
+  grid-template:
+    'board state' auto
+    'board controls' 1fr / minmax(0, 8fr) minmax(0, 7fr);
+  gap: var(--s4) var(--s7);
+  max-width: 54rem;
+}
+
+.state {
+  grid-area: state;
+  font-size: var(--text-xl);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.controls {
+  grid-area: controls;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s5);
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.level {
+  display: grid;
+  gap: var(--s1);
+}
+
+.board {
+  grid-area: board;
+  position: relative;
+  width: 100%;
+  max-width: 27rem;
+  aspect-ratio: 1;
+}
+
+.rules,
+.win {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.rules {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+}
+
+/* Satırlar yalnız okuyucu için vardır, yerleşime karışmaz. */
+.cells [role='row'] {
+  display: contents;
+}
+
+.cells [role='gridcell'] {
+  display: grid;
+  padding: 3%;
+}
+
+.cells button {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cells button[aria-disabled='true'] {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .cells button[aria-disabled='false']:hover {
+    background: var(--paper-sunk);
+  }
+}
+
+.cells svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.cells svg[data-mark='O'] {
+  stroke: var(--accent);
+}
+
+/* Biten oyunda kazanan çizgi öne çıksın. */
+.board[data-over='true'] .cells svg {
+  opacity: 0.55;
+  transition: opacity 200ms 400ms;
+}
+
+.win {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+/* Kalem izi: çizgi başından sonuna doğru uzar. */
+.cells path,
+.win path {
+  stroke-dasharray: 1;
+  animation: draw 180ms ease-out both;
+}
+
+.cells path + path {
+  animation-delay: 130ms;
+}
+
+.cells svg[data-late='true'] path {
+  animation-delay: 380ms;
+}
+
+.win path {
+  animation-duration: 260ms;
+  animation-delay: 620ms;
+}
+
+/* Yuvarlak uçlu çizginin boyu sıfırken de noktası görünür; başlayana kadar gizlenir. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cells path,
+  .win path {
+    animation-delay: 0ms !important;
+  }
+
+  .board[data-over='true'] .cells svg {
+    transition-delay: 0ms;
+  }
+}
+
+@media (max-width: 52rem) {
+  .table {
+    grid-template: 'state' auto 'board' auto 'controls' auto / minmax(0, 27rem);
+  }
+}
