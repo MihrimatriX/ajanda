@@ -1,0 +1,57 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: var(--s6) var(--s7);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s3);
+  max-width: 34rem;
+}
+
+.names {
+  font-size: var(--text-l);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.score {
+  font-size: clamp(7rem, 22vw, 13rem);
+  color: var(--accent);
+}
+
+/* Cetvel: on aralık, üstünde sonucun yeri. */
+.ruler {
+  position: relative;
+  height: 1.25rem;
+  margin-block: var(--s2);
+  border-bottom: 1px solid var(--line-strong);
+  background: repeating-linear-gradient(
+      to right,
+      var(--line-strong) 0 1px,
+      transparent 1px calc((100% - 1px) / 10)
+    )
+    bottom / 100% 0.5rem no-repeat;
+}
+
+.ruler span {
+  position: absolute;
+  inset-block: 0;
+  width: 5px;
+  background: var(--accent);
+  translate: -50% 0;
+  transition: inset-inline-start 400ms var(--ease);
+}
+
+.comment {
+  font-size: var(--text-l);
+}
+
+@media (max-width: 52rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
