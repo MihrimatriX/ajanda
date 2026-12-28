@@ -24,7 +24,7 @@ jobs:
       # Biri kırılınca öbürü de bitsin: sorun kodda mı, Node sürümünde mi belli olur.
       fail-fast: false
       matrix:
-        # Desteklenen en eski sürüm ve yayının derlendiği sürüm.
+        # Desteklenen en eski sürüm ve yayının derlendiği sürüm. main kuralı bu adları bekler (docs/test.md).
         node: [22, 26]
     steps:
       - uses: actions/checkout@v7
