@@ -6,10 +6,10 @@ import { Outlet } from 'react-router';
 import { Page, SubNav } from '@/ui/page';
 
 const items = [
-  { to: '/yasam', label: 'Tarifler', end: true },
+  { to: '/yasam', label: 'Tarifler' },
   { to: '/yasam/antrenman', label: 'Antrenman' },
   { to: '/yasam/hava', label: 'Hava' },
-];
+] as const;
 
 export function LifeLayout() {
   return (

@@ -90,6 +90,10 @@ describe.each([
       expect(screen.queryByRole('heading', { name: 'Bir şey ters gitti' })).not.toBeInTheDocument();
       expect(await accessibilityProblems()).toEqual([]);
       expect(error).not.toHaveBeenCalled();
+      // Alt sekmesi olan bölümlerde, ayrıntı sayfaları da içinde, hep tek sekme işaretlidir.
+      const tabs = screen.queryAllByRole('navigation', { name: /bölümleri$/ });
+      const open = tabs.map((nav) => nav.querySelectorAll('[aria-current="page"]').length);
+      expect(open).toEqual(tabs.map(() => 1));
     },
   );
 });

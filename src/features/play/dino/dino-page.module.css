@@ -5,7 +5,7 @@
   max-width: 60rem;
 }
 
-.points .numeral {
+.points :global(.numeral) {
   font-size: 3rem;
 }
 

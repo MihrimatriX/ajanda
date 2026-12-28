@@ -3,8 +3,10 @@
  * ile başlar; `h1` ile sekme başlığı böylece aynı yerden gelir ve birbirinden ayrılmaz.
  */
 import { useId, type ReactNode } from 'react';
-import { NavLink } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import styles from './page.module.css';
+
+type NavItem = { to: string; label: string };
 
 /**
  * Sayfa başlığı. `<title>` React 19'da bileşenin içinden belgeye taşınır. Metin şablonla tek parça
@@ -35,21 +37,26 @@ export function Page({
 }
 
 /**
- * Bölümün alt sayfaları (Para, Kariyer). Açık olanı `NavLink`in verdiği `aria-current` belirler.
+ * Bölümün alt sayfaları (Para, Kariyer, Yaşam). Listenin ilk öğesi bölümün giriş sayfasıdır; onun
+ * ayrıntı sayfaları (`/yasam/tarif/…`) kendi adresinin altında durmadığı için başka sekmeye uymayan
+ * her adreste o işaretlenir. Böylece hiçbir sayfada sekmeler sahipsiz kalmaz.
  */
 export function SubNav({
   label,
   items,
 }: {
   label: string;
-  items: readonly { to: string; label: string; end?: boolean }[];
+  items: readonly [NavItem, ...NavItem[]];
 }) {
+  const { pathname } = useLocation();
+  const [first, ...rest] = items;
+  const current = rest.find(({ to }) => pathname === to || pathname.startsWith(`${to}/`)) ?? first;
   return (
     <nav aria-label={label} className={styles.subnav}>
       {items.map((item) => (
-        <NavLink key={item.to} to={item.to} end={item.end ?? false}>
+        <Link key={item.to} to={item.to} aria-current={item.to === current.to ? 'page' : undefined}>
           {item.label}
-        </NavLink>
+        </Link>
       ))}
     </nav>
   );

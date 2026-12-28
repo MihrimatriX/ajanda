@@ -7,11 +7,11 @@ import { Page, SubNav } from '@/ui/page';
 
 const items = [
   // `end` olmazsa “Bu ay” alt sayfalarda da seçili görünür, çünkü hepsi `/para` ile başlar.
-  { to: '/para', label: 'Bu ay', end: true },
+  { to: '/para', label: 'Bu ay' },
   { to: '/para/birikim', label: 'Birikim' },
   { to: '/para/bolusme', label: 'Bölüşme' },
   { to: '/para/kur', label: 'Kur' },
-];
+] as const;
 
 export function MoneyLayout() {
   return (
