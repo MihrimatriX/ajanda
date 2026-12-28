@@ -3,10 +3,11 @@
  * Rakibin hamlesi düğmeye basınca, yalnız önceki hamlelerine bakılarak seçilir; Tahminci o anki
  * seçimini göremez.
  */
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useState } from 'react';
 import { GamePage, Keys, Score } from '@/features/play/game-page';
 import { addPlay } from '@/features/play/plays';
 import { useSound } from '@/features/play/use-sound';
+import { usePageKeys } from '@/lib/keys';
 import { lower } from '@/lib/text';
 import { Button } from '@/ui/button';
 import { Segmented } from '@/ui/field';
@@ -90,22 +91,12 @@ export function RockPaperScissorsPage() {
     }
   };
 
-  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (document.querySelector('dialog[open]')) return;
-    // Radyoda (rakip ve maç seçimi) harfin işi yok; yalnız yazı yazılan alanlar ayrı tutulur.
-    const { target } = event;
-    if (target instanceof Element && target.closest('input:not([type="radio"]), textarea, select'))
-      return;
+  usePageKeys((event) => {
     const key = lower(event.key);
     const move = moveKeys[key];
     if (move) choose(move);
     if (key === 'y' && result) restart();
   });
-  useEffect(() => {
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   return (
     <GamePage title="Taş, kâğıt, makas" sound help={help}>

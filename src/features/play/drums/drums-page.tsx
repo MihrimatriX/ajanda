@@ -12,7 +12,7 @@ import { Slider } from '@/ui/slider';
 import { toast } from '@/ui/toast';
 import { playVoice } from './drum-sounds';
 import styles from './drums-page.module.css';
-import { isInstrumentKey } from './instrument';
+import { isPageKey } from '@/lib/keys';
 import {
   isEmpty,
   MAX_BPM,
@@ -35,7 +35,7 @@ function Pads({ onHit }: { onHit: (voice: VoiceId) => void }) {
 
   const onKeyDown = useEffectEvent((event: globalThis.KeyboardEvent) => {
     const voice = voices[Number(event.key) - 1];
-    if (!voice || !isInstrumentKey(event)) return;
+    if (!voice || !isPageKey(event)) return;
     onHit(voice.id);
     setHeld((keys) => [...keys, event.key]);
   });
@@ -155,6 +155,7 @@ export function DrumsPage() {
   return (
     <GamePage
       title="Davul"
+      helpTitle="Nasıl çalınır"
       help={
         <>
           <p>

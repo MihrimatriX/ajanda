@@ -18,9 +18,9 @@ import { Empty, Section } from '@/ui/page';
 import { toast } from '@/ui/toast';
 import { parseAmount, parseIngredients, units, type ParsedIngredient } from './parse';
 import { changeRecipe, deleteRecipe } from './recipes';
-import { RowActions } from './row-actions';
-import { moveRow, patchRow, readCount } from './rows';
-import { SavedField } from './saved-field';
+import { RowActions } from '../shared/row-actions';
+import { moveRow, patchRow, readCount } from '../shared/rows';
+import { SavedField } from '../shared/saved-field';
 import { formatAmount } from './scale';
 import styles from './recipe-page.module.css';
 

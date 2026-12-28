@@ -2,9 +2,9 @@
  * Tek renk sorusu, iki yönde de. Rakam tuşları seçer, seçimden sonra odak “Sonraki soru”ya geçer.
  * Renklerin adı cevap verilene kadar yalnız sırasıdır (“1. renk”); kodu söylemek cevabı verirdi.
  */
-import { useEffect, useEffectEvent } from 'react';
 import type { Rgb } from '@/lib/color';
 import { focusOnMount } from '@/lib/focus';
+import { usePageKeys } from '@/lib/keys';
 import { Button } from '@/ui/button';
 import { Icon } from '@/ui/icon';
 import { codeOf, cssOf, type Format, type Question } from './engine';
@@ -41,15 +41,9 @@ export function QuestionView({
   const choose = (option: number) => {
     if (!answered && option >= 0 && option < options.length) onChoose(option);
   };
-  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (document.querySelector('dialog[open]')) return;
+  usePageKeys((event) => {
     if (/^[1-6]$/.test(event.key)) choose(Number(event.key) - 1);
   });
-  useEffect(() => {
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   if (!target) return null;
   const chosenColor = answered ? options[chosen] : undefined;

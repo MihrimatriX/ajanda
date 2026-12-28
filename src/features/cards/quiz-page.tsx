@@ -3,11 +3,12 @@
  * sonuç ekranları ayrı adres değildir; hangisinin görüneceği soru listesi ile verilen cevap
  * sayısından çıkar. Sınav kaydedilmez: her cevap `reviews`e, yanlışlar kartın takvimine işlenir.
  */
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useState } from 'react';
 import { useParams } from 'react-router';
 import { NotFound } from '@/app/error-view';
 import type { Deck } from '@/db/schema';
 import { focusOnMount } from '@/lib/focus';
+import { usePageKeys } from '@/lib/keys';
 import { percent } from '@/lib/numbers';
 import { useToday } from '@/lib/time';
 import { Button, ButtonLink } from '@/ui/button';
@@ -38,15 +39,7 @@ function QuestionView({
     setChosen(option);
     void recordAnswer(card, option === card.back, today);
   };
-  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (document.querySelector('dialog[open]')) return;
-    choose(options[Number(event.key) - 1]);
-  });
-  useEffect(() => {
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
+  usePageKeys((event) => choose(options[Number(event.key) - 1]));
 
   return (
     <div className={styles.session}>

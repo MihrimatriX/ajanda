@@ -10,9 +10,9 @@ import type { Recipe } from '@/db/schema';
 import { focusOnMount } from '@/lib/focus';
 import { formatMinutes } from '@/lib/dates';
 import { Button, ButtonLink } from '@/ui/button';
-import type { Countdown } from '../workout/countdown';
+import type { Countdown } from '../shared/countdown';
 import { stepMinutes } from './parse';
-import { useWakeLock } from './wake-lock';
+import { useWakeLock } from '../shared/wake-lock';
 import styles from './cook-view.module.css';
 
 export function CookView({

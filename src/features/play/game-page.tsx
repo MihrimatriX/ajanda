@@ -17,6 +17,7 @@ export function GamePage({
   sound = false,
   actions,
   help,
+  helpTitle = 'Nasıl oynanır',
   children,
 }: {
   title: string;
@@ -24,6 +25,8 @@ export function GamePage({
   actions?: ReactNode;
   /** Kurallar ve klavye; sayfanın altında kapalı durur. */
   help?: ReactNode;
+  /** Oyun olmayan sayfalarda (piyano, görsel şaka) başlık değişir. */
+  helpTitle?: string;
   children: ReactNode;
 }) {
   const { sound: on } = usePreferences();
@@ -49,7 +52,7 @@ export function GamePage({
       {children}
       {help && (
         <details className={styles.help}>
-          <summary>Nasıl oynanır</summary>
+          <summary>{helpTitle}</summary>
           <div className="stack">{help}</div>
         </details>
       )}
@@ -92,7 +95,8 @@ export function Score({
     kind === 'match'
       ? [
           ['Galibiyet', formatNumber(wins)],
-          ['Beraberlik', formatNumber(draws)],
+          // Taş kâğıt makas maçı berabere bitemez; hiç olmamış sonuç yer kaplamaz.
+          ...(draws > 0 ? [['Beraberlik', formatNumber(draws)] as const] : []),
           ['Yenilgi', formatNumber(losses)],
         ]
       : [

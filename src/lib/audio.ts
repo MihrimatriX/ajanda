@@ -15,11 +15,35 @@ let context: AudioContext | null = null;
 export function audio(): AudioContext | null {
   try {
     context ??= new AudioContext();
-    if (context.state === 'suspended') void context.resume();
+    // Safari telefon görüşmesinden sonra `interrupted` da der; çalışmayan her durumda istenir.
+    if (context.state !== 'running') void context.resume();
     return context;
   } catch {
     return null;
   }
+}
+
+const speakers = new WeakMap<AudioContext, AudioNode>();
+
+/**
+ * Üst üste çalınan seslerin (davul, piyano) çıkışı; toplamları hoparlörü çatlatmasın diye
+ * sıkıştırıcıdan geçer. Hazır ayarı kısık sesleri de bastırıp yükseltir, zil bas davul kadar gürler; bu yüzden eşik
+ * yüksektir ve yalnız taşan tepeler kısılır.
+ */
+export function speaker(context: AudioContext): AudioNode {
+  let node = speakers.get(context);
+  if (!node) {
+    const limiter = context.createDynamicsCompressor();
+    limiter.threshold.value = -6;
+    limiter.knee.value = 3;
+    limiter.ratio.value = 16;
+    limiter.attack.value = 0.002;
+    limiter.release.value = 0.15;
+    limiter.connect(context.destination);
+    node = limiter;
+    speakers.set(context, node);
+  }
+  return node;
 }
 
 /** Tek nota: `at` ses saatine göre saniye, `length` saniye. */

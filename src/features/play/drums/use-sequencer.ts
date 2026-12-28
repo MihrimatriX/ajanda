@@ -4,9 +4,8 @@
  * de aynı saati izler, sesten ayrılmaz.
  */
 import { useEffect, useEffectEvent, useState } from 'react';
-import { audio } from '@/lib/audio';
+import { audio, speaker } from '@/lib/audio';
 import { playVoice } from './drum-sounds';
-import { speaker } from './instrument';
 import { plan, reached, rowOf, voices, type Beat, type Pattern } from './rhythm';
 
 /** Zamanlayıcının aralığı, ms; `LOOKAHEAD`den birkaç kat kısa olmalıdır. */

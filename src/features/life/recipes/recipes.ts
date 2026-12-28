@@ -11,7 +11,7 @@ import type { DayKey } from '@/lib/dates';
 import { newId } from '@/lib/random';
 import { matches } from '@/lib/text';
 import { toast } from '@/ui/toast';
-import { addTask } from '../../today/tasks';
+import { addTask } from '@/features/today/tasks';
 
 /** Ada göre; veritabanı dizini Türkçe sıra bilmediği için burada sıralanır. */
 export const useRecipes = (): Recipe[] =>

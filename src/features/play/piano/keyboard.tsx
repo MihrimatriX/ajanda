@@ -13,7 +13,7 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from 'react';
-import { isInstrumentKey } from '@/features/play/drums/instrument';
+import { isPageKey } from '@/lib/keys';
 import styles from './keyboard.module.css';
 import {
   detectLayout,
@@ -64,7 +64,7 @@ export function Keyboard({
     // macOS, Cmd basılıyken bırakılan tuşu haber vermez.
     if (event.key === 'Meta') onReleaseAll();
     const midi = noteOfCode(event.code);
-    if (midi === null || !isInstrumentKey(event)) return;
+    if (midi === null || !isPageKey(event)) return;
     onLayout(detectLayout(event.code, event.key) ?? layout);
     onPress(event.code, midi);
   });

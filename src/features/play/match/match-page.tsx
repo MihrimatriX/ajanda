@@ -36,6 +36,7 @@ export function MatchPage() {
   return (
     <GamePage
       title="Uyum hesabı"
+      helpTitle="Nasıl hesaplanır"
       help={
         <p>
           Adlar küçük harfe çevrilir, işaretleri atılır, alfabe sırasına konur. Harflerin

@@ -5,12 +5,13 @@
  * Kuyrukta kartın kendisi değil kimliği durur, kart canlı sorgudan okunur. Aynı oturumda ikinci kez
  * sorulan kart böylece ilk cevabın değiştirdiği kolaylık ve aralıkla hesaplanır.
  */
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useState } from 'react';
 import { useParams } from 'react-router';
 import { NotFound } from '@/app/error-view';
 import type { Card, Deck } from '@/db/schema';
 import { diffDays, relativeDay } from '@/lib/dates';
 import { focusOnMount } from '@/lib/focus';
+import { usePageKeys } from '@/lib/keys';
 import { useToday } from '@/lib/time';
 import { Button, ButtonLink } from '@/ui/button';
 import { Empty, Page } from '@/ui/page';
@@ -46,19 +47,11 @@ function Session({ initial, onFinish }: { initial: readonly Card[]; onFinish: ()
     if (next.length === 0) onFinish();
   };
 
-  // `useEffectEvent`: dinleyici bir kez bağlanır ama hep son kuyruğu ve kartı görür. Bunlar
-  // bağımlılık olsaydı her cevapta sökülüp yeniden bağlanırdı.
-  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (!open || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-    // Hesap çubuğu açıkken yazılan rakam cevap sayılmasın.
-    if (document.querySelector('dialog[open]')) return;
+  usePageKeys((event) => {
+    if (!open) return;
     const grade = grades[Number(event.key) - 1];
     if (grade) void answer(grade.value);
   });
-  useEffect(() => {
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   if (!card)
     return (

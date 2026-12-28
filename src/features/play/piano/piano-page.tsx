@@ -34,6 +34,7 @@ export function PianoPage() {
   return (
     <GamePage
       title="Piyano"
+      helpTitle="Nasıl çalınır"
       help={
         <>
           <p>

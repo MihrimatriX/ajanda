@@ -2,7 +2,7 @@
  * Sekiz davul sesi, dosyasız. Deri sesleri perdesi hızla düşen bir dalga, ziller ve el çırpma
  * süzgeçten geçen gürültüdür. Değerler kulağa göre seçildi, bir kuralı yoktur.
  */
-import { speaker } from './instrument';
+import { speaker } from '@/lib/audio';
 import type { VoiceId } from './rhythm';
 
 const noises = new WeakMap<AudioContext, AudioBuffer>();

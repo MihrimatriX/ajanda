@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { audio } from '@/lib/audio';
 import { useSecond } from '@/lib/time';
-import { chime } from '../../focus/chime';
+import { chime } from '@/features/focus/chime';
 
 const storageKey = (name: string) => `ajanda:sayac:${name}`;
 

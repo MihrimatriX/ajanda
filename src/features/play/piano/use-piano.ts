@@ -7,8 +7,7 @@
  */
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { writeDocument } from '@/db/db';
-import { speaker } from '@/features/play/drums/instrument';
-import { audio } from '@/lib/audio';
+import { audio, speaker } from '@/lib/audio';
 import { toast } from '@/ui/toast';
 import { startNote, type Voice } from './piano-sound';
 import {

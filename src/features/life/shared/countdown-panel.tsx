@@ -1,7 +1,7 @@
 /** Sayacın ekrandaki hâli: büyük rakam, süre ekleme ve kapatma. */
 import { formatDuration } from '@/lib/dates';
 import { Button } from '@/ui/button';
-import { useWakeLock } from '../recipes/wake-lock';
+import { useWakeLock } from './wake-lock';
 import { useSecondsLeft, type Countdown } from './countdown';
 import styles from './countdown-panel.module.css';
 

@@ -341,6 +341,7 @@ export function MemePage() {
   return (
     <GamePage
       title="Görsel şaka"
+      helpTitle="Tuşlar"
       help={
         <Keys
           items={[

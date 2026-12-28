@@ -10,6 +10,7 @@ import { GamePage, Keys, Score } from '@/features/play/game-page';
 import { addPlay } from '@/features/play/plays';
 import { useSound } from '@/features/play/use-sound';
 import { focusOnMount } from '@/lib/focus';
+import { usePageKeys } from '@/lib/keys';
 import { formatNumber } from '@/lib/numbers';
 import { lower } from '@/lib/text';
 import { Button } from '@/ui/button';
@@ -126,22 +127,12 @@ export function BlackjackPage() {
     return () => clearInterval(timer);
   }, [phase]);
 
-  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (document.querySelector('dialog[open]')) return;
-    // Bahis radyosunda harfin işi yok; yalnız yazı yazılan alanlar ayrı tutulur.
-    const { target } = event;
-    if (target instanceof Element && target.closest('input:not([type="radio"]), textarea, select'))
-      return;
+  usePageKeys((event) => {
     const key = lower(event.key);
     const move = moveKeys[key];
     if (move) act({ type: move });
     if (key === 'y') deal();
   });
-  useEffect(() => {
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   return (
     <GamePage title="Yirmi bir" sound help={help}>
