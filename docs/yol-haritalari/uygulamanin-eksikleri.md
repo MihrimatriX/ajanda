@@ -38,15 +38,14 @@ sınanmadı. Görünüm ve koyu tema Chrome'da bir kez gözden geçirildi; kendi
 
 ### A3 Otomatik denetimin kalanı
 
-[denetim.yml](../../.github/workflows/denetim.yml) her gönderimde `npm run check`i Node 22 ve 26 ile çalıştırır
-([testler](../test.md#kendiliğinden-denetim)). Açık bulunan pakette GitHub uyarı verir (Dependabot uyarıları). Kırmızı
-denetim ise birleştirmeyi ve yayını durdurmaz.
+[denetim.yml](../../.github/workflows/denetim.yml) her gönderimde `npm run check`i Node 22 ve 26 ile çalıştırır, geçmeyen
+PR `main`e giremez ([testler](../test.md#kendiliğinden-denetim)). Açık bulunan pakette GitHub uyarı verir (Dependabot
+uyarıları).
 
 - **Adımlar:**
-  1. `main` için kural: denetim geçmeden birleştirme kapalı (depo ayarı, Rules).
-  2. A1'den sonra ayrı iş olarak tarayıcı testleri, yalnız `main`e giden isteklerde.
-  3. `.github/dependabot.yml`: güncelleme isteği, haftada bir ve gruplu.
-- **Boy:** küçük. **Bitti:** kırmızı denetim birleştirmeyi durduruyor.
+  1. A1'den sonra ayrı iş olarak tarayıcı testleri, yalnız `main`e giden isteklerde.
+  2. `.github/dependabot.yml`: güncelleme isteği, haftada bir ve gruplu.
+- **Boy:** küçük. **Bitti:** paket güncellemesi PR olarak geliyor ve denetimden geçiyor.
 
 ### A4 Yayının güvenlik başlıkları
 

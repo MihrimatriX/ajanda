@@ -6,7 +6,9 @@ komut geçmelidir.
 ## Kendiliğinden denetim
 
 Her gönderimde [denetim.yml](../.github/workflows/denetim.yml) aynı komutu GitHub'da, Node 22 ve 26 ile çalıştırır;
-sonuç PR'da görünür. Kırmızı denetim birleştirmeyi kendiliğinden durdurmaz, bakıp karar vermek gerekir.
+sonuç PR'da görünür. Depodaki kural `main`e doğrudan göndermeyi kapatır, iki sürüm de geçmeden PR birleşmez.
+Kural işleri adlarıyla tanır (`Node 22`, `Node 26`): denetlenen sürüm değişirse depo ayarlarında (Rules) o ad da
+değişmelidir, yoksa hiçbir PR birleşemez.
 
 ## Üç katman
 

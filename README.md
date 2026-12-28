@@ -134,4 +134,4 @@ Adlar ve dosyalar İngilizce, ekrandaki yazılar, adresler ve açıklamalar Tür
   PDF okuma, satrançta bilgisayarın hamlesi, ekranı açık tutma ve e-posta programının açılması denenmedi. Dört dış servis
   canlı çağrılmadı; testler sahte yanıtladır.
 - **Yayın:** `main`e her gönderim [GitHub Pages](docs/mimari.md#yayın)'e çıkar. Testler ayrı bir
-  [denetimde](docs/test.md#kendiliğinden-denetim), her gönderimde çalışır; yayın onun sonucunu beklemez.
+  [denetimde](docs/test.md#kendiliğinden-denetim), her gönderimde çalışır; geçmeyen değişiklik `main`e giremez.

@@ -1,5 +1,5 @@
 # main'e her gönderimde tanıtım sayfasını ve uygulamayı GitHub Pages'e koyar.
-# Testler burada değil denetim.yml'de çalışır; yayın onun sonucunu beklemez.
+# Testler burada değil denetim.yml'de çalışır; main'e yalnız onu geçen PR girer.
 name: GitHub Pages
 
 on:
