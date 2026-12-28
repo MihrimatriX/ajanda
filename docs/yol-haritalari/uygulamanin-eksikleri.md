@@ -18,6 +18,8 @@ Sürükleme, fotoğraf kırpma, çizim, PDF, yazdırma, ses ve koyu tema gerçek
      PDF'ten not, CV'yi yazdırma önizlemesi.
   3. `@axe-core/playwright` (4.14.1) ile her sayfada karşıtlık denetimi, açık ve koyu temada.
   4. Ekran görüntüsü karşılaştırması yalnız birkaç sayfada; yazı tipi farkları yüzünden tek işletim sisteminde.
+  5. [Ekran görüntüleri](../ekran-goruntuleri/README.md) `page.screenshot()` ile yeniden alınır; bugünküler
+     jsdom çıktısından çizildi, tarayıcıdan değil.
 - **Seçim:** Vitest'in tarayıcı kipi bileşen denemesi için iyidir, mevcut testlere daha yakındır. Uçtan uca
   akış, çok sekme ve yazdırma için Playwright daha uygundur.
 - **Boy:** orta. **Bitti:** `npm run test:e2e` üç tarayıcıda geçiyor.

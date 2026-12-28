@@ -28,6 +28,11 @@ sürükleme, çizimin görüntüsü, fotoğraf kırpma sonucu, yazdırma, zil se
 ve yazı karşıtlığı (kapak renginin hesabı dışında). Planı:
 [A1 Gerçek tarayıcıda test](yol-haritalari/uygulamanin-eksikleri.md#a1-gerçek-tarayıcıda-test).
 
+Bu boşluğun bedeli görüldü: [ekran görüntüleri](ekran-goruntuleri/README.md) çıkarılırken, bütün testler
+geçtiği hâlde üç görünüm hatası bulundu. Grafik sütunları tabana oturmuyordu, çalışma kartının çizgisi yazının
+üstünden geçiyordu, okuma görünümündeki yapılacak listesinde kutunun önünde bir de nokta vardı. Stil
+değiştiren bir işte testin yeşil olması yetmez, sayfaya bakılır.
+
 ## Yeni test yazmak
 
 ```tsx
