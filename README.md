@@ -37,7 +37,7 @@ gez" her bölümü doldurur, tek tıkla geri silinir.
 
 - PowerShell "running scripts is disabled" derse aynı komutları `npm.cmd` ile yaz ya da Komut İstemi'ni kullan.
 - `dist/index.html` çift tıklanarak açılmaz, bir sunucu ister: `npm run build`, ardından `npm run preview`.
-- Kayıtlar adrese bağlıdır. `localhost:5173`, `localhost:4173` ve yayındaki adres ayrı ajandalardır.
+- Kayıtlar adrese bağlıdır. `localhost:5173`, `localhost:4173`, `localhost:8080` ve yayındaki adres ayrı ajandalardır.
 
 | Komut                   | Ne yapar                                                           |
 | ----------------------- | ------------------------------------------------------------------ |
@@ -51,6 +51,18 @@ gez" her bölümü doldurur, tek tıkla geri silinir.
 | `npm run format`        | Prettier                                                           |
 | `npm run check`         | Tip, lint, biçim, test ve derleme; göndermeden önce bu çalışır     |
 | `npm run list`          | [PROJE-LISTESI.md](PROJE-LISTESI.md) dosyasını yeniden üretir      |
+
+### Docker ile
+
+Node.js kurmadan, arka planda sürekli açık durur:
+
+```powershell
+docker compose up -d --build
+```
+
+Sonra <http://localhost:8080> adresini aç. Docker Desktop açılınca kendiliğinden başlar; kapatmak için
+`docker compose down`. Kayıtlar kapsayıcıda değil tarayıcıdadır, kapsayıcı silinince kaybolmaz.
+Ayrıntısı: [mimari](docs/mimari.md#docker).
 
 ## İçinde ne var
 
