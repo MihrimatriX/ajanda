@@ -1,0 +1,18 @@
+# `docker compose up -d --build` -> http://localhost:8080
+name: ajanda
+
+services:
+  ajanda:
+    build: .
+    image: ajanda
+    # Yalnız bu bilgisayardan açılır. Kayıtlar adrese bağlıdır: kapı değişirse ajanda boş görünür.
+    ports:
+      - '127.0.0.1:8080:8080'
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

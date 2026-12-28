@@ -237,6 +237,18 @@ istenince iner; bunları hiç kullanmayan biri kodlarını da indirmez.
 Alternatif, uygulamayı doğrudan `/ajanda/`ya koymaktı. Tanıtım sayfası, boş bir ajandayla karşılaşmadan önce ne olduğunu
 ve kayıtların nerede durduğunu anlatsın diye ayrıldı.
 
+## Docker
+
+[Dockerfile](../Dockerfile) uygulamayı derler ve yalnız `dist/` klasörünü nginx imajına koyar;
+[compose.yaml](../compose.yaml) onu `localhost:8080`de çalıştırır. Uygulama burada kök adrestedir, tanıtım sayfası yoktur.
+
+- **Adresler:** [nginx.conf](../docker/nginx.conf) olmayan yolu `index.html`e gönderir, yenileme 200 döner. `assets/`
+  altında olmayan dosya ise 404'tür; yoksa eski sekme, kod yerine HTML alırdı.
+- **Önbellek:** `assets/` bir yıl, `index.html` her açılışta sorulur.
+- **`.mjs`:** nginx bu uzantıyı tanımaz; türü elle yazılmazsa tarayıcı pdf.js'in Worker'ını çalıştırmaz.
+- **Kısıtlar:** Kapı yalnız bu bilgisayara açıktır. Kapsayıcı kök kullanıcı olmadan, salt okunur dosya sistemiyle çalışır.
+- **Telefondan açmak:** `compose.yaml`da `127.0.0.1:` silinir. `http://` ile pano ve kamera gibi yetenekler kapalı kalır.
+
 ## Bilinen sınırlar
 
 - Dış servislerin hiçbiri canlı denenmedi; testler sahte yanıtladır.

@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+dist
+dist-preview
+dist-pages
+coverage
+docs
+site
+*.log
+*.md
+.env*
