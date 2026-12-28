@@ -1,0 +1,86 @@
+.sets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 320 pikselde de tek satır; kilo alanına “102,5” sığar. */
+.row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) minmax(0, 1fr) 5.75rem;
+  align-items: center;
+  gap: var(--s2);
+  max-width: 30rem;
+}
+
+.names {
+  font-size: var(--text-s);
+  color: var(--ink-soft);
+}
+
+/* Yazı, alanın içindeki sayıyla aynı hizada başlasın. */
+.names > :not(:first-child) {
+  padding-inline-start: var(--s2);
+}
+
+.sets fieldset {
+  padding-block: var(--s2);
+  border-top: 1px solid var(--line);
+}
+
+.sets fieldset > :global(.numeral) {
+  font-size: 1.75rem;
+  color: var(--ink-soft);
+}
+
+.sets fieldset[data-done] > :global(.numeral) {
+  color: var(--accent);
+}
+
+.sets fieldset input[type='text'] {
+  min-height: 3.25rem;
+  padding-inline: var(--s2);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.done {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Kutucuk görünmez ama düğmenin tamamını kaplar; dokunma, klavye ve odak ondan gelir. */
+.done input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.done span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  min-height: 3.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.done:hover span {
+  background: var(--paper-sunk);
+}
+
+.done input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.done input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

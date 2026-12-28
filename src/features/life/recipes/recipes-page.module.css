@@ -1,0 +1,40 @@
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  column-gap: var(--s7);
+}
+
+/* Bağlantı satırın tamamıdır; ıslak parmakla ada nişan almak gerekmez. */
+.recipes a {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+  min-height: 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.recipes a:hover strong {
+  text-decoration: underline;
+}
+
+.recipes strong {
+  display: block;
+  font-size: var(--text-l);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.minutes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--s1);
+  color: var(--accent);
+}
+
+.minutes > :first-child {
+  font-size: 2.75rem;
+}
