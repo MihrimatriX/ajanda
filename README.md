@@ -3,6 +3,9 @@
 100 mini React projesinden 74'ünü tek bir uygulamada birleştiren, tek kişilik günlük ajanda: görev,
 odak süresi, defter, para, ezber kartları, iş başvuruları, tarif ve antrenman; mola için de oyunlar.
 
+**[Tanıtım sayfası](https://mihrimatrix.github.io/ajanda/)** ·
+**[Uygulamayı aç](https://mihrimatrix.github.io/ajanda/uygulama/)**
+
 Hesap ve sunucu yoktur; her kayıt kullanılan tarayıcıda, o cihazda durur. Hava durumu, GitHub profili, kedi resmi ve
 şaka internetten gelir; dördü de kapalı başlar, Ayarlar'da neyin nereye gittiği yazar.
 
@@ -29,23 +32,25 @@ npm install
 npm run dev
 ```
 
-Sonra <http://localhost:5173> adresini aç. Uygulama boş gelir; Bugün sayfasındaki "Örnek kayıtları
-ekle" her bölümü doldurur, tek tıkla geri silinir.
+Sonra <http://localhost:5173> adresini aç. Uygulama boş gelir; Bugün sayfasındaki "Örnek kayıtlarla
+gez" her bölümü doldurur, tek tıkla geri silinir.
 
 - PowerShell "running scripts is disabled" derse aynı komutları `npm.cmd` ile yaz ya da Komut İstemi'ni kullan.
 - `dist/index.html` çift tıklanarak açılmaz, bir sunucu ister: `npm run build`, ardından `npm run preview`.
-- Kayıtlar adrese bağlıdır. `localhost:5173` ile `localhost:4173` ayrı ajandalardır.
+- Kayıtlar adrese bağlıdır. `localhost:5173`, `localhost:4173` ve yayındaki adres ayrı ajandalardır.
 
-| Komut             | Ne yapar                                                       |
-| ----------------- | -------------------------------------------------------------- |
-| `npm run dev`     | Geliştirme sunucusu                                            |
-| `npm run build`   | Tip denetimi ve `dist/` içine üretim derlemesi                 |
-| `npm run preview` | Derlenmiş hâli yerelde açar                                    |
-| `npm test`        | Bütün testler; `npm run test:watch` değişeni izler             |
-| `npm run lint`    | Oxlint, tip bilgisiyle                                         |
-| `npm run format`  | Prettier                                                       |
-| `npm run check`   | Tip, lint, biçim, test ve derleme; göndermeden önce bu çalışır |
-| `npm run list`    | [PROJE-LISTESI.md](PROJE-LISTESI.md) dosyasını yeniden üretir  |
+| Komut                   | Ne yapar                                                           |
+| ----------------------- | ------------------------------------------------------------------ |
+| `npm run dev`           | Geliştirme sunucusu                                                |
+| `npm run build`         | Tip denetimi ve `dist/` içine üretim derlemesi                     |
+| `npm run preview`       | Derlenmiş hâli yerelde açar                                        |
+| `npm run build:pages`   | Tanıtım sayfası ve uygulama, GitHub Pages için `dist-pages/` içine |
+| `npm run preview:pages` | Onu yerelde açar: <http://localhost:4173/ajanda/>                  |
+| `npm test`              | Bütün testler; `npm run test:watch` değişeni izler                 |
+| `npm run lint`          | Oxlint, tip bilgisiyle                                             |
+| `npm run format`        | Prettier                                                           |
+| `npm run check`         | Tip, lint, biçim, test ve derleme; göndermeden önce bu çalışır     |
+| `npm run list`          | [PROJE-LISTESI.md](PROJE-LISTESI.md) dosyasını yeniden üretir      |
 
 ## İçinde ne var
 
@@ -115,4 +120,4 @@ Adlar ve dosyalar İngilizce, ekrandaki yazılar, adresler ve açıklamalar Tür
   PDF okuma, satrancın ayrı iş parçacığı, ekranı açık tutma ve e-posta programının açılması denenmedi. Dört dış servis
   canlı çağrılmadı; testler sahte yanıtladır. Görünüm, koyu tema da içinde, yalnız [ekran görüntülerinde](docs/ekran-goruntuleri/README.md)
   gözden geçirildi; onlar da tarayıcıdan alınmadı.
-- **Yayınlanmadı:** Uygulama hiçbir sunucuya kurulmadı.
+- **Yayın:** `main`e her gönderim [GitHub Pages](docs/mimari.md#yayın)'e çıkar. O iş akışı testleri çalıştırmaz.

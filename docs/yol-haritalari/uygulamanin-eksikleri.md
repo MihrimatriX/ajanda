@@ -30,7 +30,7 @@ koyu tema gerçek bir tarayıcıda sınanmadı.
 
 - **Adımlar:**
   1. `npm run dev -- --host` ile aynı ağdaki telefondan aç. `http://` üzerinden bazı yetenekler (pano, kamera)
-     kapalıdır; onlar için A4'ten sonra denenir.
+     kapalıdır; onlar yayındaki adresten denenir.
   2. Liste: alt çubuk çentikle çakışıyor mu, klavye açılınca alan görünüyor mu, parmakla sürükleme kaydırmayla
      karışıyor mu, kronometre ekran kapanıp açılınca doğru mu.
   3. TalkBack ya da VoiceOver ile görev ekleme ve kart çalışma.
@@ -46,17 +46,19 @@ koyu tema gerçek bir tarayıcıda sınanmadı.
   depoda ücretsizdir. Kota derdi varsa aynı komut commit öncesi yerelde çalıştırılır.
 - **Boy:** küçük. **Bitti:** kırmızı denetim birleştirmeyi durduruyor.
 
-### A4 Yayınlama
+### A4 Yayının güvenlik başlıkları
 
-Uygulama hiçbir yere kurulmadı.
+Uygulama GitHub Pages'e çıkar ([mimari](../mimari.md#yayın)), ama Pages yanıt başlığı yazdırmaz: içerik güvenliği
+kuralı ve önbellek süresi yoktur.
 
 - **Adımlar:**
-  1. Durağan barındırma ve "bulunamayan adres `index.html`e gider" kuralı.
-  2. Başlıklar: `Content-Security-Policy` (`index.html` içindeki tema betiği için hash; `connect-src` ve `img-src`
-     yalnız dört dış servise açık), `Referrer-Policy`, `assets/` için uzun, `index.html` için sıfır önbellek.
-  3. PDF worker'ı ve yazı tiplerinin aynı adresten geldiğini doğrula.
-- **Seçim:** Cloudflare Pages, Netlify ve benzerleri kurulumu kısaltır. Kendi sunucunda IIS ya da nginx aynı işi görür.
-- **Boy:** küçük. **Bitti:** `/kartlar` adresi yenilenince açılıyor, konsolda CSP hatası yok.
+  1. `Content-Security-Policy`yi derlemede `<meta http-equiv>` ile yaz: `index.html` içindeki tema betiği için hash;
+     `connect-src` ve `img-src` yalnız dört dış servise açık.
+  2. Zod şemaları hızlandırmak için kod üretmeyi dener, kural bunu engelleyip konsola yazar: `z.config({ jitless: true })`.
+  3. Kartvizit indirme, PDF okuma, satranç ve kedi resmi kural açıkken gerçek tarayıcıda denenir.
+- **Seçim:** `<meta>` yazmak barındırmayı değiştirmez ama `frame-ancestors` orada geçersizdir. Cloudflare Pages ve Netlify
+  gerçek başlık ve önbellek süresi verir.
+- **Boy:** küçük. **Bitti:** konsolda CSP hatası yok, dört özellik de çalışıyor.
 - **Dikkat:** Kayıtlar adrese bağlıdır. Alan adı değişirse eski kayıtlar yeni adreste görünmez; önce yedek alınır.
 
 ### A5 Dış servislerle canlı deneme

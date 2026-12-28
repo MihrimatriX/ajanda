@@ -1,0 +1,446 @@
+/*
+ * Tanıtım sayfası. Uygulamanın kendi görünümüdür: kapak renginde masa, üstünde kâğıt, kenarda dizin
+ * sekmeleri. Renkler ve ölçüler uygulamanın tokens.css'inden gelir (scripts/build-pages.mjs
+ * kopyalar); koyu tema da oradaki `light-dark` ile kendiliğinden olur.
+ */
+@font-face {
+  font-family: 'Archivo Variable';
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('yazi/archivo-latin-ext-wdth-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
+
+/* Sıra önemli: “ı” iki aralıkta da var, sonra yazılan kullanılır ve harf bu dosyadadır. */
+@font-face {
+  font-family: 'Archivo Variable';
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('yazi/archivo-latin-wdth-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.55;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 14ch;
+  font-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.75rem);
+  font-weight: 750;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: 700;
+}
+
+p,
+dd {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.top :focus-visible,
+.tabs :focus-visible {
+  outline-color: var(--on-desk);
+}
+
+.numeral {
+  font-stretch: 62%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.86;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--s4);
+  top: -4rem;
+  z-index: 2;
+  padding: var(--s2) var(--s4);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--paper);
+}
+
+.skip:focus {
+  top: 0;
+}
+
+/* Kabuk */
+.cover {
+  --tab-width: 8.75rem;
+
+  display: grid;
+  grid-template:
+    'top top' auto
+    'tabs sheet' 1fr / var(--tab-width) minmax(0, 1fr);
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 0 var(--s4) var(--s4);
+}
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s3) 0;
+  color: var(--on-desk);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  margin-inline-end: auto;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand span {
+  font-size: 1.375rem;
+  opacity: 0.8;
+}
+
+.plain {
+  padding: var(--s2);
+  color: inherit;
+  font-weight: 600;
+}
+
+.open,
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--s4);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.open {
+  background: #fff;
+  color: #17201d;
+}
+
+.open:hover {
+  background: #e9eeeb;
+}
+
+.button {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.button:hover {
+  background: var(--paper-sunk);
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary:hover {
+  background: color-mix(in oklab, var(--accent) 88%, var(--ink));
+}
+
+.tabs {
+  grid-area: tabs;
+  position: sticky;
+  top: var(--s4);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: var(--s4);
+}
+
+.tabs a {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-inline-start: var(--s2);
+  padding: 0 var(--s3);
+  border-radius: 7px 0 0 7px;
+  background: var(--desk-tab);
+  color: var(--on-desk);
+  font-weight: 600;
+  text-decoration: none;
+  transition: margin 160ms var(--ease);
+}
+
+.tabs a:hover {
+  margin-inline-start: var(--s1);
+}
+
+.tabs a[aria-current] {
+  margin-inline-start: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tabs a:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs a[aria-current]:focus-visible {
+  outline-color: var(--accent);
+}
+
+.tabs .apart {
+  margin-top: var(--s5);
+}
+
+/* Kâğıt */
+.sheet {
+  --edge: clamp(var(--s4), 4vw, var(--s7));
+
+  grid-area: sheet;
+  min-width: 0;
+  padding-inline: var(--edge);
+  border-radius: 3px 12px 12px 3px;
+  background: var(--paper);
+}
+
+.sheet > * {
+  padding-block: clamp(var(--s6), 6vw, 4.5rem);
+}
+
+.sheet > * + * {
+  border-top: 2px solid var(--ink);
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s6) clamp(var(--s6), 6vw, 5rem);
+  outline: none;
+}
+
+.leaf {
+  flex: none;
+  width: 11rem;
+  border-block: 2px solid var(--ink);
+}
+
+.leaf .month {
+  padding-block: var(--s2);
+  font-weight: 650;
+}
+
+.leaf .day {
+  padding-block: var(--s2);
+  font-size: 10rem;
+  letter-spacing: -0.02em;
+}
+
+.leaf .weekday {
+  padding-block: var(--s2) var(--s3);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.pitch {
+  flex: 1 1 24rem;
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+}
+
+.lead {
+  font-size: 1.1875rem;
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: var(--text-m);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  padding-block: var(--s2);
+}
+
+.text {
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+}
+
+.wide {
+  display: grid;
+  gap: var(--s5);
+}
+
+/* Görüntüler uzundur; üst kısmı yeter. Çerçeve, koyu temada kâğıttan ayrılsın diye var. */
+.wide img,
+.side img {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.wide img {
+  aspect-ratio: 2880 / 1900;
+}
+
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  gap: var(--s6);
+  align-items: center;
+}
+
+.side img {
+  aspect-ratio: 780 / 1500;
+}
+
+.facts {
+  display: grid;
+  gap: var(--s4);
+}
+
+.facts dl > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--s1) var(--s5);
+  padding-block: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-weight: 650;
+}
+
+code {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+footer {
+  color: var(--ink-soft);
+  font-size: var(--text-m);
+}
+
+.sheet > footer {
+  padding-block: var(--s5);
+}
+
+/* Uygulamayla aynı eşik: dar ekranda sekmelere yer yok, sayfa zaten sırayla okunur. */
+@media (max-width: 52rem) {
+  .cover {
+    display: block;
+    padding: 0;
+  }
+
+  .top {
+    padding: var(--s2) var(--s4);
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  .sheet {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .leaf {
+    width: 100%;
+    display: grid;
+    grid-template: 'day month' 'day weekday' / auto 1fr;
+    align-items: center;
+    column-gap: var(--s4);
+  }
+
+  .leaf .day {
+    grid-area: day;
+    font-size: 5.5rem;
+  }
+
+  .leaf .month {
+    align-self: end;
+    padding-block: 0;
+  }
+
+  .leaf .weekday {
+    align-self: start;
+    padding-block: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .side,
+  .facts dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side img {
+    max-width: 18rem;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs a {
+    transition: none;
+  }
+}

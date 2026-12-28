@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ajanda: hesapsız, tek kişilik günlük ajanda</title>
+    <meta
+      name="description"
+      content="Görev, odak süresi, defter, para, ezber kartı ve iş başvurusu tek ajandada. Hesap ve sunucu yok; kayıtlar kullandığın tarayıcıda durur."
+    />
+    <meta name="theme-color" content="#1d4d3f" />
+    <link rel="canonical" href="https://mihrimatrix.github.io/ajanda/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:url" content="https://mihrimatrix.github.io/ajanda/" />
+    <meta property="og:title" content="Ajanda: hesapsız, tek kişilik günlük ajanda" />
+    <meta
+      property="og:description"
+      content="Görev, odak süresi, defter, para, ezber kartı ve iş başvurusu tek ajandada. Kayıtlar tarayıcında durur."
+    />
+    <meta
+      property="og:image"
+      content="https://mihrimatrix.github.io/ajanda/ekran/bugun-bilgisayar.webp"
+    />
+    <meta property="og:image:width" content="2880" />
+    <meta property="og:image:height" content="2068" />
+    <meta property="og:image:alt" content="Ajanda’nın Bugün sayfası" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#kapak">İçeriğe geç</a>
+
+    <div class="cover">
+      <header class="top">
+        <p class="brand">Ajanda <span class="numeral" id="yil"></span></p>
+        <a class="plain" href="https://github.com/MihrimatriX/ajanda">GitHub</a>
+        <a class="open" href="uygulama/">Ajandayı aç</a>
+      </header>
+
+      <nav class="tabs" aria-label="Bu sayfadaki bölümler">
+        <a href="#kapak" aria-current="true">Kapak</a>
+        <a href="#bugun">Bugün</a>
+        <a href="#odak">Odak</a>
+        <a href="#defter">Defter</a>
+        <a href="#para">Para</a>
+        <a href="#kartlar">Kartlar</a>
+        <a href="#kariyer">Kariyer</a>
+        <a href="#yasam">Yaşam</a>
+        <a href="#ozet">Özet</a>
+        <a href="#mola">Mola</a>
+        <a href="#hesap" class="apart">Ctrl K</a>
+        <a href="#kayitlar">Kayıtlar</a>
+      </nav>
+
+      <main class="sheet">
+        <section class="hero" id="kapak" tabindex="-1">
+          <!-- Uygulamadaki takvim yaprağı; bugünün tarihiyle aşağıdaki betik doldurur. -->
+          <div class="leaf" id="yaprak" aria-hidden="true" hidden>
+            <p class="month"></p>
+            <p class="day numeral"></p>
+            <p class="weekday"></p>
+          </div>
+          <div class="pitch">
+            <h1>Günün işi, notu ve parası tek ajandada</h1>
+            <p class="lead">
+              Görevini yaz, süreyi başlat, harcamanı işle, kelimeni çalış, başvurunu izle. Hesap
+              açılmaz, sunucu yoktur; kayıtların kullandığın tarayıcıda durur.
+            </p>
+            <p class="actions">
+              <a class="button primary" href="uygulama/">Ajandayı aç</a>
+              <a class="button" href="https://github.com/MihrimatriX/ajanda">Kaynak kodu</a>
+            </p>
+            <p class="note">
+              Ajanda boş gelir. Bugün sayfasındaki “Örnek kayıtlarla gez” her bölümü doldurur, tek
+              tıkla geri silinir. Aşağıdaki görüntülerde de o örnekler var.
+            </p>
+          </div>
+        </section>
+
+        <section class="wide" id="bugun">
+          <div class="text">
+            <h2>Bugün</h2>
+            <p>
+              Görevler, günün hedefleri, haftanın alışkanlıkları ve beklediğin günler tek sayfada.
+              Görevleri sürükleyerek ya da klavyeyle sıralarsın.
+            </p>
+            <p><a href="uygulama/">Bugün’ü aç</a></p>
+          </div>
+          <picture>
+            <source
+              srcset="ekran/bugun-bilgisayar-koyu.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="ekran/bugun-bilgisayar.webp"
+              width="2880"
+              height="2068"
+              alt="Bugün sayfası: solda takvim yaprağı, hedefler ve geri sayım; sağda görevler ve alışkanlık tablosu"
+            />
+          </picture>
+        </section>
+
+        <section class="side" id="odak">
+          <div class="text">
+            <h2>Odak</h2>
+            <p>
+              Bir görev seç, süreyi başlat. Süre dolunca zil çalar, geçen dakikalar o göreve
+              yazılır, sıra molaya gelir. Dört odakta bir mola uzundur.
+            </p>
+            <p>Başka sayfaya geçsen de kalan süre üst çubukta görünür.</p>
+            <p><a href="uygulama/odak">Odak’ı aç</a></p>
+          </div>
+          <picture>
+            <source srcset="ekran/odak-telefon-koyu.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="ekran/odak-telefon.webp"
+              width="780"
+              height="2006"
+              loading="lazy"
+              alt="Odak sayfası, telefonda: kalan süre ve sürenin yazılacağı görev"
+            />
+          </picture>
+        </section>
+
+        <section class="wide" id="defter">
+          <div class="text">
+            <h2>Defter</h2>
+            <p>
+              Markdown not, #etiket ve çizim. Kaydet düğmesi yoktur, yazdığın an kaydedilir. Bir
+              PDF’in metnini de nota çevirebilirsin.
+            </p>
+            <p><a href="uygulama/defter">Defter’i aç</a></p>
+          </div>
+          <picture>
+            <source
+              srcset="ekran/defter-cizim-bilgisayar-koyu.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="ekran/defter-cizim-bilgisayar.webp"
+              width="2880"
+              height="1956"
+              loading="lazy"
+              alt="Defter sayfası: solda not listesi, sağda bir çizim"
+            />
+          </picture>
+        </section>
+
+        <section class="wide" id="para">
+          <div class="text">
+            <h2>Para</h2>
+            <p>
+              Gelir, harcama ve kategori bütçeleri. Yanında birikim hesabı, ortak hesabı kişilere
+              bölme ve kendi yazdığın kurla çevirme var.
+            </p>
+            <p><a href="uygulama/para">Para’yı aç</a></p>
+          </div>
+          <picture>
+            <source srcset="ekran/para-bilgisayar-koyu.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="ekran/para-bilgisayar.webp"
+              width="2880"
+              height="3000"
+              loading="lazy"
+              alt="Para sayfası: ayın gelir ve harcaması, bütçeler ve kayıtlar"
+            />
+          </picture>
+        </section>
+
+        <section class="side" id="kartlar">
+          <div class="text">
+            <h2>Kartlar</h2>
+            <p>
+              Soruyu ve cevabı yaz. Ajanda her kartı, unutmaya yakın olduğun günde yeniden sorar.
+              Aynı kartlardan çoktan seçmeli sınav da olabilirsin.
+            </p>
+            <p>
+              Bir iş başvurusundan açtığın deste hazır mülakat sorularıyla gelir; cevapları sen
+              yazarsın.
+            </p>
+            <p><a href="uygulama/kartlar">Kartlar’ı aç</a></p>
+          </div>
+          <picture>
+            <source
+              srcset="ekran/kartlar-cevap-telefon-koyu.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="ekran/kartlar-cevap-telefon.webp"
+              width="780"
+              height="1688"
+              loading="lazy"
+              alt="Kart çalışma, telefonda: thorough kelimesi, cevabı ve dört değerlendirme düğmesi"
+            />
+          </picture>
+        </section>
+
+        <section class="wide" id="kariyer">
+          <div class="text">
+            <h2>Kariyer</h2>
+            <p>
+              Başvuruların bir panoda ilerler. CV’ni bir kez yazarsın; A4 çıktısı ve kartvizit aynı
+              bilgiden çıkar. İlanı yapıştırınca CV’nde geçmeyen kelimeleri görürsün.
+            </p>
+            <p><a href="uygulama/kariyer">Kariyer’i aç</a></p>
+          </div>
+          <img
+            src="ekran/kariyer-bilgisayar.webp"
+            width="2880"
+            height="1800"
+            loading="lazy"
+            alt="Kariyer sayfası: başvuracağım, başvurdum, görüşme, teklif ve kapandı sütunlu pano"
+          />
+        </section>
+
+        <section class="wide" id="yasam">
+          <div class="text">
+            <h2>Yaşam</h2>
+            <p>
+              Tariflerin, antrenman programın ve istersen hava durumu. Tarifte malzemeler kişi
+              sayısına göre değişir, eksikler Bugün’e görev olarak gider.
+            </p>
+            <p><a href="uygulama/yasam">Yaşam’ı aç</a></p>
+          </div>
+          <picture>
+            <source
+              srcset="ekran/yasam-hava-bilgisayar-koyu.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="ekran/yasam-hava-bilgisayar.webp"
+              width="2880"
+              height="2645"
+              loading="lazy"
+              alt="Yaşam bölümünün Hava sayfası: şimdiki hava ve önümüzdeki günler"
+            />
+          </picture>
+        </section>
+
+        <section class="wide" id="ozet">
+          <div class="text">
+            <h2>Özet</h2>
+            <p>Seçtiğin dönemin sayıları ve grafikleri, yalnız kendi kayıtlarından.</p>
+            <p><a href="uygulama/ozet">Özet’i aç</a></p>
+          </div>
+          <picture>
+            <source srcset="ekran/ozet-bilgisayar-koyu.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="ekran/ozet-bilgisayar.webp"
+              width="2880"
+              height="3000"
+              loading="lazy"
+              alt="Özet sayfası: dönemin görev, odak ve para grafikleri"
+            />
+          </picture>
+        </section>
+
+        <section class="wide" id="mola">
+          <div class="text">
+            <h2>Mola</h2>
+            <p>
+              Satranç, XOX, yirmi bir, dinozor koşusu; yazma hızı, davul ve piyano. İş sayfalarından
+              ayrı durur, seni oynamaya çağırmaz.
+            </p>
+            <p><a href="uygulama/mola">Mola’yı aç</a></p>
+          </div>
+          <picture>
+            <source
+              srcset="ekran/mola-satranc-bilgisayar-koyu.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="ekran/mola-satranc-bilgisayar.webp"
+              width="2880"
+              height="2025"
+              loading="lazy"
+              alt="Satranç: solda tahta, sağda hamle listesi"
+            />
+          </picture>
+        </section>
+
+        <section class="facts" id="hesap">
+          <h2>Her sayfada Ctrl K</h2>
+          <p>Tek satıra yaz, sonuç altında çıksın. Mac’te ⌘ K.</p>
+          <dl>
+            <div>
+              <dt><code>1250 + %20</code></dt>
+              <dd>1.500</dd>
+            </div>
+            <div>
+              <dt><code>yaş 12.05.1994</code></dt>
+              <dd>Bugünkü yaş ve sıradaki doğum gününe kalan gün</dd>
+            </div>
+            <div>
+              <dt><code>100 usd eur</code></dt>
+              <dd>Para sayfasında yazdığın kurla çevirir</dd>
+            </div>
+            <div>
+              <dt><code>görev: süt al</code></dt>
+              <dd>Bugüne görev ekler</dd>
+            </div>
+            <div>
+              <dt><code>kariyer</code></dt>
+              <dd>O sayfaya gider</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="facts" id="kayitlar">
+          <h2>Kayıtların nerede durur</h2>
+          <dl>
+            <div>
+              <dt>Yeri</dt>
+              <dd>
+                Yalnız açtığın tarayıcıda, o cihazda. Telefonunla bilgisayarın ayrı ajandalardır,
+                kendiliğinden eşitlenmez.
+              </dd>
+            </div>
+            <div>
+              <dt>Yedek</dt>
+              <dd>
+                Tarayıcı verilerini temizlersen kayıtlar da gider.
+                <a href="uygulama/ayarlar">Ayarlar</a>’dan yedek dosyası indir; başka cihazda aynı
+                dosyayı yüklersin.
+              </dd>
+            </div>
+            <div>
+              <dt>Dışarı giden</dt>
+              <dd>
+                Kayıtların hiçbir yere gönderilmez. Hava durumu, GitHub araması, kedi resmi ve şaka
+                başka servislerden gelir; dördü de kapalı başlar ve açmadan önce kime ne gittiği
+                yazar.
+              </dd>
+            </div>
+            <div>
+              <dt>İnternet</dt>
+              <dd>Sayfanın açılması için gerekir. Çevrimdışı açılış henüz yok.</dd>
+            </div>
+          </dl>
+          <p class="actions"><a class="button primary" href="uygulama/">Ajandayı aç</a></p>
+        </section>
+
+        <footer>
+          <p>
+            100 mini React projesinden 74’ü bu uygulamada birleşti.
+            <a href="https://github.com/MihrimatriX/ajanda/blob/main/PROJE-LISTESI.md">
+              Hangisi nereye girdi</a
+            >,
+            <a href="https://github.com/MihrimatriX/ajanda/blob/main/docs/README.md">belgeler</a>.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      // Takvim yaprağı ve yıl, ziyaretçinin gününe göre.
+      const now = new Date();
+      const format = (options) => new Intl.DateTimeFormat('tr-TR', options).format(now);
+      const leaf = document.querySelector('#yaprak');
+      leaf.querySelector('.month').textContent = format({ month: 'long', year: 'numeric' });
+      leaf.querySelector('.day').textContent = String(now.getDate());
+      leaf.querySelector('.weekday').textContent = format({ weekday: 'long' });
+      leaf.hidden = false;
+      document.querySelector('#yil').textContent = String(now.getFullYear());
+
+      // Ekranın üst yarısındaki bölümün sekmesi kâğıtla birleşir, uygulamadaki gibi.
+      const tabs = new Map(
+        [...document.querySelectorAll('.tabs a')].map((tab) => [tab.hash.slice(1), tab]),
+      );
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const current = entries.find((entry) => entry.isIntersecting);
+          if (!current) return;
+          for (const [id, tab] of tabs) {
+            if (id === current.target.id) tab.setAttribute('aria-current', 'true');
+            else tab.removeAttribute('aria-current');
+          }
+        },
+        { rootMargin: '-35% 0px -64% 0px' },
+      );
+      for (const id of tabs.keys()) observer.observe(document.getElementById(id));
+    </script>
+  </body>
+</html>

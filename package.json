@@ -10,7 +10,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:pages": "tsc && node scripts/build-pages.mjs",
     "preview": "vite preview",
+    "preview:pages": "vite preview --base /ajanda/ --outDir dist-pages",
     "typecheck": "tsc",
     "lint": "oxlint",
     "format": "prettier --write .",

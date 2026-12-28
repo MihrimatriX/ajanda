@@ -217,6 +217,26 @@ uygulama kodu değişince tarayıcı bunları yeniden indirmez:
 pdf.js, Markdown okuma görünümü, Markdown'dan HTML'e çeviri ve örnek kayıtlar `import()` ile, yalnız
 istenince iner; bunları hiç kullanmayan biri kodlarını da indirmez.
 
+## Yayın
+
+`main`e her gönderimde [pages.yml](../.github/workflows/pages.yml) `npm run build:pages` çalıştırır ve çıkan
+`dist-pages/` klasörünü GitHub Pages'e koyar. Klasörü [build-pages.mjs](../scripts/build-pages.mjs) hazırlar:
+
+| Adres               | İçinde ne var                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| `/ajanda/`          | [site/](../site) içindeki tanıtım sayfası; rengi, yazı tipi ve görüntüleri projeden kopyalanır |
+| `/ajanda/uygulama/` | Uygulama. Vite'ın `base` değeri yönlendiriciye `basename` olarak da verilir                    |
+| `/ajanda/404.html`  | Uygulamanın kopyası; olmayan her dosyanın yerine gelir                                         |
+
+- **Yenileme:** Pages'te "bulunamayan adres `index.html`e gider" kuralı yoktur. `/ajanda/uygulama/para` yenilenince
+  `404.html` gelir, uygulama açılır ve adrese kendisi bakar. Bedeli, yanıtın 404 koduyla gelmesidir; ekranda fark etmez.
+- **Kayıtlar:** Tarayıcı depolamayı alan adına göre ayırır, yola göre değil. Aynı `github.io` alan adındaki öbür projeler
+  aynı depoyu görür; adlar (`ajanda`, `ajanda:tercihler`) çakışmaz ama "site verilerini temizle" hepsini birden siler.
+- **Testler** bu iş akışında çalışmaz; göndermeden önce `npm run check` çalıştırılır.
+
+Alternatif, uygulamayı doğrudan `/ajanda/`ya koymaktı. Tanıtım sayfası, boş bir ajandayla karşılaşmadan önce ne olduğunu
+ve kayıtların nerede durduğunu anlatsın diye ayrıldı.
+
 ## Bilinen sınırlar
 
 - Dış servislerin hiçbiri canlı denenmedi; testler sahte yanıtladır.
