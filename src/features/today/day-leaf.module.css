@@ -1,9 +1,10 @@
+/* Duvar takviminin yaprağı: üstte renkli bant, altında günün numarası. */
 .leaf {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--s3);
-  padding-bottom: var(--s4);
-  border-bottom: 2px solid var(--ink);
+  overflow: clip;
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
 }
 
 .leaf h1 {
@@ -15,15 +16,19 @@
   font-weight: 650;
 }
 
+/* Bant iki temada da derin renktedir: üstündeki beyaz yazı ancak onda okunur. */
 .month {
   grid-area: month;
-  padding-bottom: var(--s3);
-  border-bottom: 2px solid var(--ink);
+  padding: var(--s2) var(--s4);
+  background: var(--deep);
+  color: #fff;
 }
 
 .number {
   grid-area: number;
-  margin: 0.16em 0 0.04em -0.04em;
+  margin: 0.16em 0 0.08em;
+  padding-inline-start: var(--s4);
+  color: var(--accent);
   font-size: clamp(6rem, 4rem + 4vw, 8rem);
   font-weight: 800;
 }
@@ -35,43 +40,46 @@
 /* Alt kenarı rakamın alt kenarıyla hizalanır. */
 .weekday {
   grid-area: weekday;
-  padding-bottom: 0.35em;
+  padding-bottom: 0.5em;
   font-size: 1.5rem;
   font-weight: 700;
 }
 
+.leaf p {
+  padding: 0 var(--s4) var(--s4);
+}
+
+/* Telefonda yaprak yatıktır: rakamın yanında gün adı, onun altında hafta ve yıl. */
 @media (max-width: 52rem) {
   .leaf {
-    grid-template-columns: auto 1fr;
-    align-items: end;
-    gap: var(--s4);
-    padding-bottom: var(--s3);
-  }
-
-  .leaf h1 {
-    grid-template: 'number month' auto 'number weekday' auto / auto 1fr;
-    align-items: end;
+    grid-template: auto auto 1fr / auto minmax(0, 1fr);
     column-gap: var(--s3);
   }
 
+  .leaf h1 {
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template: subgrid / subgrid;
+  }
+
   .month {
-    align-self: end;
-    padding: 0;
-    border: 0;
+    grid-area: 1 / 1 / 2 / -1;
     font-size: var(--text-m);
   }
 
   .number {
-    margin: 0;
+    grid-area: 2 / 1 / -1 / 2;
+    align-self: center;
     font-size: 5rem;
   }
 
   .weekday {
-    padding: 0;
+    grid-area: 2 / 2;
+    padding: var(--s3) 0 0;
     font-size: 1.375rem;
   }
 
   .leaf p {
-    text-align: end;
+    grid-area: 3 / 2;
+    padding: 0 var(--s4) var(--s3) 0;
   }
 }

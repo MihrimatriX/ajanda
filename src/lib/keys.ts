@@ -10,12 +10,12 @@ const typing =
   'input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select, [contenteditable]';
 
 /**
- * Basış sayfanın mı: tarayıcı kısayolları, basılı tutma, yazı alanları ve açık pencere hariç.
+ * Basış sayfanın mı: tarayıcı kısayolları, basılı tutma, yazı alanları, açık pencere ve menü hariç.
  * Sürgü, kutucuk ve radyo yazı istemez; odak orada kalsa da kısayollar çalışır.
  */
 export function isPageKey(event: KeyboardEvent): boolean {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return false;
-  if (document.querySelector('dialog[open]')) return false;
+  if (document.querySelector('[role=dialog], [role=alertdialog], [role=menu]')) return false;
   return !(event.target instanceof Element && event.target.closest(typing));
 }
 

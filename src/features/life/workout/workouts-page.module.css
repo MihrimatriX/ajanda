@@ -17,7 +17,7 @@
 
 .unfinished {
   padding-bottom: var(--s4);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--vivid);
 }
 
 .rows li {

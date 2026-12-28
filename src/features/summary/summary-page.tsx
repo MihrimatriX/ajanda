@@ -15,6 +15,7 @@ import { Bars } from '@/ui/charts/bars';
 import { Columns } from '@/ui/charts/columns';
 import { Segmented } from '@/ui/field';
 import { Empty, Page, Section } from '@/ui/page';
+import type { Tone } from '@/ui/tone';
 import { byCategory } from '../money/entries';
 import {
   bucketsOf,
@@ -40,7 +41,7 @@ const isPeriod = (value: string | null): value is Period =>
   periods.some((period) => period === value);
 
 /**
- * Tek dizili grafik kapak rengindedir. Gelir ve gider yan yana durduğu için iki sabit renk alır.
+ * Tek dizili grafik, konusunun rengindedir: odak gül, görev mor. Gelir ve gider yan yana durduğu için iki sabit renk alır.
  */
 const ACCENT = 'var(--accent)';
 
@@ -52,9 +53,19 @@ function change(now: number, before: number): string {
   return `Önceki döneme göre %${formatNumber(Math.abs(difference))} ${difference > 0 ? 'fazla' : 'az'}`;
 }
 
-function Fact({ label, value, note }: { label: string; value: string; note: string }) {
+function Fact({
+  tone,
+  label,
+  value,
+  note,
+}: {
+  tone: Tone;
+  label: string;
+  value: string;
+  note: string;
+}) {
   return (
-    <div>
+    <div data-tone={tone}>
       <dt>{label}</dt>
       <dd>
         <strong className="numeral">{value}</strong>
@@ -66,6 +77,7 @@ function Fact({ label, value, note }: { label: string; value: string; note: stri
 
 /** Tek dizili sütun grafik. Dönemde hiç değer yoksa boş eksen yerine ne yapılacağını yazar. */
 function History({
+  tone,
   title,
   name,
   rows,
@@ -73,6 +85,7 @@ function History({
   format,
   empty,
 }: {
+  tone: Tone;
   title: string;
   name: string;
   rows: readonly Dated[];
@@ -86,7 +99,7 @@ function History({
     values: [total(rows, from, to)],
   }));
   return (
-    <Section title={title}>
+    <Section title={title} tone={tone}>
       {data.some(({ values }) => (values[0] ?? 0) > 0) ? (
         <Columns title={title} data={data} series={[{ name, color: ACCENT }]} format={format} />
       ) : (
@@ -136,18 +149,26 @@ function Summary({ period, today }: { period: Period; today: DayKey }) {
   return (
     <>
       <dl className={styles.facts}>
-        <Fact label="Odak" value={formatMinutes(focusNow)} note={change(focusNow, focusBefore)} />
         <Fact
+          tone="rose"
+          label="Odak"
+          value={formatMinutes(focusNow)}
+          note={change(focusNow, focusBefore)}
+        />
+        <Fact
+          tone="violet"
           label="Biten görev"
           value={formatNumber(finishedNow)}
           note={change(finishedNow, finishedBefore)}
         />
         <Fact
+          tone="orange"
           label="Harcama"
           value={formatMoneyShort(spendingNow)}
           note={change(spendingNow, spendingBefore)}
         />
         <Fact
+          tone="blue"
           label="Kart tekrarı"
           value={formatNumber(reviews.length)}
           note={
@@ -159,6 +180,7 @@ function Summary({ period, today }: { period: Period; today: DayKey }) {
       </dl>
       <div className={styles.grid}>
         <History
+          tone="rose"
           title="Odak süresi"
           name="Odak"
           rows={focus}
@@ -171,6 +193,7 @@ function Summary({ period, today }: { period: Period; today: DayKey }) {
           }
         />
         <History
+          tone="violet"
           title="Biten görevler"
           name="Biten görev"
           rows={finished}

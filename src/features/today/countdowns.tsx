@@ -101,6 +101,7 @@ export function Countdowns() {
   return (
     <Section
       title="Geri sayım"
+      tone="orange"
       actions={
         <IconButton icon="add" size="s" label="Geri sayım ekle" onClick={() => setDialog('new')} />
       }

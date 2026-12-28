@@ -11,9 +11,8 @@ import { NotFound } from '@/app/error-view';
 import type { Choice, Scene, Story } from '@/db/schema';
 import { downloadText, slug } from '@/lib/files';
 import { Button, ButtonLink, IconButton } from '@/ui/button';
-import { Disclosure } from '@/ui/disclosure';
 import { SelectField, TextArea, TextField } from '@/ui/field';
-import { Icon } from '@/ui/icon';
+import { Menu, MenuItem } from '@/ui/menu';
 import { Page, Section } from '@/ui/page';
 import { toast } from '@/ui/toast';
 import { focusPlace, insertAt, removeById } from '../quiz/maker';
@@ -366,32 +365,20 @@ function StoryEditor({ story }: { story: Story }) {
           <ButtonLink to={`/mola/hikaye/${story.id}`} variant="primary" icon="play">
             Oku
           </ButtonLink>
-          <Disclosure label="İndir" icon="download" className={styles.download}>
-            {(close) => (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    close();
-                    downloadText(exportHtml(story), `${file}.html`, 'text/html');
-                  }}
-                >
-                  <Icon name="play" />
-                  Okur için web sayfası
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    close();
-                    downloadText(exportJson(story), `${file}.json`, 'application/json');
-                  }}
-                >
-                  <Icon name="file" />
-                  Ajanda dosyası
-                </button>
-              </>
-            )}
-          </Disclosure>
+          <Menu label="İndir" icon="download" className={styles.download}>
+            <MenuItem
+              icon="play"
+              onSelect={() => downloadText(exportHtml(story), `${file}.html`, 'text/html')}
+            >
+              Okur için web sayfası
+            </MenuItem>
+            <MenuItem
+              icon="file"
+              onSelect={() => downloadText(exportJson(story), `${file}.json`, 'application/json')}
+            >
+              Ajanda dosyası
+            </MenuItem>
+          </Menu>
         </>
       }
     >

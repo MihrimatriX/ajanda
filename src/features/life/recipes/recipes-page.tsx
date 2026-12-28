@@ -96,7 +96,7 @@ export function RecipesPage() {
       {shown.length === 0 ? (
         <p className="muted">“{query}” geçen tarif yok.</p>
       ) : (
-        <ul className="tiles">
+        <ul className="tiles tones">
           {shown.map(({ recipe, found }) => (
             <li key={recipe.id} className="tile">
               <Link to={`/yasam/tarif/${recipe.id}`} className={styles.recipe}>

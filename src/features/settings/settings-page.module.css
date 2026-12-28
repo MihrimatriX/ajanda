@@ -15,23 +15,22 @@
   font-weight: 600;
 }
 
-.covers {
+.colors {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s4);
+  gap: var(--s3) var(--s4);
 }
 
-/* Altı kapak telefonda da yan yana durur. */
+/* Sekiz renk telefonda iki düzgün sıra olur. */
 @media (max-width: 34rem) {
-  .covers {
+  .colors {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));
-    gap: var(--s3) var(--s2);
+    grid-template-columns: repeat(4, 1fr);
     justify-items: center;
   }
 }
 
-.covers label {
+.colors label {
   display: grid;
   justify-items: center;
   gap: var(--s1);
@@ -39,19 +38,40 @@
   cursor: pointer;
 }
 
-.covers label > span {
+.colors label > span {
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 4.25rem;
-  border-radius: 3px 7px 7px 3px;
-  box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.18);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
   color: #fff;
+  transition: scale 150ms var(--ease);
 }
 
-.covers input:focus-visible + span {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* Bölüm renkleri dilim dilim; `--one` yazılıyken de asıl renkler görünsün diye sabittir. */
+.colors span[data-many] {
+  background: conic-gradient(
+    #8257ff 0 17%,
+    #2e90fa 0 34%,
+    #06b6c4 0 50%,
+    #12b76a 0 67%,
+    #ff8a1f 0 84%,
+    #ff4d7d 0
+  );
+}
+
+.colors label:hover > span {
+  scale: 1.06;
+}
+
+.colors input:checked + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.colors input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .record {

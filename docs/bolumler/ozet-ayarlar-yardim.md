@@ -11,7 +11,7 @@ Adresler: `/ozet`, `/ayarlar`, `/yardim`.
 | No  | Listedeki adı                | Durum    | Buradaki karşılığı                  |
 | --- | ---------------------------- | -------- | ----------------------------------- |
 | 24  | FAQ Accordion                | Birleşti | Yardım sayfasının soruları          |
-| 31  | JavaScript Color Change App  | Birleşti | Uygulamanın kapak rengi             |
+| 31  | JavaScript Color Change App  | Birleşti | Uygulamanın renk seçimi             |
 | 71  | Notes App with Cloud Sync    | Birleşti | Bulut yerine yedek dosyası          |
 | 75  | Data Visualization Dashboard | Girdi    | Özet: kendi kayıtlarının grafikleri |
 
@@ -26,7 +26,7 @@ Adresler: `/ozet`, `/ayarlar`, `/yardim`.
 | [services.ts](../../src/db/services.ts)                                                                                                | Dış servislerin açıklaması, izni ve önbelleği              |
 | [storage.ts](../../src/features/settings/storage.ts)                                                                                   | Kullanılan yer ve kalıcı depolama izni                     |
 | [sample-actions.ts](../../src/features/settings/sample-actions.ts), [sample-banner.tsx](../../src/features/settings/sample-banner.tsx) | Örnek ekleme ve silme, sayfa üstündeki şerit               |
-| [preferences.ts](../../src/lib/preferences.ts)                                                                                         | Tema ve kapak rengi                                        |
+| [preferences.ts](../../src/lib/preferences.ts)                                                                                         | Tema ve renk                                               |
 | [backup.ts](../../src/db/backup.ts)                                                                                                    | Yedeğin yazılması, denetlenmesi, yüklenmesi                |
 | [help-page.tsx](../../src/features/help/help-page.tsx)                                                                                 | Sık sorulanlar ve proje listesi                            |
 | [catalog.json](../../src/features/help/catalog.json), [catalog.ts](../../src/features/help/catalog.ts)                                 | 100 projelik liste ve okuyucusu                            |
@@ -42,7 +42,7 @@ Testler: [summary.test.ts](../../src/features/summary/summary.test.ts) ve
 sorguyla izler. Sorgu, seçilen dönemin yanında ondan önceki dönemi de okur. Para kayıtları ise en az altı
 ay geriye gider, çünkü aylık grafik dönemden bağımsızdır.
 
-Tema ve kapak rengi IndexedDB'de değil `localStorage`dadır (`ajanda:tercihler`).
+Tema ve renk IndexedDB'de değil `localStorage`dadır (`ajanda:tercihler`).
 [index.html](../../index.html) içindeki kısa betik bunları ilk boyamadan önce uygular, sayfa bir an yanlış
 renkte görünmez.
 
@@ -69,8 +69,8 @@ const planned = days.filter(
 
 - Zaman içindeki değer sütunla, dağılım yatay çubukla gösterilir. Görev ve kategori adları uzundur, yatay
   çubukta kesilmeden okunur.
-- Tek dizili grafikler kapak rengindedir. Gelir ve gider yan yana durduğu için kapaktan bağımsız iki
-  renk kullanır (`--chart-1`, `--chart-2`).
+- Tek dizili grafik konusunun rengindedir: odak gül, görev mor. Gelir ve gider yan yana durduğu için bölümden
+  bağımsız iki renk kullanır (`--chart-1`, `--chart-2`).
 - Alışkanlık çubuklarında dolu hâl 100'dür, en yüksek alışkanlık değil. %60'lık alışkanlık tam dolu
   görünmez.
 - Sütun grafiğin üstünde görünmez bir `<input type="range">` vardır; fare, parmak ve ok tuşları aynı ipucunu
@@ -79,10 +79,10 @@ const planned = days.filter(
 
 ## Ayarlar
 
-**Görünüm.** Tema cihazla aynı, açık ya da koyudur. Altı hazır kapak rengi ve serbest bir renk vardır.
-Kapağın ve ondan biraz açık olan sekmelerin üstündeki yazı beyaz olduğu için serbest renk, 6,3:1
-karşıtlığa ulaşana kadar koyulaştırılıp saklanır (`readableOn`, `COVER_CONTRAST`). Telefonda tarayıcı
-çubuğunun rengi (`theme-color`) kapağı izler.
+**Görünüm.** Tema cihazla aynı, açık ya da koyudur. Renk "Renkli" başlar: her bölüm kendi
+rengindedir. Yedi hazır renkten biri ya da serbest bir renk seçilirse bütün bölümler o renge döner. Serbest renk, iki
+temada da okunacak iki hâline kaydırılıp saklanır (`toColor`). Telefonda tarayıcı çubuğunun rengi (`theme-color`) masayı
+izler.
 
 **Yedek.** Dosya düz JSON'dur: uygulama adı, sürüm, tarih, tablolar ve belgeler. Yüklerken önce Zod
 şemalarıyla denetlenir; bozuksa nedeni yazılır ve kayıtlara dokunulmaz. Geçerliyse tarihi ve kayıt sayısı
@@ -135,7 +135,7 @@ yerde de listeden hesaplanır, elle yazılmaz.
 
 ## Bilinen sınırlar
 
-- Yedek dosyası şifresizdir; notlar, CV ve fotoğraf içinde açık durur. Tema ve kapak rengi yedeğe girmez.
+- Yedek dosyası şifresizdir; notlar, CV ve fotoğraf içinde açık durur. Tema ve renk yedeğe girmez.
 - Yedek yüklemenin ve “Hepsini sil”in geri alması bütün veritabanını eski hâline döndürür; bildirim
   ekrandayken eklenen kayıt da gider. Örnekleri silmenin geri alması yalnız örnekleri geri yazar.
 - Silinen görev, Özet'teki “Biten görev” sayısından düşer; kart tekrarı ise silinen kartla birlikte düşmez.

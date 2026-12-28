@@ -1,19 +1,18 @@
 /*
- * Kabuğun yerleşimi. Masa (--desk) kapak rengindedir, içerik üstündeki kâğıtta (--paper) durur.
- * 52rem altında ızgara bırakılır ve sekmelerin yerini ekranın altındaki çubuk alır.
+ * Kabuğun yerleşimi. Masa (--desk) açık bölümün renginden bir gölgedir, içerik üstündeki kâğıtta
+ * (--paper) durur. 52rem altında ızgara bırakılır ve sekmelerin yerini ekranın altındaki çubuk alır.
  */
 .cover {
-  --tab-width: 8.75rem;
+  --tab-width: 10rem;
 
   display: grid;
   grid-template:
     'top top' auto
     'tabs sheet' 1fr / var(--tab-width) minmax(0, 1fr);
   min-height: 100dvh;
-  max-width: 88rem;
+  max-width: 90rem;
   margin-inline: auto;
   padding: 0 var(--s4) var(--s4) var(--s4);
-  color: var(--on-desk);
 }
 
 /* Gizli değil, ekran dışında: `display: none` olsaydı Tab ile de ulaşılamazdı. */
@@ -42,77 +41,98 @@
 
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--s2);
   width: var(--tab-width);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 1.3125rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 }
 
-.brand span {
-  font-size: 1.375rem;
-  opacity: 0.8;
+/* Beyaz yazı derin renkte okunur; canlı hâli turuncuda yetmez. */
+.year {
+  padding: 0.3em 0.45em 0.25em;
+  border-radius: 7px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 1.125rem;
 }
 
 .command,
-.add {
+.add,
+.badge {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
   min-height: var(--control);
-  padding: 0 var(--s3);
+  padding: 0 var(--s4);
   border: 0;
-  border-radius: var(--radius);
-  background: var(--desk-tab);
-  color: var(--on-desk);
-  font-weight: 600;
+  border-radius: 999px;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
 }
 
 .command {
-  flex: 0 1 24rem;
+  flex: 0 1 25rem;
   margin-inline-end: auto;
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+.command:hover {
+  color: var(--ink);
+}
+
+.command svg {
+  color: var(--accent);
 }
 
 .command kbd {
   margin-inline-start: auto;
+  padding: 0 var(--s2);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-family: inherit;
   font-size: var(--text-s);
-  font-weight: 500;
-}
-
-.command:hover,
-.add:hover {
-  background: color-mix(in oklab, var(--desk-tab) 90%, white);
+  font-weight: 600;
 }
 
 .badge {
-  display: grid;
-  place-items: center;
-  min-height: var(--control);
-  padding: 0 var(--s3);
-  border-radius: var(--radius);
-  background: var(--desk-tab);
-  color: var(--on-desk);
-  font-weight: 650;
-  text-decoration: none;
-}
-
-/* Odak çizgisi zeminden ayrılmalı: kapağın üstünde beyaz, kâğıdın üstünde kapak rengi (aşağıda). */
-.cover :focus-visible {
-  outline-color: var(--on-desk);
+  background: var(--paper);
+  color: var(--accent);
 }
 
 .add {
-  background: #fff;
-  color: #17201d;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .add:hover {
-  background: #e9eeeb;
+  background: color-mix(in oklab, var(--accent) 86%, var(--ink));
 }
 
-/* Dizin sekmeleri: kâğıdın sol kenarından çıkar, açık olan kâğıtla birleşir. */
+/* Bölümün renginde simge kutusu. Beyaz çizgi süstür; adı yanında yazar. */
+.chip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 9px;
+  background: var(--vivid);
+  color: #fff;
+}
+
+.chip svg {
+  width: 1.1875rem;
+  height: 1.1875rem;
+}
+
+/* Renkli ayraçlar: kâğıdın sol kenarından çıkar, açık olan kâğıtla birleşir. */
 .tabs {
   grid-area: tabs;
   position: sticky;
@@ -120,7 +140,7 @@
   display: flex;
   flex-direction: column;
   align-self: start;
-  gap: 3px;
+  gap: var(--s1);
   /* Alçak pencerede (yatay telefon) sekmeler ekrandan taşmaz, kendi içinde kayar. */
   max-height: calc(100dvh - var(--s6));
   overflow-y: auto;
@@ -134,13 +154,13 @@
   align-items: center;
   gap: var(--s2);
   flex: none;
-  min-height: 2.5rem;
-  margin-inline-start: var(--s2);
-  padding: 0 var(--s3);
-  border-radius: 7px 0 0 7px;
-  background: var(--desk-tab);
-  color: var(--on-desk);
-  font-weight: 600;
+  min-height: 2.75rem;
+  margin-inline-start: var(--s3);
+  padding: 0 var(--s3) 0 0.4375rem;
+  border-radius: 14px 0 0 14px;
+  background: var(--accent-mid);
+  color: var(--ink);
+  font-weight: 650;
   text-decoration: none;
   transition: margin 160ms var(--ease);
 }
@@ -149,38 +169,26 @@
   margin-inline-start: var(--s1);
 }
 
-/* Vurgu çizgisi koyu temada gerekir: orada açık sekme, ötekilerden daha koyudur. */
 .tabs a[aria-current='page'] {
   margin-inline-start: 0;
   background: var(--paper);
-  box-shadow: inset 4px 0 0 var(--accent);
-  color: var(--ink);
 }
 
 .tabs a:focus-visible {
   outline-offset: -3px;
 }
 
-.tabs a[aria-current='page']:focus-visible {
-  outline-color: var(--accent);
-}
-
 .gap {
   flex: none;
-  height: var(--s3);
+  height: var(--s2);
 }
 
 .sheet {
   grid-area: sheet;
   min-width: 0;
-  border-radius: 3px 12px 12px 3px;
+  border-radius: 14px 24px 24px 24px;
   background: var(--paper);
   color: var(--ink);
-}
-
-.sheet :focus-visible,
-.cover :is(dialog, [role='status']) :focus-visible {
-  outline-color: var(--accent);
 }
 
 .main {
@@ -193,12 +201,6 @@
 
 .bottom {
   display: none;
-}
-
-@media (pointer: coarse) {
-  .tabs a {
-    min-height: 2.75rem;
-  }
 }
 
 @media (max-width: 52rem) {
@@ -222,6 +224,7 @@
   .command {
     flex: none;
     margin: 0;
+    color: var(--accent);
     width: var(--control);
     padding: 0;
     justify-content: center;
@@ -243,7 +246,7 @@
 
   .sheet {
     flex: 1;
-    border-radius: 10px 10px 0 0;
+    border-radius: 20px 20px 0 0;
   }
 
   .main {
@@ -256,10 +259,10 @@
     z-index: 20;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 3px;
     height: var(--nav-height);
     padding: 0 var(--s2) env(safe-area-inset-bottom);
-    background: var(--desk);
+    border-top: 1px solid var(--line);
+    background: var(--paper);
   }
 
   .bottom > a,
@@ -268,32 +271,44 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1px;
+    gap: 2px;
     width: 100%;
-    height: 3.25rem;
+    height: 3.75rem;
+    padding: 0;
     border: 0;
-    border-radius: 0 0 8px 8px;
     background: none;
-    color: var(--on-desk);
+    color: var(--ink-soft);
     font-size: 0.75rem;
     font-weight: 600;
     text-decoration: none;
   }
 
+  /* Kapalı sekmede kutu açık tondadır; canlı renk yalnız bulunduğun yeri gösterir. */
+  .bottom .chip,
+  .more svg {
+    width: 2.75rem;
+    height: 1.75rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
   .bottom > a[aria-current='page'],
   .more.current {
-    background: var(--paper);
     color: var(--ink);
+    font-weight: 700;
+  }
+
+  .bottom > a[aria-current='page'] .chip,
+  .more.current svg {
+    background: var(--vivid);
+    color: #fff;
   }
 
   .bottom > a:focus-visible,
   .more:focus-visible {
     outline-offset: -3px;
-  }
-
-  .bottom > a[aria-current='page']:focus-visible,
-  .more.current:focus-visible {
-    outline-color: var(--accent);
   }
 }
 

@@ -115,6 +115,7 @@ export function Habits() {
   return (
     <Section
       title="Alışkanlıklar"
+      tone="green"
       actions={
         <IconButton icon="add" size="s" label="Alışkanlık ekle" onClick={() => setDialog('new')} />
       }
@@ -151,7 +152,7 @@ export function Habits() {
                 <th scope="col">Zincir</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="tones">
               {habits.map((habit) => {
                 const days = logs.get(habit.id) ?? new Set<DayKey>();
                 return (

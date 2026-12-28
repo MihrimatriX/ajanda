@@ -7,7 +7,7 @@
       name="description"
       content="Görev, odak, defter, para, kart ve iş başvurusu için tek kişilik günlük ajanda. Kayıtlar yalnız bu tarayıcıda durur."
     />
-    <meta name="theme-color" content="#1d4d3f" />
+    <meta name="theme-color" content="#e6e0ff" />
     <title>Ajanda</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>
@@ -16,11 +16,31 @@
         const p = JSON.parse(localStorage.getItem('ajanda:tercihler') || '{}');
         if (p.theme === 'light' || p.theme === 'dark')
           document.documentElement.dataset.theme = p.theme;
-        if (/^#[\da-f]{6}$/i.test(p.cover)) {
-          document.documentElement.style.setProperty('--cover', p.cover);
-          document.querySelector('meta[name="theme-color"]').content = p.cover;
-        }
+        // Tek renk seçilmişse bütün bölümler o renktir, yoksa adresin bölümü kendi rengindedir.
+        for (const [name, value] of [
+          ['--one', p.color?.vivid],
+          ['--one-deep', p.color?.deep],
+        ])
+          if (/^#[\da-f]{6}$/i.test(value)) document.documentElement.style.setProperty(name, value);
       } catch {}
+      // src/app/nav.ts'teki `tone` alanlarıyla aynıdır; nav.test.ts karşılaştırır.
+      const tones = {
+        odak: 'rose',
+        defter: 'orange',
+        para: 'green',
+        kartlar: 'blue',
+        kariyer: 'teal',
+        yasam: 'lime',
+        ozet: 'indigo',
+        mola: 'pink',
+        ayarlar: 'slate',
+        yardim: 'slate',
+      };
+      document.documentElement.dataset.tone =
+        location.pathname
+          .split('/')
+          .map((part) => tones[part])
+          .find(Boolean) ?? 'violet';
     </script>
   </head>
   <body>

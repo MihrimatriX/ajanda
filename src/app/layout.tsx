@@ -16,19 +16,21 @@ import {
   Suspense,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useState,
   ViewTransition,
 } from 'react';
 import { NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router';
 import { FocusBadge } from '@/features/focus/focus-badge';
 import { SampleBanner } from '@/features/settings/sample-banner';
-import { Disclosure } from '@/ui/disclosure';
 import { Icon } from '@/ui/icon';
+import { Menu, MenuLink } from '@/ui/menu';
 import { Loading } from '@/ui/page';
 import { Toaster } from '@/ui/toaster';
 import { isDayKey, type DayKey } from '@/lib/dates';
+import { paintBrowserBar } from '@/lib/preferences';
 import { useToday } from '@/lib/time';
-import { sectionGroups, sections, utilities, type NavItem } from './nav';
+import { isWithin, sectionGroups, sections, toneOf, utilities, type NavItem } from './nav';
 import { QuickAdd } from './quick-add';
 import styles from './layout.module.css';
 
@@ -41,14 +43,23 @@ const CommandBar = lazy(async () => ({
 const mobileSections = sections.slice(0, 4);
 const moreSections = [...sections.slice(4), ...utilities];
 
-function Tab({ item, onClick }: { item: NavItem; onClick?: () => void }) {
+/** Simge ve ad. Simge, bölümün renginde bir kutuda durur; rengi `data-tone` verir. */
+function TabFace({ item }: { item: NavItem }) {
   return (
-    <NavLink to={item.to} end={item.to === '/'} onClick={onClick}>
-      <Icon name={item.icon} />
+    <>
+      <span className={styles.chip} data-tone={item.tone}>
+        <Icon name={item.icon} />
+      </span>
       <span>{item.label}</span>
-    </NavLink>
+    </>
   );
 }
+
+const Tab = ({ item }: { item: NavItem }) => (
+  <NavLink to={item.to} end={item.to === '/'} data-tone={item.tone}>
+    <TabFace item={item} />
+  </NavLink>
+);
 
 const yearOf = (day: DayKey) => (isDayKey(day) ? day.slice(0, 4) : '');
 
@@ -57,7 +68,15 @@ export function Layout() {
   const busy = useNavigation().state !== 'idle';
   const year = yearOf(useToday());
   const { pathname } = useLocation();
-  const inMore = moreSections.some(({ to }) => pathname === to || pathname.startsWith(`${to}/`));
+  const inMore = moreSections.some(({ to }) => isWithin(pathname, to));
+  const tone = toneOf(pathname);
+
+  // Renk kabuğa değil belgenin köküne yazılır: pencereler ve menüler gövdenin sonunda çizilir, onlar da
+  // bölümün renginde olsun. Boyamadan önce çalışır, sayfa bir an eski renkte görünmez.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.tone = tone;
+    paintBrowserBar();
+  }, [tone]);
 
   // Dinleyici bir kez bağlanır; Effect Event her basışta güncel `commandOpen`i görür.
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -72,6 +91,13 @@ export function Layout() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Tema cihazdan geliyorsa gün batımında kendiliğinden değişebilir.
+  useEffect(() => {
+    const dark = window.matchMedia('(prefers-color-scheme: dark)');
+    dark.addEventListener('change', paintBrowserBar);
+    return () => dark.removeEventListener('change', paintBrowserBar);
+  }, []);
+
   return (
     <div className={styles.cover}>
       <a href="#icerik" className={styles.skip}>
@@ -80,7 +106,7 @@ export function Layout() {
 
       <header className={styles.top}>
         <p className={styles.brand}>
-          Ajanda <span className="numeral">{year}</span>
+          Ajanda <span className={`numeral ${styles.year}`}>{year}</span>
         </p>
         <button type="button" className={styles.command} onClick={() => setCommandOpen(true)}>
           <Icon name="calc" />
@@ -127,14 +153,18 @@ export function Layout() {
         ))}
         {/* Bölüm “Diğer”in altındaysa düğme de açık sekme gibi görünür: neredeyim sorusu cevapsız
             kalmasın. Hangisi olduğunu paneldeki `aria-current` söyler. */}
-        <Disclosure
+        <Menu
           label="Diğer"
           icon="menu"
-          side="above"
+          side="top"
           className={[styles.more, inMore && styles.current].filter(Boolean).join(' ')}
         >
-          {(close) => moreSections.map((item) => <Tab key={item.to} item={item} onClick={close} />)}
-        </Disclosure>
+          {moreSections.map((item) => (
+            <MenuLink key={item.to} to={item.to}>
+              <TabFace item={item} />
+            </MenuLink>
+          ))}
+        </Menu>
       </nav>
 
       <Toaster />

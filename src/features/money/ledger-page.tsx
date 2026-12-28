@@ -135,15 +135,15 @@ export function LedgerPage() {
       </div>
 
       <dl className={styles.totals}>
-        <div>
+        <div data-tone="green">
           <dt>Gelir</dt>
           <dd className="numeral">{formatMoneyShort(totals.income)}</dd>
         </div>
-        <div>
+        <div data-tone="orange">
           <dt>Gider</dt>
           <dd className="numeral">{formatMoneyShort(totals.expense)}</dd>
         </div>
-        <div data-negative={totals.left < 0 || undefined}>
+        <div data-tone="blue" data-negative={totals.left < 0 || undefined}>
           <dt>{totals.left < 0 ? 'Açık' : 'Kalan'}</dt>
           <dd className="numeral">{formatMoneyShort(Math.abs(totals.left))}</dd>
         </div>

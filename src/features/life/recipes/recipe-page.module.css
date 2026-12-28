@@ -87,14 +87,7 @@
   cursor: pointer;
 }
 
-.ingredients input {
-  width: 1.5rem;
-  height: 1.5rem;
-  margin: 0;
-  accent-color: var(--accent);
-}
-
-.ingredients input:checked + span {
+.ingredients [data-state='checked'] + span {
   color: var(--ink-soft);
   text-decoration: line-through;
 }

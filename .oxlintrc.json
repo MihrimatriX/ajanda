@@ -39,6 +39,12 @@
     "import/no-unassigned-import": "off",
     "import/no-cycle": "error",
     "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/label-has-associated-control": [
+      "error",
+      {
+        "controlComponents": ["CheckBox"]
+      }
+    ],
     "oxc/no-map-spread": "off",
     "unicorn/consistent-function-scoping": "off",
     "typescript/no-unsafe-type-assertion": "off",

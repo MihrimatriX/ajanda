@@ -1,5 +1,5 @@
 /**
- * Renk hesapları: karışım, WCAG karşıtlığı ve okunur renk bulma. Kapak rengini (Ayarlar) ve
+ * Renk hesapları: karışım, WCAG karşıtlığı ve okunur renk bulma. Tek rengi (Ayarlar) ve
  * kartvizitin renklerini kullanıcı seçer; okunurluğu bu dosya sağlar. tokens.css'teki `color-mix`
  * karışımları oranı ölçemediği için hesap burada, seçim anında yapılır.
  */

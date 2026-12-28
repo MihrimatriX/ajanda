@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { db } from '@/db/db';
 import type { Goal } from '@/db/schema';
 import { useFormAction } from '@/lib/form';
-import { clamp, formatNumber, parseNumber } from '@/lib/numbers';
+import { formatNumber, parseNumber } from '@/lib/numbers';
 import { byOrder, nextOrder } from '@/lib/order';
 import { newId } from '@/lib/random';
 import { useToday } from '@/lib/time';
@@ -17,6 +17,7 @@ import { Dialog } from '@/ui/dialog';
 import { TextField } from '@/ui/field';
 import { Form } from '@/ui/form';
 import { Empty, Section } from '@/ui/page';
+import { Progress } from '@/ui/progress';
 import { addToGoal, deleteGoal, stepFor } from './goal-store';
 import styles from './goals.module.css';
 
@@ -111,6 +112,7 @@ export function Goals() {
   return (
     <Section
       title="Günün hedefleri"
+      tone="blue"
       actions={
         <IconButton icon="add" size="s" label="Hedef ekle" onClick={() => setDialog('new')} />
       }
@@ -139,11 +141,11 @@ export function Goals() {
                   {goal.title}
                 </button>
                 <span className="tabular small">{amount}</span>
-                <progress
-                  aria-label={goal.title}
+                <Progress
+                  label={goal.title}
+                  value={value}
                   max={goal.target}
-                  // Hedef aşılınca sayı büyümeyi sürdürür, çubuk dolu kalır.
-                  value={clamp(value, 0, goal.target)}
+                  className={styles.bar}
                 />
                 <IconButton
                   size="s"

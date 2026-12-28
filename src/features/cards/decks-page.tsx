@@ -74,7 +74,7 @@ export function DecksPage() {
           sorulur: bildikçe seyrekleşir, bilemeyince başa döner.
         </Empty>
       ) : (
-        <ul className="tiles">
+        <ul className="tiles tones">
           {decks.map((deck) => {
             const cards = byDeck.get(deck.id) ?? [];
             const due = dueCards(cards, today).length;

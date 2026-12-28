@@ -1,5 +1,5 @@
 /**
- * `/ayarlar`: görünüm, yedek, tarayıcıdaki yer, dış servisler, örnek kayıtlar ve silme. Tema ve kapak rengi
+ * `/ayarlar`: görünüm, yedek, tarayıcıdaki yer, dış servisler, örnek kayıtlar ve silme. Tema ve renk
  * localStorage'da, kayıtlar IndexedDB'dedir; bu yüzden görünüm yedek dosyasına girmez, “Hepsini
  * sil” de ona dokunmaz.
  */
@@ -7,15 +7,14 @@ import { useEffect, useRef, useState } from 'react';
 import { clearAll, createBackup, readBackup, restoreBackup, type Backup } from '@/db/backup';
 import { useContentState } from '@/db/sample-state';
 import { serviceInfo, serviceNames, setService, useServices } from '@/db/services';
-import { readableOn } from '@/lib/color';
 import { formatDay, toDayKey } from '@/lib/dates';
 import { downloadText } from '@/lib/files';
 import { formatNumber } from '@/lib/numbers';
-import { COVER_CONTRAST, covers, setPreferences, usePreferences } from '@/lib/preferences';
+import { colors, setPreferences, toColor, usePreferences } from '@/lib/preferences';
 import { useToday } from '@/lib/time';
 import { Button } from '@/ui/button';
 import { ConfirmDialog } from '@/ui/dialog';
-import { Checkbox, ColorField, Segmented } from '@/ui/field';
+import { ColorField, Segmented, Switch } from '@/ui/field';
 import { Icon } from '@/ui/icon';
 import { Page, Section } from '@/ui/page';
 import { toast } from '@/ui/toast';
@@ -30,9 +29,9 @@ const themes = [
 ] as const;
 
 function Appearance() {
-  const { theme, cover } = usePreferences();
+  const { theme, color } = usePreferences();
   return (
-    <Section title="Görünüm">
+    <Section title="Görünüm" tone="violet">
       <Segmented
         label="Tema"
         hideLabel={false}
@@ -40,31 +39,32 @@ function Appearance() {
         value={theme}
         onChange={(value) => setPreferences({ theme: value })}
       />
-      <fieldset className={styles.covers}>
-        <legend className={styles.legend}>Kapak rengi</legend>
-        {covers.map(({ name, value }) => (
-          <label key={value}>
-            <input
-              type="radio"
-              name="cover"
-              className="sr-only"
-              checked={cover === value}
-              onChange={() => setPreferences({ cover: value })}
-            />
-            <span style={{ background: value }}>{cover === value && <Icon name="check" />}</span>
-            {name}
-          </label>
-        ))}
+      <fieldset className={styles.colors}>
+        <legend className={styles.legend}>Renk</legend>
+        {[{ name: 'Renkli', vivid: null, deep: null }, ...colors].map(({ name, vivid, deep }) => {
+          const chosen = (color?.vivid ?? null) === vivid;
+          return (
+            <label key={name}>
+              <input
+                type="radio"
+                name="color"
+                className="sr-only"
+                checked={chosen}
+                onChange={() => setPreferences({ color: vivid ? { vivid, deep } : null })}
+              />
+              <span data-many={!vivid || undefined} style={{ background: vivid ?? undefined }}>
+                {chosen && <Icon name="check" />}
+              </span>
+              {name}
+            </label>
+          );
+        })}
       </fieldset>
       <ColorField
         label="Kendi rengin"
-        hint="Açık bir renk seçersen, üstündeki yazı okunsun diye koyulaşır."
-        value={cover}
-        // Kapağın üstündeki yazı beyaz; renk 4,5:1 karşıtlığa ulaşana kadar koyulaştırılıp
-        // saklanır.
-        onChange={(event) =>
-          setPreferences({ cover: readableOn(event.target.value, '#ffffff', COVER_CONTRAST) })
-        }
+        hint="“Renkli”de her bölüm kendi rengindedir. Tek renk seçersen hepsi o olur; yazılar okunsun diye tonunu ajanda ayarlar."
+        value={color?.vivid ?? '#8257ff'}
+        onChange={(event) => setPreferences({ color: toColor(event.target.value) })}
       />
     </Section>
   );
@@ -99,7 +99,7 @@ function BackupSection() {
   };
 
   return (
-    <Section title="Yedek">
+    <Section title="Yedek" tone="green">
       <p>
         Kayıtların yalnız bu tarayıcıda durur, hiçbir yere gönderilmez. Tarayıcı verilerini
         temizlersen onlar da gider; arada bir yedek al. Başka cihaza taşımanın yolu da bu dosyadır.
@@ -165,7 +165,7 @@ function Storage() {
   }, []);
   if (!state) return null;
   return (
-    <Section title="Tarayıcıdaki yer">
+    <Section title="Tarayıcıdaki yer" tone="blue">
       <p>
         {formatNumber(state.bytes / 1_048_576, 1)} MB kullanılıyor.{' '}
         {state.persisted
@@ -197,7 +197,7 @@ function Storage() {
 function OutsideData() {
   const services = useServices();
   return (
-    <Section title="Dış veri">
+    <Section title="Dış veri" tone="orange">
       <p className="muted">
         Bu dördü internetten bilgi alır ve kapalı gelir. Açtığın servis IP adresini görür;
         kayıtların hiçbirine gitmez. Kapatınca ondan gelen bilgi de silinir.
@@ -217,14 +217,10 @@ function OutsideData() {
                   </a>
                 </span>
               </p>
-              <Checkbox
-                label={
-                  <>
-                    Açık<span className="sr-only">: {label}</span>
-                  </>
-                }
+              <Switch
+                label={<span className="sr-only">{label}</span>}
                 checked={services[name]}
-                onChange={(event) => void setService(name, event.target.checked)}
+                onChange={(open) => void setService(name, open)}
               />
             </div>
           );

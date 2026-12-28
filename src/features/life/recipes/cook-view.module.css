@@ -30,7 +30,7 @@
   gap: var(--s4);
   min-height: 16rem;
   padding-top: var(--s4);
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--vivid);
 }
 
 .position {

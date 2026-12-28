@@ -26,7 +26,7 @@ değişmelidir, yoksa hiçbir PR birleşemez.
   `mockServices` servisleri açar, bağlantı yok ve sınır doldu hâllerini de kurar.
 - [styles.test.ts](../src/test/styles.test.ts) stil dosyalarını metin olarak tarar: ortak bir sınıf modülde `:global`
   olmadan yazılmışsa kırmızı olur.
-- jsdom'da olmayan parçalar (`<dialog>`, `ResizeObserver`, işaretçi yakalama) [setup.ts](../src/test/setup.ts)de
+- jsdom'da olmayan parçalar (`ResizeObserver`, `matchMedia`, işaretçi yakalama) [setup.ts](../src/test/setup.ts)de
   en küçük karşılığıyla tamamlanır.
 
 **Seçim:** Alternatif, bileşen bileşen taklitli (mock) testlerdi. Daha hızlıdırlar ama form, sorgu ve adres

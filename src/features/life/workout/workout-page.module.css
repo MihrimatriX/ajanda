@@ -38,14 +38,13 @@
   bottom: var(--nav-height, 0px);
   z-index: 2;
   background: var(--paper);
-  border-bottom: 1px solid var(--ink);
 }
 
 /* Sayaçla aynı yükseklik: “Tamam”a basınca alttaki düğme yerinden oynamaz. */
 .idle {
   display: flex;
   align-items: center;
-  min-height: calc(6rem + 1px);
+  min-height: 6rem;
 }
 
 .buttons > * {

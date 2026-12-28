@@ -167,7 +167,8 @@ table {
 }
 
 /*
- * Açılıp gidilen kayıtların fişleri (deste, tarif, oyun). İçindeki tek bağlantının `::after`i fişi
+ * Açılıp gidilen kayıtların renkli fişleri (deste, tarif, oyun); liste `tones` da alırsa her fiş ayrı
+ * renktedir. İçindeki tek bağlantının `::after`i fişi
  * kaplar: her yeri basılır, ekran okuyucuda ise yine tek bağlantı vardır. İkinci bir düğme
  * gerekiyorsa `position: relative` alır ve üstte kalır.
  */
@@ -181,12 +182,11 @@ table {
   position: relative;
   min-width: 0;
   padding: var(--s4);
-  border: 1px solid var(--line);
   border-radius: var(--radius-l);
-  background: var(--paper);
+  background: var(--accent-soft);
   transition:
-    border-color 120ms,
-    background-color 120ms;
+    translate 150ms var(--ease),
+    background-color 150ms;
 }
 
 .tile a {
@@ -218,9 +218,65 @@ table {
 
 @media (hover: hover) {
   .tile:hover {
-    border-color: var(--line-strong);
-    background: var(--paper-sunk);
+    translate: 0 -2px;
+    background: var(--accent-mid);
   }
+}
+
+/*
+ * Açılan seçim listesi: biçimlemeyi bilen tarayıcıda (`base-select`) ajandanın renklerini alır, bilmeyende
+ * sistemin listesi kalır. Telefonda her zaman sistemin seçicisi açılır.
+ */
+select {
+  appearance: none;
+}
+
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker-icon {
+      display: none;
+    }
+
+    ::picker(select) {
+      margin-block: var(--s1);
+      padding: var(--s1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--lift);
+    }
+
+    option {
+      min-height: 2.25rem;
+      padding: 0 var(--s3);
+      border-radius: 6px;
+    }
+
+    option:hover,
+    option:focus-visible {
+      outline: none;
+      background: var(--accent-soft);
+    }
+
+    option:checked {
+      font-weight: 650;
+    }
+
+    option::checkmark {
+      color: var(--accent);
+    }
+  }
+}
+
+/* Radix pencere açıkken gövdeyi kilitler ve kaydırma çubuğunun payını ekler; o pay burada hep durur. */
+body[data-scroll-locked] {
+  margin-right: 0 !important;
 }
 
 /* Tarayıcının üçgeni yerine, öbür simgelerle aynı kalınlıkta bir ok. */
@@ -282,7 +338,10 @@ details[open] > summary::before {
   }
 }
 
-/* `none` değil 1 ms: canlandırmaya bağlı davranış (`.loading`in 300 ms gecikmesi gibi) sürsün. */
+/*
+ * Canlandırma `none` değil 1 ms: ona bağlı davranış (`.loading`in 300 ms gecikmesi gibi) sürsün. Geçiş ise
+ * sıfır: 1 ms de her öğeye bütün özellikleri için geçiş verir, tema değişince yazılar zeminden geç döner.
+ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -290,7 +349,7 @@ details[open] > summary::before {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation-duration: 1ms !important;
-    transition-duration: 1ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }

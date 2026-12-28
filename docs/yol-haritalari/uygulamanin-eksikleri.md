@@ -100,7 +100,7 @@ Sekme eski sürümdeyken yeni sürüm yayınlanırsa, açılmamış bir sayfanı
 
 ### B3 Kendiliğinden ve şifreli yedek
 
-Yedek bugün elle alınır, şifresizdir; tema ve kapak rengi içine girmez.
+Yedek bugün elle alınır, şifresizdir; tema ve renk içine girmez.
 
 - **Adımlar:**
   1. Son yedeğin tarihini sakla; iki haftayı geçince Bugün'de tek satır hatırlatma.
@@ -157,9 +157,9 @@ Bir bölüm başka bölümün iç dosyasını içe aktarabilir; katman kuralın�
 
 ### C3 İlk açılıştaki boş ekran
 
-Sayfanın kodu inene kadar yalnız kapak rengi görünür.
+Sayfanın kodu inene kadar yalnız bölümün rengi görünür.
 
-- **Adımlar:** `index.html`e kapak, sayfa kâğıdı ve sekme çizgilerini satır içi CSS ile koy; React çizince yerini alsın.
+- **Adımlar:** `index.html`e kâğıdı ve ayraçları satır içi CSS ile koy; React çizince yerini alsın.
 - **Boy:** küçük. **Bitti:** yavaş ağ benzetiminde ilk boyama ile son hâl arasında sıçrama yok.
 
 ## D. Bugün

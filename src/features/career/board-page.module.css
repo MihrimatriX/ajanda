@@ -4,12 +4,12 @@
   justify-content: flex-end;
 }
 
-/* Sütunlar kutu değil, defterin düşey çizgileriyle ayrılır. */
+/* Her aşama kendi renginde bir sütundur, başvurular üstünde beyaz fişlerdir. */
 .board {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s3);
   min-height: 24rem;
-  margin-inline: calc(var(--s3) * -1);
 }
 
 .board > section {
@@ -17,16 +17,13 @@
   grid-template-rows: auto 1fr;
   gap: var(--s3);
   min-width: 0;
-  padding: 0 var(--s3);
-}
-
-.board > section + section {
-  border-inline-start: 1px solid var(--line);
+  padding: var(--s3);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
 }
 
 .board h2 {
-  padding-bottom: var(--s2);
-  border-bottom: 2px solid var(--ink);
+  color: var(--accent);
   font-size: var(--text-m);
 }
 
@@ -38,8 +35,10 @@
   display: grid;
   grid-template-columns: 1.75rem minmax(0, 1fr) auto;
   align-items: start;
-  padding: var(--s2) 0;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s2);
+  padding: var(--s3) var(--s2);
+  border-radius: var(--radius);
+  background: var(--paper);
 }
 
 .text {
@@ -68,7 +67,7 @@
   margin-top: -2px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: none;
   color: var(--ink-soft);
 }
@@ -86,7 +85,7 @@
 }
 
 /*
- * `Disclosure` etiketini yazıyla da basar; burada yalnız simge görünür, ad ekran okuyucuya kalır.
+ * `Menu` etiketini yazıyla da basar; burada yalnız simge görünür, ad ekran okuyucuya kalır.
  */
 .more span {
   position: absolute;

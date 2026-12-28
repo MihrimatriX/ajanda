@@ -8,28 +8,8 @@
   max-width: 46rem;
 }
 
-.progress {
-  appearance: none;
-  width: 100%;
-  height: 4px;
-  border: 0;
-  background: var(--line);
-}
-
-.progress::-webkit-progress-bar {
-  background: var(--line);
-}
-
-.progress::-webkit-progress-value {
-  background: var(--accent);
-}
-
-.progress::-moz-progress-bar {
-  background: var(--accent);
-}
-
 /*
- * Çizgili dosya kartı: üstte kapak renginde tek çizgi, altında soluk satırlar. Yazı satırların
+ * Çizgili dosya kartı: üstte bölümün renginde tek çizgi, altında soluk satırlar. Yazı satırların
  * üstüne otursun diye üst boşluk, soru ile cevabın arası ve satır yüksekliği hep 2rem katıdır.
  */
 .card {
@@ -82,6 +62,16 @@
   justify-content: space-between;
   min-height: 3.5rem;
   text-align: start;
+}
+
+/* “Bildim” dolu düğmedir (`primary`), öbürleri kendi renginin açık tonunda. */
+.grades button:not(:nth-child(3)) {
+  border-color: transparent;
+  background: var(--accent-soft);
+}
+
+.grades button:not(:nth-child(3)):hover {
+  background: var(--accent-mid);
 }
 
 .grades small {

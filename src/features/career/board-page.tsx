@@ -13,10 +13,10 @@ import { useFormAction } from '@/lib/form';
 import { useToday } from '@/lib/time';
 import { Button } from '@/ui/button';
 import { Dialog } from '@/ui/dialog';
-import { Disclosure } from '@/ui/disclosure';
 import { TextField } from '@/ui/field';
 import { Form } from '@/ui/form';
 import { Icon } from '@/ui/icon';
+import { Menu, MenuItem } from '@/ui/menu';
 import { Empty } from '@/ui/page';
 import { SortableColumn, SortableItem, SortableLists, type DragHandle } from '@/ui/sortable-lists';
 import {
@@ -25,6 +25,7 @@ import {
   groupByStage,
   saveBoard,
   stageNames,
+  stageTones,
   useApplications,
 } from './applications';
 import styles from './board-page.module.css';
@@ -110,24 +111,15 @@ function BoardCard({
         <span className="small">{role}</span>
         {note && <span className="muted small">{note}</span>}
       </span>
-      <Disclosure label={`Aşamayı değiştir: ${company}`} icon="more" className={styles.more}>
-        {(close) =>
-          stages
-            .filter((target) => target !== stage)
-            .map((target) => (
-              <button
-                key={target}
-                type="button"
-                onClick={() => {
-                  close();
-                  void changeStage(application, target, today);
-                }}
-              >
-                {stageNames[target]}
-              </button>
-            ))
-        }
-      </Disclosure>
+      <Menu label={`Aşamayı değiştir: ${company}`} icon="more" className={styles.more}>
+        {stages
+          .filter((target) => target !== stage)
+          .map((target) => (
+            <MenuItem key={target} onSelect={() => changeStage(application, target, today)}>
+              {stageNames[target]}
+            </MenuItem>
+          ))}
+      </Menu>
     </>
   );
 }
@@ -162,7 +154,11 @@ export function BoardPage() {
             // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
             <div className={styles.board} role="region" aria-label="Başvuru panosu" tabIndex={0}>
               {stages.map((stage) => (
-                <section key={stage} aria-labelledby={`asama-${stage}`}>
+                <section
+                  key={stage}
+                  aria-labelledby={`asama-${stage}`}
+                  data-tone={stageTones[stage]}
+                >
                   <h2 id={`asama-${stage}`}>
                     {stageNames[stage]} <span className="muted tabular">{lists[stage].length}</span>
                   </h2>

@@ -1,49 +1,121 @@
 /*
- * Fikir: basılı ajanda. Ekran kapak rengindedir, içerik kapağın üstündeki kâğıttadır,
- * bölümler kâğıdın kenarından çıkan dizin sekmeleridir. Baskı iki renktir: mürekkep ve kapak rengi.
- * Kırmızı süs değildir: takvimdeki pazar, geciken iş, aşılan bütçe, hata ve silme.
+ * Fikir: renkli ayraçlı bir ajanda. İçerik beyaz kâğıtta durur, her bölümün kenardaki ayracı kendi
+ * rengindedir; hangi bölüm açıksa masa, düğmeler ve seçili öğeler de o renge bürünür.
+ *
+ * Bir renk iki değerle tanımlanır: `--vivid` canlı hâli (ayraç, simge kutusu, çubuk), `--deep` aynı
+ * rengin yazı olarak okunan hâli. Gerisi bunlardan türer. Rengi `data-tone` seçer: belgenin kökünde
+ * bölümünki (app/layout.tsx), içeride tek bir parçanınki. `.tones` ise çocuklarını sırayla boyar.
  *
  * Bileşenler renk kodu yazmaz, buradaki değişkenleri kullanır. Koyu tema ayrı bir blok değildir:
  * `light-dark(açık, koyu)` hangi değeri alacağını `color-scheme`den okur. Bu dosyanın dışında kalan
  * renkler, temadan bağımsız olması gerekenlerdir (CV kâğıdı, çizim zemini, kartvizit).
+ *
+ * Kırmızı süs değildir: takvimdeki pazar, geciken iş, aşılan bütçe, hata ve silme.
  */
+
+/* `--one`, Ayarlar'da tek renk seçilince yazılır (lib/preferences.ts); o zaman bütün tonlar o renktir. */
+:root,
+[data-tone='violet'],
+.tones > :nth-child(9n + 1) {
+  --vivid: var(--one, #8257ff);
+  --deep: var(--one-deep, #5f2eea);
+}
+
+[data-tone='rose'],
+.tones > :nth-child(9n + 4) {
+  --vivid: var(--one, #ff4d7d);
+  --deep: var(--one-deep, #d0124f);
+}
+
+[data-tone='orange'],
+.tones > :nth-child(9n + 2) {
+  --vivid: var(--one, #ff8a1f);
+  --deep: var(--one-deep, #b34700);
+}
+
+[data-tone='green'],
+.tones > :nth-child(9n + 5) {
+  --vivid: var(--one, #12b76a);
+  --deep: var(--one-deep, #067a48);
+}
+
+[data-tone='blue'],
+.tones > :nth-child(9n + 6) {
+  --vivid: var(--one, #2e90fa);
+  --deep: var(--one-deep, #175cd3);
+}
+
+[data-tone='teal'],
+.tones > :nth-child(9n + 3) {
+  --vivid: var(--one, #06b6c4);
+  --deep: var(--one-deep, #0b7285);
+}
+
+[data-tone='lime'],
+.tones > :nth-child(9n + 8) {
+  --vivid: var(--one, #7cb518);
+  --deep: var(--one-deep, #4a7a00);
+}
+
+[data-tone='indigo'],
+.tones > :nth-child(9n) {
+  --vivid: var(--one, #5b6ef5);
+  --deep: var(--one-deep, #3f45d1);
+}
+
+[data-tone='pink'],
+.tones > :nth-child(9n + 7) {
+  --vivid: var(--one, #e64bd0);
+  --deep: var(--one-deep, #b01a9a);
+}
+
+[data-tone='slate'] {
+  --vivid: var(--one, #7a7593);
+  --deep: var(--one-deep, #524d6b);
+}
+
+/*
+ * Türeyenler. Değişken, yazıldığı öğede hesaplanır: yalnız kökte dursalar içerideki `data-tone`
+ * onları değiştiremezdi. Bu yüzden liste, tonu değişebilen her öğeyi sayar.
+ */
+:root,
+[data-tone],
+.tones > * {
+  --accent: light-dark(var(--deep), color-mix(in oklab, var(--vivid) 62%, white));
+  --on-accent: light-dark(#fff, #17122a);
+  --accent-soft: light-dark(
+    color-mix(in oklab, var(--vivid) 14%, white),
+    color-mix(in oklab, var(--vivid) 24%, #1b1728)
+  );
+  /* Açık zeminin bir koyusu: üzerine gelinen fiş, çubuğun boş kısmı. */
+  --accent-mid: light-dark(
+    color-mix(in oklab, var(--vivid) 26%, white),
+    color-mix(in oklab, var(--vivid) 38%, #1b1728)
+  );
+}
+
 :root {
   color-scheme: light dark;
 
-  /* Ayarlar'dan değişir; lib/preferences.ts yazar. */
-  --cover: #1d4d3f;
-
-  /* Masa: kapağın kendisi. Koyu temada karartılır, rengi yine belli olur. */
-  --desk: light-dark(var(--cover), color-mix(in oklab, var(--cover) 42%, #070a09));
-  --desk-tab: light-dark(
-    color-mix(in oklab, var(--cover) 86%, white),
-    color-mix(in oklab, var(--cover) 62%, #0b0f0e)
+  /* Masa: açık bölümün renginden bir gölge. */
+  --desk: light-dark(
+    color-mix(in oklab, var(--vivid) 20%, white),
+    color-mix(in oklab, var(--vivid) 14%, #0e0b18)
   );
-  --on-desk: #fff;
 
   /* Kâğıt ve mürekkep. */
-  --paper: light-dark(#fff, #1b1f1e);
-  --paper-sunk: light-dark(#f2f5f3, #242a28);
-  --line: light-dark(#d8dedb, #353d3a);
-  --line-strong: light-dark(#7d8984, #76827d);
-  --ink: light-dark(#17201d, #edf1ef);
-  --ink-soft: light-dark(#53605b, #a7b2ad);
-  /*
-   * Vurgu kapaktan türer. Açık temada kapağın kendisidir; beyaz üstünde okunduğu, renk seçilirken
-   * güvenceye alınır (lib/color.ts, readableOn). Koyu temada beyaza yaklaştırılır.
-   */
-  --accent: light-dark(var(--cover), color-mix(in oklab, var(--cover) 38%, white));
-  --on-accent: light-dark(#fff, #0d1311);
-  --accent-soft: light-dark(
-    color-mix(in oklab, var(--cover) 11%, white),
-    color-mix(in oklab, var(--cover) 34%, #1b1f1e)
-  );
-  --red: light-dark(#bf1524, #ff9189);
-  --red-soft: light-dark(#fdeceb, #43211f);
+  --paper: light-dark(#fff, #1b1728);
+  --paper-sunk: light-dark(#f6f4fb, #262137);
+  --line: light-dark(#e6e2f0, #37314b);
+  --line-strong: light-dark(#8a84a0, #7d7698);
+  --ink: light-dark(#1d1830, #f3f0fb);
+  --ink-soft: light-dark(#5b5570, #b6b0c9);
+  --red: light-dark(#c81224, #ff9189);
+  --red-soft: light-dark(#ffeceb, #48202a);
 
-  /* İki dizili grafikler. Kapaktan türemez: hangi kapak seçilirse seçilsin iki dizi ayrılsın. */
-  --chart-1: light-dark(#257de0, #338ced);
-  --chart-2: light-dark(#ec6821, #e76624);
+  /* İki dizili grafikler. Bölümün renginden türemez: iki dizi her sayfada ayrılsın. */
+  --chart-1: light-dark(#2580ea, #4a9bff);
+  --chart-2: light-dark(#ea6a0a, #ff8a3d);
 
   --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --text-s: 0.875rem;
@@ -59,11 +131,11 @@
   --s6: 2rem;
   --s7: 3rem;
 
-  --radius: 6px;
-  --radius-l: 10px;
+  --radius: 10px;
+  --radius-l: 16px;
   /* Düğme ve alan yüksekliği; dokunmatikte aşağıda büyür. */
   --control: 2.5rem;
-  --lift: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 28px rgb(0 0 0 / 0.18);
+  --lift: 0 1px 2px rgb(29 24 48 / 0.1), 0 12px 32px rgb(29 24 48 / 0.18);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 

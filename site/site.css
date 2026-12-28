@@ -1,7 +1,8 @@
 /*
- * Tanıtım sayfası. Uygulamanın kendi görünümüdür: kapak renginde masa, üstünde kâğıt, kenarda dizin
- * sekmeleri. Renkler ve ölçüler uygulamanın tokens.css'inden gelir (scripts/build-pages.mjs
- * kopyalar); koyu tema da oradaki `light-dark` ile kendiliğinden olur.
+ * Tanıtım sayfası. Uygulamanın kendi görünümüdür: renkli masa, üstünde kâğıt, kenarda her bölümün
+ * renginde bir ayraç. Kaydırdıkça masa da okunan bölümün rengine geçer (sayfanın sonundaki betik).
+ * Renkler ve ölçüler uygulamanın tokens.css'inden gelir (scripts/build-pages.mjs kopyalar); koyu tema
+ * da oradaki `light-dark` ile kendiliğinden olur.
  */
 @font-face {
   font-family: 'Archivo Variable';
@@ -59,8 +60,9 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  font-weight: 700;
+  font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.375rem);
+  font-weight: 750;
+  color: var(--accent);
 }
 
 p,
@@ -83,11 +85,6 @@ img {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-.top :focus-visible,
-.tabs :focus-visible {
-  outline-color: var(--on-desk);
 }
 
 .numeral {
@@ -130,21 +127,25 @@ img {
   align-items: center;
   gap: var(--s4);
   padding: var(--s3) 0;
-  color: var(--on-desk);
 }
 
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--s2);
   margin-inline-end: auto;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.3125rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 }
 
+/* Beyaz yazı derin renkte okunur; canlı hâli turuncuda yetmez. */
 .brand span {
-  font-size: 1.375rem;
-  opacity: 0.8;
+  padding: 0.3em 0.45em 0.25em;
+  border-radius: 7px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 1.125rem;
 }
 
 .plain {
@@ -166,12 +167,18 @@ img {
 }
 
 .open {
-  background: #fff;
-  color: #17201d;
+  border-radius: 999px;
 }
 
-.open:hover {
-  background: #e9eeeb;
+.open,
+.button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.open:hover,
+.button.primary:hover {
+  background: color-mix(in oklab, var(--accent) 86%, var(--ink));
 }
 
 .button {
@@ -180,17 +187,12 @@ img {
 }
 
 .button:hover {
-  background: var(--paper-sunk);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .button.primary {
   border-color: transparent;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.button.primary:hover {
-  background: color-mix(in oklab, var(--accent) 88%, var(--ink));
 }
 
 .tabs {
@@ -200,7 +202,7 @@ img {
   align-self: start;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--s1);
   padding-top: var(--s4);
 }
 
@@ -210,12 +212,23 @@ img {
   min-height: 2.5rem;
   margin-inline-start: var(--s2);
   padding: 0 var(--s3);
-  border-radius: 7px 0 0 7px;
-  background: var(--desk-tab);
-  color: var(--on-desk);
-  font-weight: 600;
+  border-radius: 14px 0 0 14px;
+  background: var(--accent-mid);
+  color: var(--ink);
+  font-weight: 650;
   text-decoration: none;
   transition: margin 160ms var(--ease);
+}
+
+/* Uygulamadaki simge kutusunun yerine renkli nokta. */
+.tabs a::before {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-inline-end: var(--s2);
+  border-radius: 4px;
+  background: var(--vivid);
 }
 
 .tabs a:hover {
@@ -225,15 +238,10 @@ img {
 .tabs a[aria-current] {
   margin-inline-start: 0;
   background: var(--paper);
-  color: var(--ink);
 }
 
 .tabs a:focus-visible {
   outline-offset: -3px;
-}
-
-.tabs a[aria-current]:focus-visible {
-  outline-color: var(--accent);
 }
 
 .tabs .apart {
@@ -247,7 +255,7 @@ img {
   grid-area: sheet;
   min-width: 0;
   padding-inline: var(--edge);
-  border-radius: 3px 12px 12px 3px;
+  border-radius: 14px 24px 24px 24px;
   background: var(--paper);
 }
 
@@ -256,7 +264,7 @@ img {
 }
 
 .sheet > * + * {
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .hero {
@@ -268,23 +276,30 @@ img {
 
 .leaf {
   flex: none;
-  width: 11rem;
-  border-block: 2px solid var(--ink);
+  align-self: start;
+  width: 13rem;
+  overflow: clip;
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
 }
 
 .leaf .month {
-  padding-block: var(--s2);
+  padding: var(--s2) var(--s4);
+  background: var(--deep);
+  color: #fff;
   font-weight: 650;
 }
 
 .leaf .day {
-  padding-block: var(--s2);
-  font-size: 10rem;
+  padding: var(--s4) var(--s4) var(--s2);
+  color: var(--accent);
+  font-size: 9rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .leaf .weekday {
-  padding-block: var(--s2) var(--s3);
+  padding: 0 var(--s4) var(--s4);
   font-size: var(--text-xl);
   font-weight: 700;
 }
@@ -323,11 +338,19 @@ img {
   gap: var(--s5);
 }
 
-/* Görüntüler uzundur; üst kısmı yeter. Çerçeve, koyu temada kâğıttan ayrılsın diye var. */
-.wide img,
-.side img {
-  border: 1px solid var(--line);
-  border-radius: 10px;
+/* Görüntü, bölümün açık tonunda bir zeminin üstünde durur; altı zeminle birlikte kesilir. */
+.shot {
+  display: block;
+  overflow: clip;
+  padding: clamp(var(--s3), 3vw, var(--s6)) clamp(var(--s3), 3vw, var(--s6)) 0;
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
+}
+
+/* Görüntüler uzundur; üst kısmı yeter. */
+.shot img {
+  border-radius: 10px 10px 0 0;
+  box-shadow: var(--lift);
   object-fit: cover;
   object-position: top;
 }
@@ -362,6 +385,7 @@ img {
 }
 
 .facts dt {
+  color: var(--accent);
   font-weight: 650;
 }
 
@@ -395,30 +419,28 @@ footer {
   }
 
   .sheet {
-    border-radius: 10px 10px 0 0;
+    border-radius: 20px 20px 0 0;
   }
 
   .leaf {
     width: 100%;
     display: grid;
-    grid-template: 'day month' 'day weekday' / auto 1fr;
+    grid-template: 'month month' 'day weekday' / auto 1fr;
     align-items: center;
-    column-gap: var(--s4);
   }
 
   .leaf .day {
     grid-area: day;
+    padding-bottom: var(--s3);
     font-size: 5.5rem;
   }
 
   .leaf .month {
-    align-self: end;
-    padding-block: 0;
+    grid-area: month;
   }
 
   .leaf .weekday {
-    align-self: start;
-    padding-block: 0;
+    padding: 0;
   }
 }
 
@@ -437,6 +459,7 @@ footer {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+    transition: background-color 400ms;
   }
 }
 

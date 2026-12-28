@@ -71,11 +71,7 @@ export function PianoPage() {
                 }))}
               />
             </div>
-            <Checkbox
-              label="Nota adları"
-              checked={showNames}
-              onChange={(event) => setShowNames(event.target.checked)}
-            />
+            <Checkbox label="Nota adları" checked={showNames} onChange={setShowNames} />
           </div>
           <Keyboard
             active={piano.active}

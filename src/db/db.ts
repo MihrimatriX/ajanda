@@ -142,7 +142,7 @@ export const emptyDocuments: Documents = {
     showPhoto: true,
     showSignature: false,
   },
-  businessCard: { pattern: 'plain', from: '#1d4d3f', to: '#0d2a22', angle: 135, company: '' },
+  businessCard: { pattern: 'plain', from: '#5f2eea', to: '#3a1699', angle: 135, company: '' },
   signature: [],
   photo: '',
   bill: { people: [], items: [], tipPercent: 0 },
