@@ -1,0 +1,12 @@
+/* Hikâye sayfası: “Bu sahneden dene” şeridi. */
+.trial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  max-width: 62ch;
+  margin-bottom: var(--s5);
+  padding: var(--s2) var(--s3);
+  background: var(--paper-sunk);
+}
