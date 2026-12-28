@@ -36,14 +36,16 @@ sınanmadı. Görünüm ve koyu tema Chrome'da bir kez gözden geçirildi; kendi
   3. TalkBack ya da VoiceOver ile görev ekleme ve kart çalışma.
 - **Boy:** küçük. **Bitti:** bulunanlar iş olarak yazıldı.
 
-### A3 Her gönderimde otomatik denetim
+### A3 Otomatik denetimin kalanı
+
+[denetim.yml](../../.github/workflows/denetim.yml) her gönderimde `npm run check`i Node 22 ve 26 ile çalıştırır
+([testler](../test.md#kendiliğinden-denetim)). Açık bulunan pakette GitHub uyarı verir (Dependabot uyarıları). Kırmızı
+denetim ise birleştirmeyi ve yayını durdurmaz.
 
 - **Adımlar:**
-  1. `.github/workflows/denetim.yml`: `npm ci` ve `npm run check`; Node 22 ve 24.
+  1. `main` için kural: denetim geçmeden birleştirme kapalı (depo ayarı, Rules).
   2. A1'den sonra ayrı iş olarak tarayıcı testleri, yalnız `main`e giden isteklerde.
-  3. Bağımlılık güncelleme isteği (Dependabot), haftada bir ve gruplu.
-- **Seçim:** Özel depoda çalışma süresi ücretsiz planda aylık 12 dolarlık kullanımla sınırlıdır, herkese açık
-  depoda ücretsizdir. Kota derdi varsa aynı komut commit öncesi yerelde çalıştırılır.
+  3. `.github/dependabot.yml`: güncelleme isteği, haftada bir ve gruplu.
 - **Boy:** küçük. **Bitti:** kırmızı denetim birleştirmeyi durduruyor.
 
 ### A4 Yayının güvenlik başlıkları
@@ -381,7 +383,6 @@ hikâyede seçeneklerin sırası değişmez, görsel şakanın taslağı saklanm
 28 Aralık 2026'da okundu:
 
 - Dexie Cloud fiyatları: <https://dexie.org/pricing>
-- GitHub Actions kullanımı: <https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions>
 - Frankfurter ve TCMB: <https://frankfurter.dev/providers/tcmb/>
 
 Paket sürümleri aynı gün npm'den alındı. Başlamadan önce her kütüphanenin güncel belgesine bakılmalı.
