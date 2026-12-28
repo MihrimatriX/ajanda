@@ -1,0 +1,95 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  gap: var(--s6) var(--s7);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: center;
+  gap: var(--s2);
+}
+
+.stage canvas {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: min(34rem, 70dvh);
+  object-fit: contain;
+  background: var(--paper-sunk);
+  touch-action: none;
+  cursor: grab;
+}
+
+.stage canvas[data-dragging] {
+  cursor: grabbing;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s6);
+}
+
+.looks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.looks [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--s6) var(--s7);
+}
+
+.drop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: start;
+  gap: var(--s4);
+  min-height: 18rem;
+  padding: var(--s5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.drop > p {
+  max-width: 48ch;
+}
+
+.drop[data-over] {
+  border-style: solid;
+  background: var(--accent-soft);
+}
+
+.error {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.saved {
+  width: 9rem;
+}
+
+@media (max-width: 60rem) {
+  .page,
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage canvas {
+    height: auto;
+    width: min(100%, 24rem);
+    max-height: 60dvh;
+  }
+}

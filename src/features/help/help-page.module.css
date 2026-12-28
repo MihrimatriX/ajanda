@@ -1,0 +1,96 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s7);
+}
+
+.faq {
+  max-width: 48rem;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.faq summary {
+  padding: var(--s3) 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq summary:hover {
+  color: var(--accent);
+}
+
+.faq details > div {
+  max-width: 62ch;
+  padding: 0 0 var(--s4) 1.1rem;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+}
+
+.examples div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: var(--s4);
+}
+
+.examples dt {
+  font-weight: 600;
+}
+
+.examples dd {
+  color: var(--ink-soft);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.filters > :last-child {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+}
+
+.list {
+  columns: 3 17rem;
+  column-gap: var(--s6);
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: var(--s2);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.list li > span {
+  padding-top: 0.2rem;
+  font-size: 1.375rem;
+  color: var(--accent);
+}
+
+.list li[data-out] > span {
+  color: var(--ink-soft);
+}
+
+.list a,
+.list strong {
+  font-weight: 600;
+}
+
+.list li[data-out] strong {
+  font-weight: 500;
+}

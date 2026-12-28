@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Görev, odak, defter, para, kart ve iş başvurusu için tek kişilik günlük ajanda. Kayıtlar yalnız bu tarayıcıda durur."
+    />
+    <meta name="theme-color" content="#1d4d3f" />
+    <title>Ajanda</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Görünüm tercihi ilk boyamadan önce uygulanır (bkz. src/lib/preferences.ts).
+      try {
+        const p = JSON.parse(localStorage.getItem('ajanda:tercihler') || '{}');
+        if (p.theme === 'light' || p.theme === 'dark')
+          document.documentElement.dataset.theme = p.theme;
+        if (/^#[\da-f]{6}$/i.test(p.cover)) {
+          document.documentElement.style.setProperty('--cover', p.cover);
+          document.querySelector('meta[name="theme-color"]').content = p.cover;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Ajanda'nın çalışması için JavaScript açık olmalı.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

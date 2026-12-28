@@ -1,0 +1,51 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--s6) var(--s7);
+}
+
+.cards button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 6rem;
+  gap: var(--s1) var(--s4);
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s2) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.cards button:hover {
+  background: var(--paper-sunk);
+}
+
+.cards button > :last-child {
+  text-align: end;
+}
+
+.missing {
+  font-style: normal;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 60rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  .cards button {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cards button > :nth-child(2) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}

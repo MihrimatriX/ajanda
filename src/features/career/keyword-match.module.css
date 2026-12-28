@@ -1,0 +1,20 @@
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s2);
+  margin-top: var(--s2);
+}
+
+.words li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 2px var(--s2) 2px var(--s1);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.words[data-found] li {
+  border-color: transparent;
+  background: var(--accent-soft);
+}

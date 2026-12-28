@@ -1,0 +1,147 @@
+/*
+ * Ölçüler milimetredir. `--mm`, kâğıdın ekrandaki genişliğinin 210'da biridir (100cqi / 210):
+ * önizleme daralınca yazı ve boşluklar birlikte küçülür, satırlar aynı yerden kırılır. Yazdırırken
+ * gerçek 1mm olur. Kapsayıcı kendi genişliğini `cqi` ile okuyamadığı için kâğıt iki öğedir.
+ */
+.paper {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 210mm;
+  background: #fff;
+  color: #17201d;
+  color-scheme: light;
+  outline: 1px solid var(--line);
+  box-shadow: 0 1px 10px rgb(0 0 0 / 0.1);
+}
+
+.cv {
+  --mm: calc(100cqi / 210);
+
+  min-height: calc(297 * var(--mm));
+  padding: calc(16 * var(--mm)) calc(17 * var(--mm));
+  font-size: calc(3.55 * var(--mm));
+  line-height: 1.45;
+  /* CV ikinci sayfaya taşarsa iç boşluk orada da olsun; desteklemeyen tarayıcı kenardan başlar. */
+  box-decoration-break: clone;
+}
+
+.cv :is(ul, p) {
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(8 * var(--mm));
+  padding-bottom: calc(6 * var(--mm));
+  border-bottom: calc(0.7 * var(--mm)) solid var(--cover);
+}
+
+.head h2 {
+  font-size: calc(11.5 * var(--mm));
+  font-stretch: 78%;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.head img {
+  flex: none;
+  width: calc(27 * var(--mm));
+  height: calc(36 * var(--mm));
+  object-fit: cover;
+}
+
+.title {
+  padding-top: calc(1.6 * var(--mm));
+  font-size: calc(4.8 * var(--mm));
+  font-weight: 550;
+  color: var(--cover);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(5 * var(--mm));
+  padding-top: calc(4 * var(--mm));
+}
+
+.contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.block {
+  display: grid;
+  grid-template-columns: calc(32 * var(--mm)) minmax(0, 1fr);
+  gap: calc(4 * var(--mm));
+  padding-top: calc(6 * var(--mm));
+}
+
+.block h3 {
+  font-size: calc(3.9 * var(--mm));
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--cover);
+}
+
+.block p {
+  white-space: pre-line;
+}
+
+.item + .item {
+  padding-top: calc(4.5 * var(--mm));
+}
+
+.item {
+  break-inside: avoid;
+}
+
+.item header {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(4 * var(--mm));
+}
+
+.item h4 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.item header span {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: #53605b;
+}
+
+.place {
+  color: #53605b;
+}
+
+.item ul {
+  padding: calc(1.2 * var(--mm)) 0 0 calc(4 * var(--mm));
+  list-style: disc;
+}
+
+.signature {
+  width: calc(48 * var(--mm));
+  max-height: calc(24 * var(--mm));
+  margin: calc(10 * var(--mm)) 0 0 auto;
+}
+
+@media print {
+  .paper {
+    width: 210mm;
+    outline: 0;
+    box-shadow: none;
+  }
+
+  .cv {
+    --mm: 1mm;
+
+    /* Tam 297 mm yükseklik, yuvarlama yüzünden boş bir ikinci sayfa çıkarabilir. */
+    min-height: 0;
+    print-color-adjust: exact;
+  }
+}

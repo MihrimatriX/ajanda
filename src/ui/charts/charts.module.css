@@ -1,0 +1,243 @@
+.figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  font-size: var(--text-s);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.legend span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
+.chart {
+  display: grid;
+  grid-template: 12rem auto / auto minmax(0, 1fr);
+  gap: var(--s1) var(--s2);
+}
+
+.axis {
+  position: relative;
+  min-width: 3.25rem;
+}
+
+.axis span {
+  position: absolute;
+  inset-inline-end: 0;
+  translate: 0 50%;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.plot {
+  position: relative;
+}
+
+.plot:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/*
+ * Görünmez sürgü grafiğin tamamını kaplar. `pan-y`: dikey kaydırma sayfada kalır, yatay hareket
+ * gezer.
+ */
+.plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.grid span {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.grid span:first-child {
+  background: var(--line-strong);
+}
+
+.columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.columns > div {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: min(2px, 12%);
+}
+
+/* Ters yön: ilk dizi en altta durur, belgedeki sıra ise açıklamadakiyle aynı kalır. */
+.columns[data-layout='stacked'] > div {
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+}
+
+.columns[data-layout='grouped'] > div {
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.columns > div[data-active] {
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+}
+
+.columns span {
+  width: 100%;
+  max-width: 1.5rem;
+}
+
+.columns[data-layout='grouped'] span,
+.columns span:last-child {
+  border-radius: 4px 4px 0 0;
+}
+
+.ticks {
+  grid-column: 2;
+  display: flex;
+}
+
+.ticks span {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + var(--s1));
+  left: calc(var(--at) * 100%);
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 16rem;
+  padding: var(--s2) var(--s3);
+  /* Uçlarda sayfadan taşmasın: sola yakınken sağa, sağa yakınken sola doğru açılır. */
+  translate: calc(var(--at) * -100%);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-s);
+  pointer-events: none;
+}
+
+.tooltip span {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.tooltip i {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+}
+
+.tooltip b {
+  margin-inline-start: auto;
+}
+
+.table summary {
+  width: fit-content;
+  font-size: var(--text-s);
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.scroll {
+  max-height: 20rem;
+  overflow: auto;
+}
+
+.table :is(th, td) {
+  padding: var(--s1) var(--s2);
+  border-bottom: 1px solid var(--line);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th:first-child {
+  text-align: start;
+  font-weight: 500;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--s3);
+}
+
+.barLabel {
+  font-weight: 600;
+}
+
+.track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 0.625rem;
+  background: var(--paper-sunk);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+}
+
+.track > span[data-over] {
+  background: var(--red);
+}
+
+.track > i {
+  position: absolute;
+  inset-block: -3px;
+  width: 2px;
+  margin-inline-start: -2px;
+  background: var(--ink);
+}
+
+.over {
+  color: var(--red);
+  font-weight: 600;
+}

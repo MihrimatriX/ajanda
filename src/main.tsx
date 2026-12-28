@@ -1,0 +1,35 @@
+/**
+ * Giriş noktası: stilleri yükler, yönlendiriciyi kurar, uygulamayı `#root` içine çizer.
+ *
+ * Sağlayıcı (provider) yığını yoktur: kayıtlar canlı sorguyla (db/db.ts), tercihler ve bildirimler
+ * `useSyncExternalStore` ile okunur; hiçbiri React Context istemez.
+ */
+import '@fontsource-variable/archivo/wdth.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createBrowserRouter, createMemoryRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { applyPreferences } from './lib/preferences';
+import { createRoutes } from './app/routes';
+
+// index.html'deki betik ilk boyamayı yakalar; burada aynı tercih denetlenmiş hâliyle yeniden
+// uygulanır.
+applyPreferences();
+
+// Önizleme, adres çubuğu bizim olmayan bir çerçevede açılır; yol orada bellekte tutulur. Koşul
+// derlemede sabittir, normal derlemeye önizleme kodu girmez.
+const isPreview = import.meta.env.MODE === 'onizleme';
+if (isPreview) await (await import('./app/preview')).preparePreview();
+
+const createRouter = isPreview ? createMemoryRouter : createBrowserRouter;
+const router = createRouter(createRoutes());
+const root = document.querySelector('#root');
+if (!root) throw new Error('#root bulunamadı');
+
+createRoot(root).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+);

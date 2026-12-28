@@ -1,0 +1,71 @@
+.leaf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  padding-bottom: var(--s4);
+  border-bottom: 2px solid var(--ink);
+}
+
+.leaf h1 {
+  display: grid;
+  font-size: var(--text-l);
+  font-weight: 650;
+}
+
+.month {
+  padding-bottom: var(--s3);
+  border-bottom: 2px solid var(--ink);
+}
+
+.number {
+  margin: 0.14em 0 0.08em -0.04em;
+  font-size: clamp(7rem, 5rem + 9vw, 11.5rem);
+  font-weight: 800;
+}
+
+.leaf[data-sunday] :is(.number, .weekday) {
+  color: var(--red);
+}
+
+.weekday {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+@media (max-width: 52rem) {
+  .leaf {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: var(--s4);
+    padding-bottom: var(--s3);
+  }
+
+  .leaf h1 {
+    grid-template: 'number month' auto 'number weekday' auto / auto 1fr;
+    align-items: end;
+    column-gap: var(--s3);
+  }
+
+  .month {
+    grid-area: month;
+    align-self: end;
+    padding: 0;
+    border: 0;
+    font-size: var(--text-m);
+  }
+
+  .number {
+    grid-area: number;
+    margin: 0;
+    font-size: 5rem;
+  }
+
+  .weekday {
+    grid-area: weekday;
+    font-size: 1.375rem;
+  }
+
+  .leaf p {
+    text-align: end;
+  }
+}

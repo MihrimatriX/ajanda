@@ -1,0 +1,56 @@
+.region {
+  position: fixed;
+  /* Telefonda alt çubuğun üstünde durur; `--nav-height`i layout.module.css verir. */
+  inset: auto 0 calc(var(--nav-height, 0px) + var(--s4)) 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 0 var(--s4);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 2.75rem;
+  max-width: 32rem;
+  padding: var(--s1) var(--s2) var(--s1) var(--s4);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--lift);
+  pointer-events: auto;
+  animation: rise 200ms var(--ease);
+}
+
+.toast span {
+  padding-block: var(--s2);
+  padding-inline-end: var(--s2);
+}
+
+.toast button {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* `!important`: düğmenin kendi üzerine gelme rengi daha belirli bir seçiciyle yazılı. */
+.toast button:hover {
+  background: color-mix(in oklab, var(--paper) 16%, transparent) !important;
+  color: var(--paper) !important;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media print {
+  .region {
+    display: none;
+  }
+}

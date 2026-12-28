@@ -1,0 +1,101 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s6) var(--s7);
+}
+
+.page > div {
+  gap: var(--s6);
+  justify-items: stretch;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.people li {
+  display: inline-flex;
+  align-items: center;
+  padding-inline-start: var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s2);
+}
+
+.inline > div {
+  flex: 1 1 8rem;
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0 var(--s2);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.sharers {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  font-size: var(--text-s);
+}
+
+/* Tutarlar uzarsa sayfa değil yalnız tablo yana kayar. */
+.scroll {
+  overflow-x: auto;
+}
+
+.shares :is(th, td) {
+  padding: var(--s2) 0 var(--s2) var(--s2);
+  border-bottom: 1px solid var(--line);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.shares th:first-child {
+  padding-inline-start: 0;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.shares thead th {
+  font-size: var(--text-s);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.shares tr > :last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.transfers li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-l);
+}
+
+.transfers {
+  margin-top: var(--s2);
+}
+
+@media (max-width: 60rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,71 @@
+.root {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 13rem;
+  padding: var(--s1);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift);
+  outline: 1px solid var(--line);
+  animation: open 140ms var(--ease);
+}
+
+.panel[data-align='end'] {
+  inset-inline-end: 0;
+}
+
+.panel[data-align='start'] {
+  inset-inline-start: 0;
+}
+
+.panel[data-side='below'] {
+  top: calc(100% + var(--s1));
+}
+
+.panel[data-side='above'] {
+  bottom: calc(100% + var(--s2));
+}
+
+/* Panelin satırları burada biçimlenir; çağıran yalın `<button>` ve `<a>` verir. */
+.panel button,
+.panel a {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 2.75rem;
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+}
+
+.panel button:hover,
+.panel a:hover {
+  background: var(--paper-sunk);
+}
+
+.panel a[aria-current='page'] {
+  background: var(--accent-soft);
+}
+
+.panel svg {
+  color: var(--ink-soft);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}

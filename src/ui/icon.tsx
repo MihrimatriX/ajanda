@@ -1,0 +1,70 @@
+/**
+ * Simgeler: 24 birimlik karede tek bir yol. Bu kadar simge için paket eklenmedi; çizgi kalınlığı ve
+ * uçlar hepsinde aynı kalıyor. Yeni simge, `paths`e eklenen bir satırdır; `IconName` kendiliğinden
+ * genişler.
+ *
+ * Yollardaki `h.01`, yuvarlak uçlu çok kısa bir çizgidir ve nokta olarak görünür.
+ */
+const paths = {
+  add: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  close: 'M6 6l12 12M18 6L6 18',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  trash: 'M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  left: 'M15 5l-7 7 7 7',
+  right: 'M9 5l7 7-7 7',
+  up: 'M5 15l7-7 7 7',
+  down: 'M5 9l7 7 7-7',
+  calc: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
+  play: 'M8 5l11 7-11 7z',
+  pause: 'M8 5v14M16 5v14',
+  skip: 'M6 5l9 7-9 7zM18 5v14',
+  reset: 'M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4',
+  pin: 'M9 4h6l-1 6 3 3H7l3-3zM12 13v7',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  file: 'M6 3h8l4 4v14H6zM14 3v4h4',
+  pen: 'M4 20c3-6 7-12 15-16-2 7-7 11-12 13M4 20l3-3',
+  undo: 'M8 5L4 9l4 4M4 9h9a6 6 0 0 1 0 12h-3',
+  redo: 'M16 5l4 4-4 4M20 9h-9a6 6 0 0 0 0 12h3',
+  download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
+  upload: 'M12 16V5M7 9l5-5 5 5M5 20h14',
+  print: 'M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z',
+  dice: 'M4 4h16v16H4zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01',
+  battery: 'M3 8h15v8H3zM21 11v2',
+  today: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  focus: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9 2h6',
+  notebook: 'M6 3h13v18H6zM6 3v18M10 8h5M10 12h5M4 7h3M4 12h3M4 17h3',
+  money: 'M3 7h18v11H3zM12 15a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 10v.01M18 15v.01',
+  cards: 'M4 8h13v12H4zM8 8V4h12v12h-3',
+  career: 'M3 8h18v12H3zM9 8V4h6v4M3 13h18',
+  summary: 'M4 20h16M7 20v-7M12 20V6M17 20v-10',
+  settings:
+    'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM9 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  help: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18h.01',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+} as const;
+
+export type IconName = keyof typeof paths;
+
+/** Süs amaçlıdır; anlamı hep yanındaki yazı ya da düğmenin adı taşır. */
+export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      // Yalnız noktadan oluşan simgeler öbürlerinin yanında silik kalmasın.
+      strokeWidth={name === 'grip' || name === 'more' ? 2.6 : 1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[name]} />
+    </svg>
+  );
+}

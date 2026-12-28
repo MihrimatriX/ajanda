@@ -1,0 +1,40 @@
+.page {
+  display: grid;
+  grid-template:
+    'leaf main' auto
+    'side main' 1fr / minmax(13rem, 17rem) minmax(0, 1fr);
+  gap: var(--s5) var(--s7);
+}
+
+.leaf {
+  grid-area: leaf;
+}
+
+.main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s6);
+  align-content: start;
+}
+
+.side {
+  grid-area: side;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  align-content: start;
+}
+
+@media (max-width: 64rem) {
+  .page {
+    gap: var(--s5) var(--s6);
+  }
+}
+
+@media (max-width: 52rem) {
+  .page {
+    grid-template: 'leaf' 'main' 'side' / minmax(0, 1fr);
+    gap: var(--s5);
+  }
+}

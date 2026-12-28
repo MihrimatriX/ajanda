@@ -1,0 +1,82 @@
+/*
+ * Fikir: basılı ajanda. Ekran kapak rengindedir, içerik kapağın üstündeki kâğıttadır,
+ * bölümler kâğıdın kenarından çıkan dizin sekmeleridir. Baskı iki renktir: mürekkep ve kapak rengi.
+ * Kırmızı süs değildir: takvimdeki pazar, geciken iş, aşılan bütçe, hata ve silme.
+ *
+ * Bileşenler renk kodu yazmaz, buradaki değişkenleri kullanır. Koyu tema ayrı bir blok değildir:
+ * `light-dark(açık, koyu)` hangi değeri alacağını `color-scheme`den okur. Bu dosyanın dışında kalan
+ * renkler, temadan bağımsız olması gerekenlerdir (CV kâğıdı, çizim zemini, kartvizit).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Ayarlar'dan değişir; lib/preferences.ts yazar. */
+  --cover: #1d4d3f;
+
+  /* Masa: kapağın kendisi. Koyu temada karartılır, rengi yine belli olur. */
+  --desk: light-dark(var(--cover), color-mix(in oklab, var(--cover) 42%, #070a09));
+  --desk-tab: light-dark(
+    color-mix(in oklab, var(--cover) 86%, white),
+    color-mix(in oklab, var(--cover) 62%, #0b0f0e)
+  );
+  --on-desk: #fff;
+
+  /* Kâğıt ve mürekkep. */
+  --paper: light-dark(#fff, #1b1f1e);
+  --paper-sunk: light-dark(#f2f5f3, #242a28);
+  --line: light-dark(#d8dedb, #353d3a);
+  --line-strong: light-dark(#7d8984, #76827d);
+  --ink: light-dark(#17201d, #edf1ef);
+  --ink-soft: light-dark(#53605b, #a7b2ad);
+  /*
+   * Vurgu kapaktan türer. Açık temada kapağın kendisidir; beyaz üstünde okunduğu, renk seçilirken
+   * güvenceye alınır (lib/color.ts, readableOn). Koyu temada beyaza yaklaştırılır.
+   */
+  --accent: light-dark(var(--cover), color-mix(in oklab, var(--cover) 38%, white));
+  --on-accent: light-dark(#fff, #0d1311);
+  --accent-soft: light-dark(
+    color-mix(in oklab, var(--cover) 11%, white),
+    color-mix(in oklab, var(--cover) 34%, #1b1f1e)
+  );
+  --red: light-dark(#bf1524, #ff9189);
+  --red-soft: light-dark(#fdeceb, #43211f);
+
+  /* İki dizili grafikler. Kapaktan türemez: hangi kapak seçilirse seçilsin iki dizi ayrılsın. */
+  --chart-1: light-dark(#257de0, #338ced);
+  --chart-2: light-dark(#ec6821, #e76624);
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --text-s: 0.8125rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.625rem;
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+
+  --radius: 6px;
+  /* Düğme ve alan yüksekliği; dokunmatikte aşağıda büyür. */
+  --control: 2.5rem;
+  --lift: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 28px rgb(0 0 0 / 0.18);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Ayarlar'daki açık seçim; `data-theme` yoksa cihazın tercihi geçerlidir. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control: 2.75rem;
+  }
+}

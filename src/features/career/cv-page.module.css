@@ -1,0 +1,105 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+
+.switch {
+  display: none;
+  margin-inline-end: auto;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: var(--s6);
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s6);
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s6);
+  min-width: 0;
+}
+
+.fields,
+.item {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: var(--s3);
+}
+
+.item {
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.itemActions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+}
+
+@media (max-width: 68rem) {
+  .switch {
+    display: block;
+  }
+
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page[data-view='edit'] .sheet,
+  .page[data-view='sheet'] .editor {
+    display: none;
+  }
+}
+
+/*
+ * Yazdırırken yalnız kâğıt kalır. `!important`, dar ekranda gizlenmiş olsa da kâğıdı geri getirir.
+ */
+@media print {
+  .bar,
+  .editor,
+  .compare {
+    display: none;
+  }
+
+  .page {
+    display: block;
+  }
+
+  .page .sheet {
+    display: block !important;
+    page: cv;
+  }
+
+  /*
+   * Boşluk kâğıdın kendi iç boşluğudur; sayfa kenarı sıfır olunca tarih ve adres satırı da
+   * basılmaz. Sayfanın adı olmasa kural, bu dosya indikten sonra yazdırılan her sayfaya uyardı.
+   */
+  @page cv {
+    size: A4;
+    margin: 0;
+  }
+}

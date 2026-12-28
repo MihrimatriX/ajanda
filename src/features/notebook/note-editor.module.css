@@ -1,0 +1,78 @@
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  align-content: start;
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.end {
+  display: flex;
+  margin-inline-start: auto;
+}
+
+.end [aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.back {
+  display: none;
+}
+
+.title {
+  width: 100%;
+  padding: var(--s1) 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.title::placeholder {
+  color: var(--ink-soft);
+}
+
+.title:focus-visible,
+.body:focus-visible {
+  outline: none;
+  box-shadow: 0 2px 0 var(--accent);
+}
+
+/* Çizgili defter sayfası: satır aralığı yazının satır yüksekliğine eşit. */
+.body {
+  --rule: 1.875rem;
+
+  width: 100%;
+  min-height: calc(var(--rule) * 14);
+  padding: 0;
+  border: 0;
+  background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--rule) - 1px),
+      var(--line) calc(var(--rule) - 1px) var(--rule)
+    )
+    local;
+  font-size: 1.0625rem;
+  line-height: var(--rule);
+  resize: none;
+  /* Alan yazıyla uzar, kendi içinde kaymaz; desteklemeyen tarayıcıda 14 satırla başlar ve kayar. */
+  field-sizing: content;
+}
+
+.body::placeholder {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 64rem) {
+  .back {
+    display: inline-flex;
+  }
+}

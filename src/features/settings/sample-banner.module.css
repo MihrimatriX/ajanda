@@ -1,0 +1,21 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  padding: var(--s2) var(--s6);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 52rem) {
+  .banner {
+    padding-inline: var(--s4);
+  }
+}
+
+@media print {
+  .banner {
+    display: none;
+  }
+}

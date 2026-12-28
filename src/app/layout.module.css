@@ -1,0 +1,308 @@
+/*
+ * Kabuğun yerleşimi. Masa (--desk) kapak rengindedir, içerik üstündeki kâğıtta (--paper) durur.
+ * 52rem altında ızgara bırakılır ve sekmelerin yerini ekranın altındaki çubuk alır.
+ */
+.cover {
+  --tab-width: 8.75rem;
+
+  display: grid;
+  grid-template:
+    'top top' auto
+    'tabs sheet' 1fr / var(--tab-width) minmax(0, 1fr);
+  min-height: 100dvh;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding: 0 var(--s4) var(--s4) var(--s4);
+  color: var(--on-desk);
+}
+
+/* Gizli değil, ekran dışında: `display: none` olsaydı Tab ile de ulaşılamazdı. */
+.skip {
+  position: absolute;
+  inset-inline-start: var(--s4);
+  top: -4rem;
+  z-index: 50;
+  padding: var(--s2) var(--s4);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.skip:focus {
+  top: 0;
+}
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3) 0;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  width: var(--tab-width);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand span {
+  font-size: 1.375rem;
+  opacity: 0.8;
+}
+
+.command,
+.add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--control);
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--desk-tab);
+  color: var(--on-desk);
+  font-weight: 600;
+}
+
+.command {
+  flex: 0 1 24rem;
+  margin-inline-end: auto;
+}
+
+.command kbd {
+  margin-inline-start: auto;
+  font-family: inherit;
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+
+.command:hover,
+.add:hover {
+  background: color-mix(in oklab, var(--desk-tab) 90%, white);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  min-height: var(--control);
+  padding: 0 var(--s3);
+  border-radius: var(--radius);
+  background: var(--desk-tab);
+  color: var(--on-desk);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* Odak çizgisi zeminden ayrılmalı: kapağın üstünde beyaz, kâğıdın üstünde kapak rengi (aşağıda). */
+.cover :focus-visible {
+  outline-color: var(--on-desk);
+}
+
+.add {
+  background: #fff;
+  color: #17201d;
+}
+
+.add:hover {
+  background: #e9eeeb;
+}
+
+/* Dizin sekmeleri: kâğıdın sol kenarından çıkar, açık olan kâğıtla birleşir. */
+.tabs {
+  grid-area: tabs;
+  position: sticky;
+  top: var(--s4);
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 3px;
+  max-height: calc(100dvh - var(--s6));
+  padding-top: var(--s4);
+  z-index: 1;
+}
+
+.tabs a {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2.75rem;
+  margin-inline-start: var(--s2);
+  padding: 0 var(--s3);
+  border-radius: 7px 0 0 7px;
+  background: var(--desk-tab);
+  color: var(--on-desk);
+  font-weight: 600;
+  text-decoration: none;
+  transition: margin 160ms var(--ease);
+}
+
+.tabs a:hover {
+  margin-inline-start: var(--s1);
+}
+
+.tabs a[aria-current='page'] {
+  margin-inline-start: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tabs a:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs a[aria-current='page']:focus-visible {
+  outline-color: var(--accent);
+}
+
+.gap {
+  height: var(--s5);
+}
+
+.sheet {
+  grid-area: sheet;
+  min-width: 0;
+  border-radius: 3px 12px 12px 3px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sheet :focus-visible,
+.cover :is(dialog, [role='status']) :focus-visible {
+  outline-color: var(--accent);
+}
+
+.main {
+  padding: var(--s5) var(--s6) var(--s7);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.bottom {
+  display: none;
+}
+
+@media (max-width: 52rem) {
+  .cover {
+    --nav-height: calc(3.75rem + env(safe-area-inset-bottom));
+
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .top {
+    padding: var(--s2) var(--s4);
+  }
+
+  .brand {
+    width: auto;
+    margin-inline-end: auto;
+  }
+
+  .command {
+    flex: none;
+    margin: 0;
+    width: var(--control);
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* Yer yok ama ad kalmalı: yazı ekran okuyucu için durur, düğme simgeyle görünür. */
+  .command span,
+  .command kbd {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  .sheet {
+    flex: 1;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .main {
+    padding: var(--s4) var(--s4) calc(var(--nav-height) + var(--s6));
+  }
+
+  .bottom {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+    height: var(--nav-height);
+    padding: 0 var(--s2) env(safe-area-inset-bottom);
+    background: var(--desk);
+  }
+
+  .bottom > a,
+  .more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    width: 100%;
+    height: 3.25rem;
+    border: 0;
+    border-radius: 0 0 8px 8px;
+    background: none;
+    color: var(--on-desk);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .bottom > a[aria-current='page'] {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .bottom > a:focus-visible,
+  .more:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .bottom > a[aria-current='page']:focus-visible {
+    outline-color: var(--accent);
+  }
+}
+
+/* Yazdırılan tek şey kâğıdın içidir; CV sayfası PDF'i bu yolla üretir. */
+@media print {
+  .cover {
+    display: block;
+    padding: 0;
+    max-width: none;
+  }
+
+  .top,
+  .tabs,
+  .bottom,
+  .skip {
+    display: none;
+  }
+
+  .sheet {
+    border-radius: 0;
+    background: none;
+  }
+
+  .main {
+    padding: 0;
+  }
+}

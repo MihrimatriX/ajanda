@@ -1,0 +1,47 @@
+.decks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+  column-gap: var(--s7);
+}
+
+.decks li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 5.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.decks a:first-child {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.decks li > span:nth-child(2) > a {
+  color: var(--ink);
+  font-size: var(--text-l);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.decks li > span:nth-child(2) > a:hover {
+  text-decoration: underline;
+}
+
+.due {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--s1);
+  color: var(--accent);
+}
+
+.due > :first-child {
+  font-size: 2.75rem;
+}
+
+.due[data-none] {
+  color: var(--ink-soft);
+  font-weight: 400;
+}

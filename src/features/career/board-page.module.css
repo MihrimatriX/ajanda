@@ -1,0 +1,123 @@
+/* Sütunlar kutu değil, defterin düşey çizgileriyle ayrılır. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  min-height: 24rem;
+  margin-inline: calc(var(--s3) * -1);
+}
+
+.board > section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--s3);
+  min-width: 0;
+  padding: 0 var(--s3);
+}
+
+.board > section + section {
+  border-inline-start: 1px solid var(--line);
+}
+
+.board h2 {
+  padding-bottom: var(--s2);
+  border-bottom: 2px solid var(--ink);
+  font-size: var(--text-m);
+}
+
+.column {
+  height: 100%;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: start;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  overflow-wrap: anywhere;
+}
+
+.text a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.text a:hover {
+  text-decoration: underline;
+}
+
+.grip,
+.more {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -2px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-soft);
+}
+
+.grip {
+  margin-inline-start: -6px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.grip:hover,
+.more:hover {
+  background: var(--paper-sunk);
+  color: var(--ink);
+}
+
+/*
+ * `Disclosure` etiketini yazıyla da basar; burada yalnız simge görünür, ad ekran okuyucuya kalır.
+ */
+.more span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (pointer: coarse) {
+  .grip,
+  .more {
+    width: 2.25rem;
+    height: 2.5rem;
+  }
+
+  .card {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 75rem) {
+  .board {
+    grid-template-columns: repeat(5, minmax(14rem, 1fr));
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 52rem) {
+  .board {
+    /* Tam genişlik değil: sonraki sütunun kenarı görünür, yana kaydığı anlaşılır. */
+    grid-template-columns: repeat(5, 78%);
+    min-height: calc(100dvh - 19rem);
+    scroll-snap-type: x proximity;
+  }
+
+  .board > section {
+    scroll-snap-align: start;
+  }
+}

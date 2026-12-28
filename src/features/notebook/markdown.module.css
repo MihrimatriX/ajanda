@@ -1,0 +1,74 @@
+.prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.prose :is(ul, ol) {
+  display: grid;
+  gap: var(--s1);
+  padding-inline-start: 1.4em;
+  list-style: revert;
+}
+
+.prose :is(h2, h3, h4) {
+  margin-top: var(--s2);
+}
+
+.prose h2 {
+  font-size: var(--text-xl);
+}
+
+.prose h3 {
+  font-size: var(--text-l);
+}
+
+.prose blockquote {
+  margin: 0;
+  padding-inline-start: var(--s4);
+  border-inline-start: 3px solid var(--accent);
+}
+
+.prose :is(code, pre) {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.prose code {
+  background: var(--paper-sunk);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+.prose pre {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  background: var(--paper-sunk);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose img {
+  max-width: 100%;
+}
+
+.prose :is(th, td) {
+  padding: var(--s2);
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+
+.prose hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+}

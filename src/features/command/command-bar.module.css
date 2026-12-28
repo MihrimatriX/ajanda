@@ -1,0 +1,94 @@
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+}
+
+.input {
+  width: 100%;
+  padding: var(--s1) 0 var(--s2);
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background: none;
+  font-size: 1.75rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.input::placeholder {
+  color: var(--line-strong);
+  font-weight: 400;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--s3);
+  padding: var(--s2) var(--s3);
+  margin-inline: calc(var(--s3) * -1);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.result[data-kind='info'] {
+  cursor: default;
+}
+
+.result[aria-selected='true'] {
+  background: var(--accent-soft);
+}
+
+.title {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.result[data-kind='value'] .title {
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.result[data-kind='password'] .title {
+  font-size: var(--text-l);
+  user-select: all;
+}
+
+.hint {
+  grid-area: 1 / 2 / span 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 0 var(--s5);
+}
+
+.examples button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s2) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: start;
+  font-weight: 600;
+}
+
+.examples button:hover {
+  color: var(--accent);
+}

@@ -1,0 +1,35 @@
+/** Örnek kayıt şeridi. `app/layout.tsx` her sayfanın üstüne koyar. */
+import { useLocation } from 'react-router';
+import { useContentState } from '@/db/sample-state';
+import { useToday } from '@/lib/time';
+import { Button } from '@/ui/button';
+import { addSample, removeSample } from './sample-actions';
+import styles from './sample-banner.module.css';
+
+/** İlk açılışta örnek teklif eder; örnekler duruyorken bunu söyler, gerçek kayıt sanılmasın. */
+export function SampleBanner() {
+  const state = useContentState();
+  const today = useToday();
+  const atHome = useLocation().pathname === '/';
+  if (state === 'sample') {
+    return (
+      <aside aria-label="Örnek kayıtlar" className={styles.banner}>
+        <p>Gördüklerin örnek kayıtlar.</p>
+        <Button size="s" onClick={removeSample}>
+          Örnekleri sil, boş başla
+        </Button>
+      </aside>
+    );
+  }
+  if (state === 'empty' && atHome) {
+    return (
+      <aside aria-label="Başlangıç" className={styles.banner}>
+        <p>Ajandan boş. Aşağıdan ilk görevini ekle ya da önce dolu hâlini gör.</p>
+        <Button size="s" onClick={() => addSample(today)}>
+          Örnek kayıtlarla gez
+        </Button>
+      </aside>
+    );
+  }
+  return null;
+}

@@ -1,0 +1,133 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+  gap: var(--s6) var(--s7);
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  align-content: start;
+}
+
+/* Eksi kenar, büyük puntoda rakamın solundaki boşluğu alır; kâğıdın kenarıyla hizalanır. */
+.digits {
+  margin: var(--s3) 0 0 -0.03em;
+  font-size: clamp(6.5rem, 21vw, 17rem);
+  font-weight: 800;
+}
+
+.digits:not([data-phase='focus']) {
+  color: var(--accent);
+}
+
+.ruler {
+  --tick: calc(100% / var(--minutes));
+
+  position: relative;
+  height: 3.5rem;
+  border-top: 2px solid var(--ink);
+}
+
+/* Dakika çizgileri öğe değil, tekrar eden zemindir: 90 dakikada 90 öğe çizilmez. */
+.ruler::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.75rem;
+  background: repeating-linear-gradient(
+    to right,
+    var(--line-strong) 0 1px,
+    transparent 1px var(--tick)
+  );
+  border-inline-end: 1px solid var(--line-strong);
+}
+
+.elapsed {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--progress);
+  height: 0.75rem;
+  background: var(--accent);
+  transition: width 400ms linear;
+}
+
+.numbers {
+  position: absolute;
+  inset: 1rem 0 auto;
+}
+
+.numbers span {
+  position: absolute;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* Rakam çizgisini ortalar; ilki ve sonuncusu cetvelin dışına taşmasın diye içeri yaslanır. */
+.numbers span:not(:first-child) {
+  translate: -50%;
+}
+
+.numbers span:last-child:not(:first-child) {
+  translate: -100%;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s6);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.status dt {
+  font-size: var(--text-s);
+  color: var(--ink-soft);
+}
+
+.status dd {
+  font-size: var(--text-xl);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  align-content: start;
+}
+
+.sessions li {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: var(--s2);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.settings {
+  border-block: 1px solid var(--line);
+  padding-block: var(--s2);
+}
+
+.settings summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 64rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .digits {
+    font-size: clamp(6rem, 34vw, 15rem);
+  }
+}

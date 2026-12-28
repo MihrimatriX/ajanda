@@ -1,0 +1,88 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: var(--control);
+  padding: 0 var(--s4);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+
+.button:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+}
+
+.small {
+  min-height: 2rem;
+  padding: 0 var(--s3);
+  font-size: var(--text-s);
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--accent) 86%, var(--ink));
+}
+
+.plain {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.plain:hover:not(:disabled) {
+  background: var(--paper-sunk);
+}
+
+.quiet {
+  color: var(--ink-soft);
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--paper-sunk);
+  color: var(--ink);
+}
+
+.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--red-soft);
+}
+
+.iconOnly {
+  flex: none;
+  width: var(--control);
+  padding: 0;
+}
+
+.iconOnly.small {
+  width: 2rem;
+}
+
+/* Küçük düğme parmakla da vurulabilsin; öbür boyları `--control` büyütür. */
+@media (pointer: coarse) {
+  .small {
+    min-height: 2.5rem;
+  }
+
+  .iconOnly.small {
+    width: 2.5rem;
+  }
+}

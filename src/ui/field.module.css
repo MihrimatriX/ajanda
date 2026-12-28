@@ -1,0 +1,156 @@
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  align-content: start;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-s);
+  font-weight: 600;
+  padding: 0;
+}
+
+.hint {
+  font-size: var(--text-s);
+  color: var(--ink-soft);
+}
+
+.error {
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--red);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--control);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline-offset: -1px;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+textarea.input {
+  resize: vertical;
+  field-sizing: content;
+  /* İçeriğe göre büyürken `rows` yok sayılır; boş alan tek satıra inmesin. */
+  min-height: 4.75rem;
+  max-height: 60vh;
+}
+
+/* iOS, 16 pikselden küçük alana odaklanınca sayfayı büyütür. */
+@media (pointer: coarse) {
+  .input {
+    font-size: 1rem;
+  }
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: clip;
+}
+
+.segment {
+  position: relative;
+  cursor: pointer;
+}
+
+.segment + .segment {
+  border-inline-start: 1px solid var(--line-strong);
+}
+
+/* Radyo görünmez ama düğmenin tamamını kaplar: tıklama, odak ve ok tuşları ondan gelir. */
+.segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segment span {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--control) - 2px);
+  padding: 0 var(--s3);
+  font-weight: 600;
+}
+
+.segment:hover span {
+  background: var(--paper-sunk);
+}
+
+.segment input:checked + span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.segment input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  outline-color: currentColor;
+}
+
+.color {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.color input {
+  width: 3.5rem;
+  height: var(--control);
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+
+.color input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 3px;
+}
+
+.color input::-moz-color-swatch {
+  border: 0;
+  border-radius: 3px;
+}

@@ -1,0 +1,16 @@
+.column {
+  min-height: 2.75rem;
+  border-radius: var(--radius);
+  transition: background-color 120ms;
+}
+
+.column[data-drop] {
+  background: var(--accent-soft);
+}
+
+.item[data-dragging] {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  z-index: 5;
+}

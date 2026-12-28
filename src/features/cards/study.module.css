@@ -1,0 +1,192 @@
+/* Çalışma (study-page.tsx) ve sınav (quiz-page.tsx) ekranlarının ortak dosyası. */
+.session,
+.finished {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  align-content: start;
+  max-width: 46rem;
+}
+
+.progress {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  background: var(--line);
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+/* Çizgili dosya kartı: üstte kapak renginde tek çizgi, altında soluk satırlar. */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s5);
+  min-height: 17rem;
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 1.25rem / 100% 2px no-repeat,
+    repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--line) calc(2rem - 1px) 2rem) 0
+      1.25rem / 100% 100%;
+  padding-top: calc(1.25rem + var(--s3));
+}
+
+.front {
+  font-size: clamp(1.375rem, 4.5vw, 1.875rem);
+  font-weight: 650;
+  line-height: 2rem;
+  overflow-wrap: anywhere;
+}
+
+/* Odak buraya yalnız ekran okuyucu için kodla gelir; basılacak bir şey olmadığından halka yok. */
+.front:focus,
+.score:focus {
+  outline: none;
+}
+
+.back {
+  font-size: var(--text-l);
+  line-height: 2rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.reveal {
+  justify-self: stretch;
+  min-height: 3.25rem;
+}
+
+.grades {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+.grades button {
+  justify-content: space-between;
+  min-height: 3.5rem;
+  text-align: start;
+}
+
+.grades small {
+  display: block;
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+
+.session kbd {
+  font: inherit;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+}
+
+.options button {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 3.25rem;
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: none;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.options button:not([data-state]):hover {
+  background: var(--paper-sunk);
+}
+
+.options kbd {
+  color: var(--ink-soft);
+}
+
+.options [data-state='right'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.options [data-state='wrong'] {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.options [data-state='rest'] {
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+/* Boşken de düğme kadar yer tutar; cevap verilince sayfa zıplamaz. */
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: var(--control);
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s3);
+}
+
+.score > :first-child {
+  font-size: clamp(5rem, 18vw, 8rem);
+  color: var(--accent);
+}
+
+.wrong > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s1) var(--s4);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.wrong dt {
+  font-weight: 600;
+}
+
+@media (max-width: 34rem) {
+  .grades {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Dokunmatikte klavye yok; rakam ipuçları gizlenir. */
+@media (pointer: coarse) {
+  .session kbd {
+    display: none;
+  }
+
+  .options button {
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+  }
+}

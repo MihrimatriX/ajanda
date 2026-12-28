@@ -1,0 +1,60 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s7);
+  max-width: 44rem;
+}
+
+.legend {
+  padding: 0 0 var(--s2);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.covers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+
+.covers label {
+  display: grid;
+  justify-items: center;
+  gap: var(--s1);
+  font-size: var(--text-s);
+  cursor: pointer;
+}
+
+.covers label > span {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 4.25rem;
+  border-radius: 3px 7px 7px 3px;
+  box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.18);
+  color: #fff;
+}
+
+.covers input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3) var(--s5);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.record p {
+  flex: 1 1 18rem;
+}
+
+.error {
+  color: var(--red);
+  font-weight: 600;
+}

@@ -1,0 +1,196 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 25rem;
+}
+
+.table thead th {
+  padding: 0 0 var(--s2);
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.table thead abbr {
+  display: block;
+  text-decoration: none;
+}
+
+.table thead [class~='numeral'] {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.table thead [data-sunday],
+.table thead [data-sunday] [class~='numeral'] {
+  color: var(--red);
+}
+
+.table thead [data-today] abbr {
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.table thead th:last-child {
+  text-align: end;
+  vertical-align: bottom;
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.table tbody th {
+  width: 40%;
+  text-align: start;
+}
+
+.table tbody td {
+  padding: var(--s1) 0;
+  text-align: center;
+}
+
+.table tbody td:last-child {
+  text-align: end;
+  font-weight: 650;
+}
+
+.name {
+  padding: var(--s2) var(--s2) var(--s2) 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.name:hover {
+  text-decoration: underline;
+}
+
+.cell {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  cursor: pointer;
+}
+
+.cell input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.cell:has(:disabled) {
+  cursor: default;
+}
+
+.cell span {
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 1px dashed transparent;
+  border-radius: 4px;
+  color: transparent;
+}
+
+.cell[data-planned] span {
+  border: 1.5px solid var(--line-strong);
+}
+
+.cell[data-planned] input:disabled + span {
+  border-color: var(--line);
+}
+
+.cell:hover input:not(:disabled) + span {
+  border-color: var(--ink);
+}
+
+.cell input:checked + span {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cell input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.days {
+  display: flex;
+  gap: var(--s1);
+  margin-top: var(--s1);
+}
+
+.days label {
+  position: relative;
+  cursor: pointer;
+}
+
+.days input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.days span {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.days input:checked + span {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.days input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--red);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+/* Telefonda yedi gün yana kaymadan sığar; hücreler dokunma için 32 pikselin altına inmez. */
+@media (max-width: 34rem) {
+  .table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .table thead th {
+    width: 2rem;
+  }
+
+  .table thead th:first-child {
+    width: auto;
+  }
+
+  .table thead th:last-child {
+    width: 3rem;
+  }
+
+  .cell {
+    width: 2rem;
+  }
+}
