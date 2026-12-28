@@ -12,10 +12,10 @@ import type { Note } from '@/db/schema';
 import { copyText, downloadBlob, slug, svgToPng } from '@/lib/files';
 import { formatNumber } from '@/lib/numbers';
 import { textStats } from '@/lib/text';
-import { Button, ButtonLink, IconButton } from '@/ui/button';
+import { Button, IconButton } from '@/ui/button';
 import { Dialog } from '@/ui/dialog';
 import { Segmented, TextArea } from '@/ui/field';
-import { Loading } from '@/ui/page';
+import { BackLink, Loading } from '@/ui/page';
 import { toast } from '@/ui/toast';
 import { InkEditor } from '../ink/ink-editor';
 import { strokesToSvg, type Size } from '../ink/strokes';
@@ -131,14 +131,9 @@ export function NoteEditor({ note }: { note: Note }) {
   return (
     <article className={styles.editor} aria-label={note.title || 'Adsız not'}>
       <div className={styles.bar}>
-        <ButtonLink
-          to={{ pathname: '/defter', search }}
-          variant="quiet"
-          icon="left"
-          className={styles.back}
-        >
-          Notlar
-        </ButtonLink>
+        <span className={styles.back}>
+          <BackLink to={{ pathname: '/defter', search }} label="Notlar" />
+        </span>
         {note.kind === 'text' && (
           <>
             <Segmented label="Görünüm" options={modes} value={mode} onChange={setMode} />

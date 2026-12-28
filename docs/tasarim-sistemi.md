@@ -30,7 +30,7 @@ Kabuk [layout.module.css](../src/app/layout.module.css), değişkenler
 | `--chart-1`, `--chart-2`                                  | İki dizili grafikler. Kapaktan bağımsızdır                                        |
 | `--font`, `--text-s`, `--text-m`, `--text-l`, `--text-xl` | Yazı ailesi ve dört basamaklı boy                                                 |
 | `--s1` … `--s7`                                           | Boşluklar, 0,25rem'den 3rem'e                                                     |
-| `--radius`, `--lift`, `--ease`                            | Köşe, yükselen yüzeyin gölgesi, hareket eğrisi                                    |
+| `--radius`, `--radius-l`, `--lift`, `--ease`              | Köşe, yükselen yüzeyin gölgesi, hareket eğrisi                                    |
 | `--control`                                               | Düğme ve alan yüksekliği: 2,5rem, dokunmatikte 2,75rem                            |
 
 Bileşenler renk kodu yazmaz. Dışarıda kalan sabit renkler temadan bağımsız olması gerekenlerdir: CV
@@ -65,22 +65,39 @@ kapağın bu sınırı geçtiğini `color.test.ts` sınar. Koyu temada vurgu, ka
 
 Hepsi [src/ui](../src/ui) içindedir ve hiçbir bölümü tanımaz.
 
-| Bileşen                                                                     | Ne zaman, hangi kuralla                                                                                                                                                                                                      |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Button, ButtonLink, IconButton](../src/ui/button.tsx)                      | İş `Button`, adres değişimi `ButtonLink`. Ekranda tek `primary` hedeflenir, silen düğme `danger`dır. Yalnız simgeli düğmede `label` zorunludur                                                                               |
-| [TextField, TextArea, SelectField, ColorField](../src/ui/field.tsx)         | Etiketsiz alan yoktur; yer darsa `hideLabel` etiketi ekran okuyucuya bırakır. Hata ve ipucu `aria-describedby` ile bağlanır                                                                                                  |
-| [Segmented, Checkbox](../src/ui/field.tsx)                                  | Birkaç kısa seçenekten biri `Segmented`, uzun liste `SelectField`. `Segmented` yerel radyodur, ok tuşlarıyla gezilir                                                                                                         |
-| [Form](../src/ui/form.tsx)                                                  | `useFormAction` ile çalışan her formun kabuğu. Gönderim geçmezse odağı ilk hatalı alana götürür                                                                                                                              |
-| [DayField](../src/ui/day-field.tsx)                                         | Formsuz, kendiliğinden kaydeden tarih alanı. Yarım yazılmış tarih kayıtlı günü silmez                                                                                                                                        |
-| [Dialog, ConfirmDialog](../src/ui/dialog.tsx)                               | `open` özelliği yok; üst bileşen koşullu çizer. `ConfirmDialog` yalnız bütün kayıtları etkileyen işlerde; tek kayıt sormadan silinir, "Geri al" çıkar                                                                        |
-| [Disclosure](../src/ui/disclosure.tsx)                                      | Düğmenin altında açılan kısa eylem listesi. ARIA menüsü değildir, Tab ile gezilir. Seçimde çağrılan `close` paneli kapatır, odağı düğmeye verir                                                                              |
-| [Slider](../src/ui/slider.tsx)                                              | Yaklaşık değerler. `format` hem ekrana hem `aria-valuetext`e gider                                                                                                                                                           |
-| [SortableLists, SortableColumn, SortableItem](../src/ui/sortable-lists.tsx) | Bir ya da birkaç liste arasında sıralama. `handle` tutamağa yayılır (`{...handle}`); satırda sürüklemesiz bir yol da bulunmalıdır                                                                                            |
-| [Toaster](../src/ui/toaster.tsx) ve [toast](../src/ui/toast.ts)             | Kısa bilgi, 4 saniye; geri alma verilirse 10 saniye. Tek bildirim gösterilir. Hata bildirimle değil, olduğu yerde yazıyla verilir                                                                                            |
-| [Page, SubNav, Section, Empty, Loading](../src/ui/page.tsx)                 | Her sayfa `Page` ile başlar (`h1` ve sekme başlığı). `Section` adını `h2`sinden alır. `SubNav`, adres hiçbir sekmeye uymuyorsa (tek tarif, tek başvuru) ilk sekmeyi seçili gösterir. `Empty` boşluğu değil ilk adımı anlatır |
-| [Columns, DataTable](../src/ui/charts/columns.tsx)                          | Zaman içindeki değişim. Görünmez bir sürgü sayesinde fare, parmak ve ok tuşları aynı ipucunu açar; altında tablosu vardır                                                                                                    |
-| [Scrubber, Tooltip](../src/ui/charts/scrubber.tsx)                          | Grafiğin üstündeki görünmez sürgü ve ipucu. Kabı `position: relative` olmalıdır. Sütun grafik, hava eğrisi ve ilerleme grafiği aynısını kullanır                                                                             |
-| [Bars](../src/ui/charts/bars.tsx)                                           | Adları olan az sayıda değer. Değer yanında yazdığı için ipucu yoktur; sınır çentikle, aşım kırmızıyla ve yazıyla gösterilir                                                                                                  |
+| Bileşen                                                                     | Ne zaman, hangi kuralla                                                                                                                                                                                                 |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Button, ButtonLink, IconButton](../src/ui/button.tsx)                      | İş `Button`, adres değişimi `ButtonLink`. Ekranda tek `primary` hedeflenir, silen düğme `danger`dır. Yalnız simgeli düğmede `label` zorunludur                                                                          |
+| [TextField, TextArea, SelectField, ColorField](../src/ui/field.tsx)         | Etiketsiz alan yoktur; yer darsa `hideLabel` etiketi ekran okuyucuya bırakır. Hata ve ipucu `aria-describedby` ile bağlanır                                                                                             |
+| [Segmented, Checkbox](../src/ui/field.tsx)                                  | Birkaç kısa seçenekten biri `Segmented`, uzun liste `SelectField`. `Segmented` yerel radyodur, ok tuşlarıyla gezilir                                                                                                    |
+| [Form](../src/ui/form.tsx)                                                  | `useFormAction` ile çalışan her formun kabuğu. Gönderim geçmezse odağı ilk hatalı alana götürür                                                                                                                         |
+| [DayField](../src/ui/day-field.tsx)                                         | Formsuz, kendiliğinden kaydeden tarih alanı. Yarım yazılmış tarih kayıtlı günü silmez                                                                                                                                   |
+| [Dialog, ConfirmDialog](../src/ui/dialog.tsx)                               | `open` özelliği yok; üst bileşen koşullu çizer. `ConfirmDialog` yalnız bütün kayıtları etkileyen işlerde; tek kayıt sormadan silinir, "Geri al" çıkar                                                                   |
+| [Disclosure](../src/ui/disclosure.tsx)                                      | Düğmenin altında açılan kısa eylem listesi. ARIA menüsü değildir, Tab ile gezilir. Seçimde çağrılan `close` paneli kapatır, odağı düğmeye verir                                                                         |
+| [Slider](../src/ui/slider.tsx)                                              | Yaklaşık değerler. `format` hem ekrana hem `aria-valuetext`e gider                                                                                                                                                      |
+| [SortableLists, SortableColumn, SortableItem](../src/ui/sortable-lists.tsx) | Bir ya da birkaç liste arasında sıralama. `handle` tutamağa yayılır (`{...handle}`); satırda sürüklemesiz bir yol da bulunmalıdır                                                                                       |
+| [Toaster](../src/ui/toaster.tsx) ve [toast](../src/ui/toast.ts)             | Kısa bilgi, 4 saniye; geri alma verilirse 10 saniye. Tek bildirim gösterilir. Hata bildirimle değil, olduğu yerde yazıyla verilir                                                                                       |
+| [Page, TabbedPage, BackLink, Section, Empty, Loading](../src/ui/page.tsx)   | Her sayfa `Page` ile başlar (`h1` ve sekme başlığı); alt sekmeli bölüm `TabbedPage` kullanır. Kuralları [aşağıda](#sayfa-başlığı-ve-genişlik). `Section` adını `h2`sinden alır. `Empty` boşluğu değil ilk adımı anlatır |
+| [Columns, DataTable](../src/ui/charts/columns.tsx)                          | Zaman içindeki değişim. Görünmez bir sürgü sayesinde fare, parmak ve ok tuşları aynı ipucunu açar; altında tablosu vardır                                                                                               |
+| [Scrubber, Tooltip](../src/ui/charts/scrubber.tsx)                          | Grafiğin üstündeki görünmez sürgü ve ipucu. Kabı `position: relative` olmalıdır. Sütun grafik, hava eğrisi ve ilerleme grafiği aynısını kullanır                                                                        |
+| [Bars](../src/ui/charts/bars.tsx)                                           | Adları olan az sayıda değer. Değer yanında yazdığı için ipucu yoktur; sınır çentikle, aşım kırmızıyla ve yazıyla gösterilir                                                                                             |
+
+## Sayfa başlığı ve genişlik
+
+- **Geri bağlantısı** hep başlığın üstünde, soldadır: `Page`e `back` verilir. Alt sekmeli bölümlerin ayrıntı sayfaları
+  (tek başvuru, tarif, antrenman) `BackLink`i kendi satırlarının başına koyar. `actions` içine geri bağlantısı konmaz.
+- **Ekleme düğmesi** sağdadır; sayfanın asıl işiyse `primary` olur.
+- **Genişlik.** Listeler ve panolar kâğıdın tamamını kullanır (`full`). Tek işi olan sayfa ortada ve dar durur: `narrow`
+  (46rem) okuma, soru ve tek sütunluk sayfa, `medium` (60rem) tahtası ya da klavyesi olan oyun içindir. Genişliği sayfanın
+  kendi stil dosyası değil bu özellik verir.
+- **Alt sekmeler.** Şerit telefonda ekranın kenarına kadar uzanır, kesik görünen sekme yana kaydığını söyler; açık sekme
+  kendiliğinden ortaya gelir. Adres hiçbir sekmeye uymuyorsa ilk sekme seçili görünür. Tarayıcı sekmesinde alt sayfanın adı
+  da yazar: "Birikim · Para · Ajanda".
+- **Fişler.** Açılıp gidilen kayıtlar (deste, tarif, oyun) `base.css`teki `.tiles` ve `.tile` ile çizilir. Fişin her yeri
+  basılır ama içinde tek bağlantı vardır.
+
+Kabuktaki sekmeler dört kümedir ([nav.ts](../src/app/nav.ts), `sectionGroups`): her gün açılanlar, konu defterleri, geriye
+bakış ve ara, uygulamanın kendisi. Telefonda açık bölüm "Diğer"in altındaysa "Diğer" seçili görünür.
 
 ## Yerleşim: tek sütunda neden `minmax(0, 1fr)`
 

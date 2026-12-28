@@ -10,8 +10,16 @@
  * Kayıt okuyan her parçanın kendi `Suspense`i vardır: rozet ya da örnek şeridi veritabanını
  * beklerken kabuk ve sayfa beklemez.
  */
-import { lazy, Suspense, useEffect, useEffectEvent, useState, ViewTransition } from 'react';
-import { NavLink, Outlet, ScrollRestoration, useNavigation } from 'react-router';
+import {
+  Fragment,
+  lazy,
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useState,
+  ViewTransition,
+} from 'react';
+import { NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router';
 import { FocusBadge } from '@/features/focus/focus-badge';
 import { SampleBanner } from '@/features/settings/sample-banner';
 import { Disclosure } from '@/ui/disclosure';
@@ -20,7 +28,7 @@ import { Loading } from '@/ui/page';
 import { Toaster } from '@/ui/toaster';
 import { isDayKey, type DayKey } from '@/lib/dates';
 import { useToday } from '@/lib/time';
-import { sections, utilities, type NavItem } from './nav';
+import { sectionGroups, sections, utilities, type NavItem } from './nav';
 import { QuickAdd } from './quick-add';
 import styles from './layout.module.css';
 
@@ -48,6 +56,8 @@ export function Layout() {
   const [commandOpen, setCommandOpen] = useState(false);
   const busy = useNavigation().state !== 'idle';
   const year = yearOf(useToday());
+  const { pathname } = useLocation();
+  const inMore = moreSections.some(({ to }) => pathname === to || pathname.startsWith(`${to}/`));
 
   // Dinleyici bir kez bağlanır; Effect Event her basışta güncel `commandOpen`i görür.
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -84,12 +94,13 @@ export function Layout() {
       </header>
 
       <nav aria-label="Bölümler" className={styles.tabs}>
-        {sections.map((item) => (
-          <Tab key={item.to} item={item} />
-        ))}
-        <span className={styles.gap} />
-        {utilities.map((item) => (
-          <Tab key={item.to} item={item} />
+        {[...sectionGroups, utilities].map((group, index) => (
+          <Fragment key={group[0]?.to}>
+            {index > 0 && <span className={styles.gap} />}
+            {group.map((item) => (
+              <Tab key={item.to} item={item} />
+            ))}
+          </Fragment>
         ))}
       </nav>
 
@@ -114,7 +125,14 @@ export function Layout() {
         {mobileSections.map((item) => (
           <Tab key={item.to} item={item} />
         ))}
-        <Disclosure label="Diğer" icon="menu" side="above" className={styles.more}>
+        {/* Bölüm “Diğer”in altındaysa düğme de açık sekme gibi görünür: neredeyim sorusu cevapsız
+            kalmasın. Hangisi olduğunu paneldeki `aria-current` söyler. */}
+        <Disclosure
+          label="Diğer"
+          icon="menu"
+          side="above"
+          className={[styles.more, inMore && styles.current].filter(Boolean).join(' ')}
+        >
           {(close) => moreSections.map((item) => <Tab key={item.to} item={item} onClick={close} />)}
         </Disclosure>
       </nav>

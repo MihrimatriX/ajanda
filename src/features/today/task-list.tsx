@@ -101,14 +101,16 @@ function TaskRow({
       <button {...handle} type="button" className={styles.grip} aria-label={`Taşı: ${task.title}`}>
         <Icon name="grip" />
       </button>
-      <input
-        type="checkbox"
-        className={styles.check}
-        aria-label={`Bitti: ${task.title}`}
-        // Satır yalnız açık görev için çizilir; işaretlenince kayıt değişir, görev bitenlere geçer.
-        checked={false}
-        onChange={() => setTaskDone(task, true, today)}
-      />
+      {/* `label` kutunun çevresini de basılır yapar; adı yine `aria-label` verir. */}
+      <label className={styles.check}>
+        <input
+          type="checkbox"
+          aria-label={`Bitti: ${task.title}`}
+          // Satır yalnız açık görev için çizilir; işaretlenince kayıt değişir, görev bitenlere geçer.
+          checked={false}
+          onChange={() => setTaskDone(task, true, today)}
+        />
+      </label>
       <button type="button" className={styles.title} onClick={onEdit}>
         {task.title}
       </button>
@@ -224,13 +226,14 @@ export function TaskList() {
           <ul>
             {groups.done.map((task) => (
               <li key={task.id} className={styles.row}>
-                <input
-                  type="checkbox"
-                  className={styles.check}
-                  aria-label={`Bitti: ${task.title}`}
-                  checked
-                  onChange={() => setTaskDone(task, false, today)}
-                />
+                <label className={styles.check}>
+                  <input
+                    type="checkbox"
+                    aria-label={`Bitti: ${task.title}`}
+                    checked
+                    onChange={() => setTaskDone(task, false, today)}
+                  />
+                </label>
                 <s className={styles.title}>{task.title}</s>
               </li>
             ))}

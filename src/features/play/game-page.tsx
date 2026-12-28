@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import type { Game } from '@/db/schema';
 import { formatNumber } from '@/lib/numbers';
 import { setPreferences, usePreferences } from '@/lib/preferences';
-import { Button, ButtonLink, IconButton } from '@/ui/button';
+import { Button, IconButton } from '@/ui/button';
 import { Page } from '@/ui/page';
 import { clearPlays, useStats } from './plays';
 import styles from './game-page.module.css';
@@ -14,6 +14,7 @@ import styles from './game-page.module.css';
 /** `sound` verilen sayfada ses anahtarı görünür; sesi `use-sound.ts` çalar. */
 export function GamePage({
   title,
+  width = 'medium',
   sound = false,
   actions,
   help,
@@ -21,6 +22,8 @@ export function GamePage({
   children,
 }: {
   title: string;
+  /** Tahtası ya da klavyesi olmayan, tek sütunluk sayfa `narrow` ister. */
+  width?: 'narrow' | 'medium';
   sound?: boolean;
   actions?: ReactNode;
   /** Kurallar ve klavye; sayfanın altında kapalı durur. */
@@ -33,6 +36,8 @@ export function GamePage({
   return (
     <Page
       title={title}
+      back={{ to: '/mola', label: 'Mola' }}
+      width={width}
       actions={
         <>
           {actions}
@@ -43,9 +48,6 @@ export function GamePage({
               onClick={() => setPreferences({ sound: !on })}
             />
           )}
-          <ButtonLink to="/mola" icon="left" variant="quiet">
-            Mola
-          </ButtonLink>
         </>
       }
     >

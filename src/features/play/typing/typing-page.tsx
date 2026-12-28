@@ -277,6 +277,7 @@ export function TypingPage() {
 
   return (
     <GamePage
+      width="narrow"
       title="Yazma hızı"
       sound
       help={

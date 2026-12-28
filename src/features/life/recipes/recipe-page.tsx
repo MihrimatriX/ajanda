@@ -11,7 +11,7 @@ import type { Recipe } from '@/db/schema';
 import { clamp } from '@/lib/numbers';
 import { useToday } from '@/lib/time';
 import { Button, ButtonLink, IconButton } from '@/ui/button';
-import { Empty, Section } from '@/ui/page';
+import { BackLink, Empty, Section } from '@/ui/page';
 import { useCountdown } from '../shared/countdown';
 import { CountdownPanel } from '../shared/countdown-panel';
 import { CookView } from './cook-view';
@@ -83,9 +83,7 @@ function RecipeView({ recipe: saved }: { recipe: Recipe }) {
     <article className={styles.page} aria-label={title}>
       <title>{`${title} · Ajanda`}</title>
       <header className={styles.head}>
-        <ButtonLink to="/yasam" variant="quiet" icon="left">
-          Tarifler
-        </ButtonLink>
+        <BackLink to="/yasam" label="Tarifler" />
         <ButtonLink to="?duzenle=1" variant="quiet" icon="edit">
           Düzenle
         </ButtonLink>

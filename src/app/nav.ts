@@ -12,19 +12,28 @@ export interface NavItem {
   icon: IconName;
 }
 
-export const sections: readonly NavItem[] = [
-  { to: '/', label: 'Bugün', icon: 'today' },
-  { to: '/odak', label: 'Odak', icon: 'focus' },
-  { to: '/defter', label: 'Defter', icon: 'notebook' },
-  { to: '/para', label: 'Para', icon: 'money' },
-  { to: '/kartlar', label: 'Kartlar', icon: 'cards' },
-  { to: '/kariyer', label: 'Kariyer', icon: 'career' },
-  { to: '/yasam', label: 'Yaşam', icon: 'life' },
-  { to: '/ozet', label: 'Özet', icon: 'summary' },
-  { to: '/mola', label: 'Mola', icon: 'game' },
+/** Her gün açılanlar, konu defterleri, geriye bakış ve ara. Kümelerin arasını kabuk açar. */
+export const sectionGroups: readonly (readonly NavItem[])[] = [
+  [
+    { to: '/', label: 'Bugün', icon: 'today' },
+    { to: '/odak', label: 'Odak', icon: 'focus' },
+    { to: '/defter', label: 'Defter', icon: 'notebook' },
+  ],
+  [
+    { to: '/para', label: 'Para', icon: 'money' },
+    { to: '/kartlar', label: 'Kartlar', icon: 'cards' },
+    { to: '/kariyer', label: 'Kariyer', icon: 'career' },
+    { to: '/yasam', label: 'Yaşam', icon: 'life' },
+  ],
+  [
+    { to: '/ozet', label: 'Özet', icon: 'summary' },
+    { to: '/mola', label: 'Mola', icon: 'game' },
+  ],
 ];
 
-/** Sekmelerde bir boşlukla ayrılan, günlük iş olmayan sayfalar. */
+export const sections: readonly NavItem[] = sectionGroups.flat();
+
+/** Sekmelerin sonunda duran, günlük iş olmayan sayfalar. */
 export const utilities: readonly NavItem[] = [
   { to: '/ayarlar', label: 'Ayarlar', icon: 'settings' },
   { to: '/yardim', label: 'Yardım', icon: 'help' },

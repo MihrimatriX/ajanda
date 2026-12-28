@@ -4,6 +4,8 @@ Bütün bölümler, bilgisayar (1440 piksel) ve telefon (390 piksel) genişliği
 örnek kayıtlarıdır; adlar ve tutarlar uydurmadır. Dış servislerin yanıtları da örnektir. Uzun sayfaların altı
 kesilmiştir.
 
+**Eski düzen:** Görüntüler sayfa başlığı, fişler ve yazı boyu yenilenmeden önce alındı; yenileri henüz çekilmedi.
+
 Bunlar bir tarayıcıdan alınmadı: uygulama jsdom'da açıldı, çıkan sayfa kendi stil dosyalarıyla bir görüntü
 çiziciden (takumi) geçirildi. Yerleşim, renk ve yazı gerçeğe çok yakındır; form alanlarının oku, işareti gibi
 tarayıcının kendi çizdiği parçalar taklittir. Gerçek tarayıcıdan alınması

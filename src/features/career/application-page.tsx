@@ -16,7 +16,7 @@ import { useToday } from '@/lib/time';
 import { Button, ButtonLink } from '@/ui/button';
 import { DayField } from '@/ui/day-field';
 import { SelectField, TextArea, TextField } from '@/ui/field';
-import { Empty, Section } from '@/ui/page';
+import { BackLink, Empty, Section } from '@/ui/page';
 import { openInterviewDeck } from '../cards/decks';
 import {
   changeStage,
@@ -45,9 +45,7 @@ function ApplicationView({ application }: { application: Application }) {
   return (
     <article className={styles.page} aria-label={company}>
       <header className={styles.head}>
-        <ButtonLink to="/kariyer" variant="quiet" icon="left">
-          Başvurular
-        </ButtonLink>
+        <BackLink to="/kariyer" label="Başvurular" />
         <Button
           variant="quiet"
           icon="trash"

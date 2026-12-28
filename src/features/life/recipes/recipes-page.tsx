@@ -73,7 +73,7 @@ export function RecipesPage() {
     <Section
       title={`${recipes.length} tarif`}
       actions={
-        <Button icon="add" onClick={() => setAdding(true)}>
+        <Button variant="primary" icon="add" onClick={() => setAdding(true)}>
           Yeni tarif
         </Button>
       }
@@ -96,10 +96,10 @@ export function RecipesPage() {
       {shown.length === 0 ? (
         <p className="muted">“{query}” geçen tarif yok.</p>
       ) : (
-        <ul className={styles.recipes}>
+        <ul className="tiles">
           {shown.map(({ recipe, found }) => (
-            <li key={recipe.id}>
-              <Link to={`/yasam/tarif/${recipe.id}`}>
+            <li key={recipe.id} className="tile">
+              <Link to={`/yasam/tarif/${recipe.id}`} className={styles.recipe}>
                 <span className={styles.minutes}>
                   {recipe.minutes !== null && (
                     <>

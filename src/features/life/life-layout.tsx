@@ -3,7 +3,7 @@
  * durumu buradadır; sekme değişince başlık yerinde kalır.
  */
 import { Outlet } from 'react-router';
-import { Page, SubNav } from '@/ui/page';
+import { TabbedPage } from '@/ui/page';
 
 const items = [
   { to: '/yasam', label: 'Tarifler' },
@@ -13,8 +13,8 @@ const items = [
 
 export function LifeLayout() {
   return (
-    <Page title="Yaşam" tabs={<SubNav label="Yaşam bölümleri" items={items} />}>
+    <TabbedPage title="Yaşam" label="Yaşam bölümleri" items={items}>
       <Outlet />
-    </Page>
+    </TabbedPage>
   );
 }

@@ -360,6 +360,7 @@ function StoryEditor({ story }: { story: Story }) {
   return (
     <Page
       title="Hikâyeyi düzenle"
+      back={{ to: '/mola/hikaye', label: 'Hikâyeler' }}
       actions={
         <>
           <ButtonLink to={`/mola/hikaye/${story.id}`} variant="primary" icon="play">
@@ -391,9 +392,6 @@ function StoryEditor({ story }: { story: Story }) {
               </>
             )}
           </Disclosure>
-          <ButtonLink to="/mola/hikaye" icon="left" variant="quiet">
-            Hikâyeler
-          </ButtonLink>
         </>
       }
     >

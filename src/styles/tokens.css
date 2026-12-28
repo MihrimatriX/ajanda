@@ -46,10 +46,10 @@
   --chart-2: light-dark(#ec6821, #e76624);
 
   --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
-  --text-s: 0.8125rem;
-  --text-m: 0.9375rem;
-  --text-l: 1.125rem;
-  --text-xl: 1.625rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.1875rem;
+  --text-xl: 1.75rem;
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -60,6 +60,7 @@
   --s7: 3rem;
 
   --radius: 6px;
+  --radius-l: 10px;
   /* Düğme ve alan yüksekliği; dokunmatikte aşağıda büyür. */
   --control: 2.5rem;
   --lift: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 28px rgb(0 0 0 / 0.18);

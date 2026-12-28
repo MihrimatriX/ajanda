@@ -44,17 +44,14 @@ export function StoryPage() {
   return (
     <Page
       title={story.title.trim() || 'Adsız hikâye'}
+      back={{ to: '/mola/hikaye', label: 'Hikâyeler' }}
+      width="narrow"
       actions={
-        <>
-          {!trial && (
-            <ButtonLink to={`/mola/hikaye/${story.id}/duzenle`} variant="quiet">
-              Düzenle
-            </ButtonLink>
-          )}
-          <ButtonLink to="/mola/hikaye" icon="left" variant="quiet">
-            Hikâyeler
+        !trial && (
+          <ButtonLink to={`/mola/hikaye/${story.id}/duzenle`} variant="quiet" icon="edit">
+            Düzenle
           </ButtonLink>
-        </>
+        )
       }
     >
       {trial ? (

@@ -74,12 +74,12 @@ export function DecksPage() {
           sorulur: bildikçe seyrekleşir, bilemeyince başa döner.
         </Empty>
       ) : (
-        <ul className={styles.decks}>
+        <ul className="tiles">
           {decks.map((deck) => {
             const cards = byDeck.get(deck.id) ?? [];
             const due = dueCards(cards, today).length;
             return (
-              <li key={deck.id}>
+              <li key={deck.id} className={`tile ${styles.deck}`}>
                 <span className={styles.due} data-none={due === 0 || undefined}>
                   <span className="numeral">{due}</span>
                   <span className="small">bugün</span>
@@ -89,7 +89,11 @@ export function DecksPage() {
                   <span className="muted small">{cards.length} kart</span>
                 </span>
                 {due > 0 && (
-                  <ButtonLink to={`/kartlar/${deck.id}/calis`} aria-label={`Çalış: ${deck.title}`}>
+                  <ButtonLink
+                    to={`/kartlar/${deck.id}/calis`}
+                    aria-label={`Çalış: ${deck.title}`}
+                    className={styles.study}
+                  >
                     Çalış
                   </ButtonLink>
                 )}

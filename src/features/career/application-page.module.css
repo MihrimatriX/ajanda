@@ -6,8 +6,10 @@
 
 .head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-inline: calc(var(--s3) * -1);
+  /* Sağdaki çerçevesiz düğmenin yazısı kenarla hizalansın; soldaki dönüş zaten hizalıdır. */
+  margin-inline-end: calc(var(--s3) * -1);
 }
 
 .columns {

@@ -14,7 +14,7 @@ import { Button, ButtonLink, IconButton } from '@/ui/button';
 import { Dialog } from '@/ui/dialog';
 import { TextArea, TextField } from '@/ui/field';
 import { Form } from '@/ui/form';
-import { Empty, Section } from '@/ui/page';
+import { BackLink, Empty, Section } from '@/ui/page';
 import { toast } from '@/ui/toast';
 import { parseAmount, parseIngredients, units, type ParsedIngredient } from './parse';
 import { changeRecipe, deleteRecipe } from './recipes';
@@ -146,9 +146,7 @@ export function RecipeEditor({ recipe }: { recipe: Recipe }) {
   return (
     <article className={styles.page} aria-label={`${recipe.title}, düzenleme`}>
       <header className={`${styles.head} ${styles.editing}`}>
-        <ButtonLink to="/yasam" variant="quiet" icon="left">
-          Tarifler
-        </ButtonLink>
+        <BackLink to="/yasam" label="Tarifler" />
         {/* “Düzenle” ile aynı yerde; sayfa kaydırılınca üstte kalır. */}
         <ButtonLink to={`/yasam/tarif/${id}`} replace variant="primary" icon="check">
           Bitti
