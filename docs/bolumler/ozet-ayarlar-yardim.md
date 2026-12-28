@@ -23,6 +23,7 @@ Adresler: `/ozet`, `/ayarlar`, `/yardim`.
 | [summary-page.tsx](../../src/features/summary/summary-page.tsx)                                                                        | Dört sayı ve altı grafik                                   |
 | [columns.tsx](../../src/ui/charts/columns.tsx), [bars.tsx](../../src/ui/charts/bars.tsx)                                               | Ortak sütun ve çubuk grafik                                |
 | [settings-page.tsx](../../src/features/settings/settings-page.tsx)                                                                     | Görünüm, yedek, tarayıcıdaki yer, örnekler, silme          |
+| [services.ts](../../src/db/services.ts)                                                                                                | Dış servislerin açıklaması, izni ve önbelleği              |
 | [storage.ts](../../src/features/settings/storage.ts)                                                                                   | Kullanılan yer ve kalıcı depolama izni                     |
 | [sample-actions.ts](../../src/features/settings/sample-actions.ts), [sample-banner.tsx](../../src/features/settings/sample-banner.tsx) | Örnek ekleme ve silme, sayfa üstündeki şerit               |
 | [preferences.ts](../../src/lib/preferences.ts)                                                                                         | Tema ve kapak rengi                                        |
@@ -98,6 +99,10 @@ const restore = async (backup: Backup) => {
 **Tarayıcıdaki yer.** Kullanılan alan yazılır. Tarayıcı kalıcı depolamaya söz vermediyse izin isteme düğmesi
 çıkar; kararı tarayıcı verir. Tarayıcıda bu özellik yoksa bölüm hiç görünmez.
 
+**Dış veri.** Dört servisin anahtarı burada durur ve hepsi kapalı başlar. Her birinin yanında ne işe yaradığı ve açınca
+neyin kime gittiği yazar (`serviceInfo`, [services.ts](../../src/db/services.ts)). Kapatınca o servisten saklanan
+yanıtlar da silinir. Aynı düğme servisin kendi sayfasında da vardır, ikisi aynı belgeyi değiştirir.
+
 **Örnek kayıtlar.** Kimlikleri `ornek-` ile başlar ([sample.ts](../../src/db/sample.ts)). Kullanıcının
 kayıtlarının yanına eklenir; dolu bir CV'nin ya da bütçenin üstüne yazmaz. Silince yalnız örnekler ve
 onlara bağlı kayıtlar gider. Değiştirilmiş örnek CV kullanıcınındır, kalır. Sayfanın üstündeki şerit,
@@ -114,7 +119,7 @@ JavaScript yazılmaz. Hesap çubuğu örnekleri çubuğun kendi listesinden
 Listenin tek kaynağı `catalog.json`dur. Her satır beş alanlı bir dizidir: numara, ad, durum, yer, not.
 Yardım sayfası bunu `catalog.ts` üzerinden okur, `npm run list` aynı dosyadan depo kökündeki
 PROJE-LISTESI.md'yi üretir. “Yer” alanı uygulama içi bir adrestir; hesap çubuğunda çalışanlarda `komut`,
-dışarıda kalanlarda nedenin kısa kodudur. Şu an 23 proje girdi, 27'si birleşti, 50'si dışarıda. Sayılar iki
+dışarıda kalanlarda nedenin kısa kodudur. Şu an 41 proje girdi, 33'ü birleşti, 26'sı dışarıda. Sayılar iki
 yerde de listeden hesaplanır, elle yazılmaz.
 
 ## Önemli kararlar
@@ -148,6 +153,7 @@ Boş hâl için bir `Empty` metni yaz.
 `settings-page.tsx`teki `Appearance`a ekle.
 
 **Listede bir projenin durumunu değiştirmek:** `catalog.json`da satırı düzelt, `npm run list` çalıştır.
-Yeni bir adres kullandıysan `write-list.mjs`teki `YER` tablosuna adını ekle; yoksa belgede yeri boş kalır.
+Yeni bir adres kullandıysan `write-list.mjs`teki `YER` tablosuna adını ekle; betik eksik adreste durur ve hangisi
+olduğunu yazar.
 
 **Yeni soru:** `help-page.tsx`teki `questions` dizisine `question` ve `answer` ekle.

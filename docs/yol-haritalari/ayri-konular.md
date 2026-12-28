@@ -1,37 +1,7 @@
 # Konusu ayrı olanlar
 
-Bu 8 proje yapılabilir ama ajandanın konusu değildir. Bir kısmının içeri girebilecek küçük bir çekirdeği
-var; önce o yazıldı.
-
-### 43 Recipe App
-
-- **Neden dışarıda:** Yemek tarifi ayrı bir uygulama konusu.
-- **Nereye girer:** Küçük çekirdek: Defter'de "tarif" etiketli not ve malzemeleri Bugün'e alışveriş görevi
-  olarak aktarma. Tamamı ayrı uygulama.
-- **Adımlar:**
-  1. Notta "Malzemeler" başlığı altındaki listeyi görevlere çeviren düğme.
-  2. Ayrı uygulama: tarif, malzeme (miktar, birim, ad), adım tabloları; kişi sayısına göre miktar çarpma.
-  3. Pişirme kipi: ekran kapanmaz (Screen Wake Lock), büyük yazı, adım zamanlayıcısı.
-  4. Haftalık plan ve birleşik alışveriş listesi; aynı malzeme toplanır.
-- **Seçim:** TheMealDB hazır tarif verir; test anahtarı `1` denemek içindir, yayında destekçi anahtarı ister (10
-  sterlin). İçeriği İngilizcedir; kendi tariflerini yazmak bu yüzden daha kullanışlı.
-- **Boy:** çekirdek küçük, uygulama büyük. **Bitti:** "2 su bardağı" ile "200 ml" yan yana toplanmıyor, ayrı duruyor.
-
-### 82 Workout Planner
-
-- **Neden dışarıda:** Set ve ağırlık takibi ayrı bir uygulama konusu. "Bugün spor yaptım" demek için Bugün'deki
-  alışkanlıklar yetiyor.
-- **Nereye girer:** Ayrı uygulama; telefon öncelikli.
-- **Adımlar:**
-  1. Hareket listesi: free-exercise-db 800'den fazla hareketi, herkese açık (Unlicense) JSON olarak verir; adlar
-     İngilizcedir, Türkçeleri eklenir.
-  2. Program: gün, hareket, set, tekrar, dinlenme.
-  3. Antrenman ekranı: tek elle kullanılır, son seferki ağırlık hazır gelir, dinlenme sayacı.
-  4. Gelişim: hareket başına en iyi set ve haftalık hacim; `ui/charts` taşınır.
-- **Seçim:** Telefon için React Native (Expo) dinlenme bitince kilit ekranında haber verebilir; web uygulaması bunu
-  güvenilir yapamaz. Önerim bu yüzden mobil.
-- **Boy:** büyük. **Bitti:** salonda ağ yokken bütün antrenman kaydedilebiliyor.
-- **Dikkat:** Sağlık ya da kilo hedefi önerisi verilmez, yalnız kullanıcının yazdığı takip edilir.
+Bu 4 proje ya ayrı bir ürün ister ya da başlı başına bir iş değildir. İçeri girebilecek küçük bir çekirdeği
+olanda önce o yazıldı.
 
 ### 97 Podcast Player with Transcripts
 
@@ -62,30 +32,6 @@ var; önce o yazıldı.
 - **Boy:** büyük. **Bitti:** aynı bildirim iki kez gelince sipariş iki kez oluşmuyor.
 - **Dikkat:** Gerçek satış mesafeli satış sözleşmesi ve KVKK metni ister; bunlar bir hukukçunun işidir.
 
-### 58 Typing Speed Test
-
-- **Neden dışarıda:** Günlük işle bağı yok.
-- **Nereye girer:** Oyun uygulaması ([oyun-ve-eglence.md](oyun-ve-eglence.md)) ya da Kartlar'da "yazarak çalış" kipi:
-  cevabı yazarsın, hem bilgini hem hızını görürsün.
-- **Adımlar:**
-  1. Türkçe metinler: telifsiz ya da kendi yazdığın; Q ve F klavye ayrımı.
-  2. Ölçüm `performance.now()` ile; dakikadaki kelime = doğru karakter / 5 / dakika.
-  3. Yanlış yapılan harfler ve bigram ısı haritası.
-  4. Girdi tek bir gizli `<textarea>` üzerinden; bileşik tuşlar (^, ¨) `compositionend` ile doğru sayılır.
-- **Seçim:** `keydown` dinlemek kolaydır ama bileşik tuşlarda ve telefonda bozulur; `beforeinput` ve `textarea` daha sağlamdır.
-- **Boy:** orta. **Bitti:** "â" ve "ê" tek hata olarak sayılmıyor.
-
-### 41 Random User Generator
-
-- **Neden dışarıda:** Sahte kişi üretmenin ajandada kullanım yeri yok.
-- **Nereye girer:** Geliştirme aracı olarak `src/db/sample.ts`in yanına: çok kayıtla hız denemesi.
-- **Adımlar:**
-  1. `npm run dev` altında çalışan `?doldur=5000` anahtarı; üretim derlemesine girmez.
-  2. Tohumlu rastgelelik: aynı tohum aynı kayıtları verir.
-  3. 5.000 görev ve 2.000 notla açılış ve arama süresi ölçülür (bkz. "Çok kayıtla hız").
-- **Seçim:** Faker geniş bir hazır veri kümesi verir, Türkçesi vardır; birkaç alan için kendi küçük listen yeter.
-- **Boy:** küçük. **Bitti:** üretim paketinde bu koddan iz yok.
-
 ### 26 Glassmorphism Animation Form
 
 - **Neden dışarıda:** Bir iş değil, görsel stil denemesi. Bulanık cam yüzeyler ayrıca "basılı ajanda" görünümüne
@@ -114,8 +60,6 @@ var; önce o yazıldı.
 
 28 Aralık 2026'da okundu:
 
-- TheMealDB: <https://themealdb.com/documentation>
-- free-exercise-db: <https://github.com/yuhonas/free-exercise-db>
 - Stripe'ın ülkeleri: <https://stripe.com/global>
 
 `podcast:transcript` etiketinin biçim listesi kendi belgesinden okunmadı:

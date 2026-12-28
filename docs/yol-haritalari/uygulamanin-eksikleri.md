@@ -1,6 +1,6 @@
 # Ajanda'nın kendi eksikleri
 
-İçeri alınan 50 proje çalışıyor; burada, çalışan uygulamanın henüz yapmadığı işler var. Her biri bölüm
+İçeri alınan 74 proje çalışıyor; burada, çalışan uygulamanın henüz yapmadığı işler var. Her biri bölüm
 belgelerindeki "Bilinen sınırlar"dan alındı. Kodlar (A1, B2 …) iş açarken başlık olarak kullanılabilir.
 
 Boy: **küçük** bir iki dosya, **orta** yeni bir parça ya da tablo, **büyük** yeni bir altyapı.
@@ -10,12 +10,14 @@ Boy: **küçük** bir iki dosya, **orta** yeni bir parça ya da tablo, **büyük
 ### A1 Gerçek tarayıcıda test
 
 Bugünkü testler jsdom'da çalışır: kuralları, formları ve ekran okuyucu adlarını sınar ama ekrana çizmez.
-Sürükleme, fotoğraf kırpma, çizim, PDF, yazdırma, ses ve koyu tema gerçek bir tarayıcıda sınanmadı.
+Sürükleme, fotoğraf kırpma, çizim, PDF, yazdırma, ses, tuvale çizilen oyunlar, satrancın ayrı iş parçacığı ve
+koyu tema gerçek bir tarayıcıda sınanmadı.
 
 - **Adımlar:**
   1. `@playwright/test` (1.66.1); Chromium, Firefox ve WebKit, bir masaüstü ve bir telefon boyu.
   2. Önce jsdom'un yapamadıkları: görev sürükleme, başvuru kartı taşıma, fotoğraf kırpıp indirme, imza çizme,
-     PDF'ten not, CV'yi yazdırma önizlemesi.
+     PDF'ten not, CV'yi yazdırma önizlemesi, satrançta Zor düzeyde bir hamle, dinozor koşusunda bir tur,
+     davulun ve piyanonun sesi, görsel şakada yazı sürükleme.
   3. `@axe-core/playwright` (4.14.1) ile her sayfada karşıtlık denetimi, açık ve koyu temada.
   4. Ekran görüntüsü karşılaştırması yalnız birkaç sayfada; yazı tipi farkları yüzünden tek işletim sisteminde.
   5. [Ekran görüntüleri](../ekran-goruntuleri/README.md) `page.screenshot()` ile yeniden alınır; bugünküler
@@ -50,12 +52,24 @@ Uygulama hiçbir yere kurulmadı.
 
 - **Adımlar:**
   1. Durağan barındırma ve "bulunamayan adres `index.html`e gider" kuralı.
-  2. Başlıklar: `Content-Security-Policy` (`index.html` içindeki tema betiği için hash), `Referrer-Policy`,
-     `assets/` için uzun, `index.html` için sıfır önbellek.
+  2. Başlıklar: `Content-Security-Policy` (`index.html` içindeki tema betiği için hash; `connect-src` ve `img-src`
+     yalnız dört dış servise açık), `Referrer-Policy`, `assets/` için uzun, `index.html` için sıfır önbellek.
   3. PDF worker'ı ve yazı tiplerinin aynı adresten geldiğini doğrula.
 - **Seçim:** Cloudflare Pages, Netlify ve benzerleri kurulumu kısaltır. Kendi sunucunda IIS ya da nginx aynı işi görür.
 - **Boy:** küçük. **Bitti:** `/kartlar` adresi yenilenince açılıyor, konsolda CSP hatası yok.
 - **Dikkat:** Kayıtlar adrese bağlıdır. Alan adı değişirse eski kayıtlar yeni adreste görünmez; önce yedek alınır.
+
+### A5 Dış servislerle canlı deneme
+
+Hava durumu, GitHub, kedi resmi ve şaka yazılırken servislere ulaşılamadı; istekler belgelerine göre kuruldu ve
+sahte yanıtlarla sınandı.
+
+- **Adımlar:**
+  1. Ayarlar › Dış veri'den dördünü tek tek aç, ağ sekmesinde yalnız yazan bilginin gittiğine bak.
+  2. Hava: yer ara, sayfayı yenile, sonra ağı kes; son değer saatiyle kalmalı.
+  3. GitHub: olan ve olmayan bir ad; saatlik 60 isteklik sınır dolunca çıkan yazı.
+  4. Yanıtın biçimi değişmişse ekranda "beklenmeyen bir yanıt" yazar; şema düzeltilir, sahte yanıt da güncellenir.
+- **Boy:** küçük. **Bitti:** dördü de gerçek yanıtla çalıştı.
 
 ## B. Kayıtların güvenliği
 
@@ -121,7 +135,7 @@ Yedek bugün elle alınır, şifresizdir; tema ve kapak rengi içine girmez.
 Görevler, notlar, kartlar ve başvurular bütün olarak belleğe okunur. Birkaç yüz kayıtta sorun değildir, binlercesinde ölçülmedi.
 
 - **Adımlar:**
-  1. Önce ölç: 5.000 görev, 2.000 not (41 numaradaki doldurma aracı).
+  1. Önce ölç: 5.000 görev ve 2.000 not ekleyen, yalnız geliştirirken çalışan bir `?doldur=5000` anahtarıyla.
   2. Yavaşsa dizinleri kullan: `tasks.day`, `cards.due` ve `reviews.cardId` tanımlı ama sorgular kullanmıyor.
   3. Uzun listelerde yalnız görünen satırlar: `@tanstack/react-virtual` (3.15.4).
   4. Kullanılmayan dizinleri kaldır; her dizin yazmayı biraz yavaşlatır.
@@ -262,12 +276,12 @@ Sınır değişince geçmiş aylar da yeni sınırla görünür.
 ### H3 Kurun kendiliğinden gelmesi
 
 - **Adımlar:**
-  1. [disaridan-veri.md](disaridan-veri.md) içindeki dış veri katmanı.
+  1. Dış veri katmanına yeni servis; katman hazır ([disaridan-veri.md](disaridan-veri.md)).
   2. Frankfurter: anahtar istemez, kaynakları arasında TCMB vardır. Günde bir istek, yanında tarih ve kaynak.
   3. Elle yazılan kur önceliklidir ve öyle işaretlenir.
   4. Kur geçmişi tablosu; geçmiş kaydın kuru sonradan değişmez.
 - **Seçim:** TCMB'nin kendi EVDS servisi resmî kaynaktır ama anahtar ister. Frankfurter açık kaynaktır, istenirse kendi sunucuna kurulur.
-- **Boy:** küçük (katman hazırsa). **Bitti:** hafta sonu "Cuma kuru" diye yazıyor.
+- **Boy:** küçük. **Bitti:** hafta sonu "Cuma kuru" diye yazıyor.
 - **Not:** İstekler bu projeyi yazarken denenemedi, belgesinden okundu.
 
 ### H4 Bölüşme'nin kenarları
@@ -335,6 +349,30 @@ Silinen görev sayıdan düşer, aynı adlı görevler tek satırdır, ileri tar
 - **Adımlar:** Süreyi ada değil kimliğe göre topla, aynı adda tarihi yanına yaz; grafikte gelecek kayıtları ayrı tonla göster;
   silinen görev için yalnız sayaç tutan günlük özet tablosu.
 - **Boy:** orta. **Bitti:** aynı dönemin iki yerdeki toplamı eşit.
+
+## L. Yaşam ve Mola
+
+### L1 Haftalık yemek planı ve tek alışveriş listesi
+
+Bir tarifin eksikleri Bugün'e görev olarak gider; iki tarifte aynı malzeme varsa iki satır olur.
+
+- **Adımlar:**
+  1. `meals` tablosu: gün, öğün, tarif, kişi sayısı. Yaşam'a haftalık görünüm.
+  2. Seçili günlerin malzemeleri toplanır: aynı ad ve aynı birim birleşir, farklı birimler yan yana kalır.
+  3. Liste tek görev olarak ya da satır satır Bugün'e gider.
+- **Boy:** orta. **Bitti:** "2 su bardağı" ile "200 ml" toplanmıyor, ayrı duruyor.
+
+### L2 Mola'nın kenarları
+
+Davulda tek ritim, piyanoda tek kayıt durur; satranç taşı sürüklenmez, koşunun yavaş modu aynı listeye yazılır,
+hikâyede seçeneklerin sırası değişmez, görsel şakanın taslağı saklanmaz.
+
+- **Adımlar:**
+  1. Davul ve piyano belgeleri adlı kayıtların durduğu birer tabloya taşınır.
+  2. Koşunun sonucuna mod yazılır (`detail` alanı hazır), "En iyi" moda göre ayrılır.
+  3. Satrançta sürükleme, dokunup seçmenin yanına ikinci yol olarak eklenir.
+  4. Hikâyede `sortable-lists.tsx` ile seçenek sıralama.
+- **Boy:** her biri küçük. **Bitti:** eski tek kayıtlar yükseltmede kaybolmuyor.
 
 ## Kaynaklar
 

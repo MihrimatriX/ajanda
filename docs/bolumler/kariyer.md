@@ -1,17 +1,19 @@
 # Kariyer
 
 Kullanıcı iş başvurularını bir panoda izler, CV'sini tek yerde yazar ve aynı bilgiden A4 CV ile kartvizit
-çıkarır. Fotoğrafını kırpar, imzasını çizer, ilanla CV'sini kelime kelime karşılaştırır. Hiçbir adımda
-dosya cihazdan çıkmaz.
+çıkarır. Fotoğrafını kırpar, imzasını çizer, ilanla CV'sini kelime kelime karşılaştırır, şirkete yazacağı iletiyi
+hazırlar. Hiçbir adımda dosya cihazdan çıkmaz. Tek dış istek, kullanıcı açarsa, GitHub aramasıdır.
 
 Adresler: `/kariyer`, `/kariyer/basvuru/:applicationId`, `/kariyer/cv`, `/kariyer/fotograf`,
-`/kariyer/kartvizit`, `/kariyer/imza`.
+`/kariyer/kartvizit`, `/kariyer/imza`, `/kariyer/github`.
 
 ## Karşıladığı mini projeler
 
 | No  | Listedeki adı                   | Durum    | Buradaki karşılığı                           |
 | --- | ------------------------------- | -------- | -------------------------------------------- |
 | 2   | Basic Background Generator      | Birleşti | Kartvizitin desen ve renk seçimi             |
+| 3   | Basic Contact Form              | Birleşti | Başvurudaki "Şirkete yaz" penceresi          |
+| 28  | GitHub Profile Finder           | Girdi    | Profil bulma, seçilen depoları CV'ye alma    |
 | 29  | Image Filter App                | Birleşti | Fotoğrafın renk ayarları ve hazır görünümler |
 | 59  | QR Code Generator               | Girdi    | Kartvizitin karekodu                         |
 | 61  | Image Cropper Tool              | Girdi    | Fotoğraf kırpma                              |
@@ -38,6 +40,8 @@ Adresler: `/kariyer`, `/kariyer/basvuru/:applicationId`, `/kariyer/cv`, `/kariye
 | [business-card-page.tsx](../../src/features/career/business-card-page.tsx)                                                   | Kart tasarımı, karekod ve indirme                                                   |
 | [qr.ts](../../src/features/career/qr.ts), [contact.ts](../../src/features/career/contact.ts)                                 | Karekod çizimi, vCard metni                                                         |
 | [signature-page.tsx](../../src/features/career/signature-page.tsx)                                                           | İmza; çizim alanı [ink-editor.tsx](../../src/features/ink/ink-editor.tsx) ile ortak |
+| [mail.ts](../../src/features/career/mail.ts), [mail-dialog.tsx](../../src/features/career/mail-dialog.tsx)                   | İletinin metinleri, `mailto:` adresi ve penceresi                                   |
+| [github.ts](../../src/features/career/github.ts), [github-page.tsx](../../src/features/career/github-page.tsx)               | GitHub'dan herkese açık profil ve depolar, CV'ye ekleme                             |
 | [career-layout.tsx](../../src/features/career/career-layout.tsx)                                                             | Ortak başlık ve sekmeler                                                            |
 
 Hesapların testleri [career.test.ts](../../src/features/career/career.test.ts), akışların testleri
@@ -82,6 +86,28 @@ return short.length >= 4 && long.startsWith(short) && suffixes.test(long.slice(s
 olanlar (“C#”) ile bilinenler (`shortNames`: Go, Qt, UX…) sayılır.
 
 Sonuç bir puan değildir. Ekran yalnız geçen ve geçmeyen kelimeleri ayırır.
+
+## Şirkete yaz
+
+Başvuru sayfasındaki "İletiyi hazırla" bir pencere açar: Kime, Konu, İleti. Metinler başvurunun aşamasına göre
+hazır gelir ve değiştirilebilir. "E-posta programında aç" adresi başvuruya kaydeder (`email` alanı) ve `mailto:`
+bağlantısını açar; "Kopyala" metni panoya alır.
+
+İletiyi uygulama göndermez, çünkü göndermek sunucu ister. Artısı: ileti kullanıcının kendi adresinden gider ve
+gönderilenlerde kalır. Eksisi: cihazda e-posta programı kurulu değilse bağlantı hiçbir şey açmaz ve tarayıcı bunu
+bildirmez; "Kopyala" bu yüzden yanındadır. `mailto:` adresi uzadıkça bazı programlar metni kestiği için ileti 1.200
+karakterle sınırlıdır.
+
+## GitHub
+
+Servis kapalı başlar ([nasıl çalıştığı](../mimari.md#dışarıdan-veri)). Kullanıcı adı, "@ad" ya da profil adresi
+yazılabilir. Oturum açılmaz ve anahtar yoktur: gizli depolar gelmez, GitHub aynı adresten saatte 60 isteğe izin verir.
+Bir arama iki istektir, yanıt bir saat saklanır.
+
+Seçilen depolar CV'nin Deneyim bölümüne tek kayıt olarak yazılır ve geri alınabilir. Yazılan, düzenlenebilir sıradan
+bir deneyim satırıdır; GitHub'da sonradan değişen depo CV'yi değiştirmez. Koşullar:
+[GitHub REST sınırları](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), 28 Aralık
+2026'da okundu.
 
 ## CV ve A4 yazdırma
 
@@ -142,6 +168,7 @@ SVG saydam zeminle iner, istenirse CV'nin altına konur. Bu çizim e-imza yerine
   (“kitap”, “kitabı”) ayrı sayılır. “React/Next.js” gibi bitişik yazımlar tek kelimedir.
 - Kartvizitte taşma payı (bleed) yoktur ve SVG'deki yazılar yola çevrilmez. Karekodun içerik seçimi saklanmaz.
 - Fotoğraf yeniden kırpılacaksa özgün dosya bir daha seçilir.
+- GitHub'dan en son güncellenen 100 depo gelir, gerisi listelenmez. Canlı servis denenmedi, testler sahte yanıtladır.
 
 ## Nasıl genişletilir
 

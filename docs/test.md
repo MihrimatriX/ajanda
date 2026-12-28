@@ -5,16 +5,20 @@ komut geçmelidir.
 
 ## Üç katman
 
-| Katman    | Nerede                                         | Neyi sınar                                                                        |
-| --------- | ---------------------------------------------- | --------------------------------------------------------------------------------- |
-| Kural     | `src/**/<ad>.test.ts`, kodun yanında           | Saf işlevler: tarih, para, tekrar aralığı, hesap çubuğu, yedek                    |
-| Akış      | [src/test/flows](../src/test/flows)            | Uygulamanın tamamı açılır, kullanıcı gibi basılır ve yazılır, sonra kayda bakılır |
-| Her sayfa | [routes.test.tsx](../src/test/routes.test.tsx) | 23 adres, boş ve örnek kayıtlı: açılıyor mu, konsol temiz mi, axe ne diyor        |
+| Katman    | Nerede                                         | Neyi sınar                                                                                        |
+| --------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Kural     | `src/**/<ad>.test.ts`, kodun yanında           | Saf işlevler: tarih, para, tekrar aralığı, hesap çubuğu, yedek                                    |
+| Akış      | [src/test/flows](../src/test/flows)            | Uygulamanın tamamı açılır, kullanıcı gibi basılır ve yazılır, sonra kayda bakılır                 |
+| Her sayfa | [routes.test.tsx](../src/test/routes.test.tsx) | 52 adres, boş ve örnek kayıtlı: açılıyor mu, doğru sekme seçili mi, konsol temiz mi, axe ne diyor |
 
 - Akış testlerinde hiçbir parça taklit edilmez: yönlendirici, formlar ve veri katmanı gerçektir. Yalnız
   IndexedDB'nin yerini `fake-indexeddb` tutar.
 - Öğeler sınıf adıyla değil, kullanıcının gördüğü rol ve adla bulunur (`getByRole('button', { name: 'Kaydet' })`).
   Düğmenin adı ekran okuyucuda yanlışsa test de bulamaz.
+- Ağa hiçbir test çıkmaz. Dış servislerin sahte yanıtları [outside.ts](../src/test/outside.ts) içindedir;
+  `mockServices` servisleri açar, bağlantı yok ve sınır doldu hâllerini de kurar.
+- [styles.test.ts](../src/test/styles.test.ts) stil dosyalarını metin olarak tarar: ortak bir sınıf modülde `:global`
+  olmadan yazılmışsa kırmızı olur.
 - jsdom'da olmayan parçalar (`<dialog>`, `ResizeObserver`, işaretçi yakalama) [setup.ts](../src/test/setup.ts)de
   en küçük karşılığıyla tamamlanır.
 
@@ -24,13 +28,16 @@ arasındaki hataları kaçırırlar.
 ## Neyi sınamaz
 
 jsdom ekrana çizmez. Şunlar testlerde yoktur ve gerçek bir tarayıcıda da henüz denenmedi: fare ve parmakla
-sürükleme, çizimin görüntüsü, fotoğraf kırpma sonucu, yazdırma, zil sesi, pil bilgisi, pdf.js'in worker'ı, koyu tema
+sürükleme, çizimin ve oyun tuvalinin görüntüsü, fotoğraf kırpma sonucu, yazdırma, bütün sesler, pil bilgisi, ekranı
+açık tutma, pdf.js'in ve satrancın Worker'ı, e-posta programının açılması, dört dış servisin canlı yanıtı, koyu tema
 ve yazı karşıtlığı (kapak renginin hesabı dışında). Planı:
 [A1 Gerçek tarayıcıda test](yol-haritalari/uygulamanin-eksikleri.md#a1-gerçek-tarayıcıda-test).
 
 Bu boşluğun bedeli görüldü: [ekran görüntüleri](ekran-goruntuleri/README.md) çıkarılırken, bütün testler
 geçtiği hâlde üç görünüm hatası bulundu. Grafik sütunları tabana oturmuyordu, çalışma kartının çizgisi yazının
-üstünden geçiyordu, okuma görünümündeki yapılacak listesinde kutunun önünde bir de nokta vardı. Stil
+üstünden geçiyordu, okuma görünümündeki yapılacak listesinde kutunun önünde bir de nokta vardı. Yaşam ve Mola
+eklenirken iki tane daha çıktı: büyük rakamlar küçük kalıyordu, tek kaydın sayfasında hiçbir sekme seçili değildi; ikisinin
+de artık testi var. Stil
 değiştiren bir işte testin yeşil olması yetmez, sayfaya bakılır.
 
 ## Yeni test yazmak

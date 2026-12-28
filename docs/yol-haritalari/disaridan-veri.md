@@ -1,64 +1,32 @@
 # Dışarıdan veri isteyenler
 
-Bu 13 projenin ortak yanı, gösterecekleri bilginin başkasının sunucusunda durması. Ajanda'nın bugünkü
-sözü "kayıtların bu cihazdan çıkmaz, ağ olmadan da iş görür". Bu yüzden hiçbiri içeri alınmadı ve
-yerlerine sahte sonuç konmadı.
+Bu 8 projenin ortak yanı, gösterecekleri bilginin başkasının sunucusunda durması. Uygulamada dışarıdan
+veri alan dört yer zaten var: hava durumu, GitHub araması, kedi resmi ve şaka. Hepsi anahtarsızdır ve kullanıcı
+açmadan çalışmaz. Burada kalanlar ya anahtar, ya ince sunucu, ya da artık olmayan bir kaynak ister. Yerlerine
+sahte sonuç konmadı.
 
 Koşullar 28 Aralık 2026'da kaynağından okundu; kaynaklar en alttadır. Okunamayanların yanında
 "doğrulanmadı" yazar.
 
-## Ortak ilk iş: dış veri katmanı
+## Hazır olan: dış veri katmanı
 
-Aşağıdakilerden ilki yapılmadan önce bir kez kurulur, sonrakiler üstüne oturur. Boyu ortadır.
+Yeni bir servis bunun üstüne oturur; anlatımı [mimari.md](../mimari.md#dışarıdan-veri) içindedir. Eklemek
+için:
 
-1. `src/lib/remote.ts`: adresi, Zod şemasını ve zaman aşımını alan tek bir `fetch` işlevi. Gelen veri
-   şemadan geçmeden bileşene ulaşmaz.
-2. `db.ts`e `version(2)` ile `remoteCache` tablosu: `key`, `value`, `fetchedAt`. Ağ yoksa son bilinen
-   değer, alındığı saatle birlikte gösterilir.
-3. Ayarlar'a "Dış veri" bölümü. Her servis ayrı ayrı ve kapalı başlar; yanında kime hangi bilginin
-   gittiği yazar (IP adresi, seçilen şehir, arama metni).
-4. Üç durumun tasarımı: yükleniyor, eski değer gösteriliyor, hiç alınamadı.
-5. Testte ağa çıkılmaz; yanıtlar `msw` ile verilir (3.0.13).
+1. `servicesSchema`ya adını yaz ([schema.ts](../../src/db/schema.ts)), `serviceInfo`ya neye yaradığını ve
+   kime ne gittiğini ekle ([services.ts](../../src/db/services.ts)). Ayarlar'daki anahtar kendiliğinden çıkar,
+   kapalı başlar.
+2. Yanıtın Zod şemasını ve `fetchJson` çağrısını bölümün kendi dosyasına koy.
+3. Sayfada `useRemote` ile oku, kapalıyken `ServiceGate` göster, altına `SourceLine` ile kaynağı yaz.
+4. Testte ağa çıkılmaz; sahte yanıtı [outside.ts](../../src/test/outside.ts) içindeki `mockServices`e ekle.
 
-**Seçim:** Bir iki servis için bu katman yeter. Üçüncüden sonra TanStack Query (5.109.0) mantıklıdır:
-yeniden deneme, eskime süresi ve istek birleştirme hazır gelir. Eksisi, Dexie'nin canlı sorgusunun
-yanına ikinci bir veri akışı koymasıdır.
+**Seçim:** Dört servis için bu ince katman yetti. Yeniden deneme, sayfalama ya da istek birleştirme gerekirse
+TanStack Query (5.109.0) mantıklıdır. Eksisi, Dexie'nin canlı sorgusunun yanına ikinci bir veri akışı koymasıdır.
 
 **Anahtar kuralı:** İstemcide duran anahtar gizli değildir; ağ sekmesinde görünür. Anahtar isteyen her
 servis için önce [sunucu-isteyenler.md](sunucu-isteyenler.md) içindeki ince sunucu gerekir.
 
-## Anahtarsız başlanabilenler
-
-### 47 Weather App
-
-Dışarıda, çünkü hava verisi başkasının sunucusundan gelir.
-
-- **Gereken:** Open-Meteo. Anahtar istemez; ticari olmayan kullanımda ücretsizdir, sınırı günde
-  10.000, saatte 5.000, dakikada 600 istektir. Veri CC BY 4.0 lisanslıdır, kaynağı yazmak gerekir.
-- **Nereye girer:** Bugün sayfasının başlığına tek satır: "14°, öğleden sonra yağmur". Ayrı sayfa değil.
-- **Adımlar:**
-  1. Dış veri katmanı.
-  2. Ayarlar'da şehir araması (Open-Meteo'nun yer arama adresi). Konum izni istenmez, şehir elle seçilir.
-  3. Güncel sıcaklık ve on iki saatlik yağış olasılığı; saat başı bir istek.
-  4. Hava kodlarını Türkçe cümleye çeviren saf işlev ve testi.
-- **Seçim:** MGM'nin herkese açık, belgeli bir API'si bulunamadı (doğrulanmadı). Anahtar isteyen
-  servisler sunucu ister, bu iş için gereksizdir.
-- **Boy:** küçük (katman hazırsa). **Bitti:** ağ kapalıyken son bilinen değer ve saati görünüyor.
-- **Dikkat:** Uygulama ticari olursa Open-Meteo'nun ücretli planı gerekir.
-
-### 73 Animated Weather Dashboard
-
-47 ile aynı veriyi kullanır, bu yüzden aynı nedenle dışarıda.
-
-- **Gereken:** 47'nin tamamlanmış hâli.
-- **Nereye girer:** Bugün'deki hava satırına basınca açılan `/hava` sayfası.
-- **Adımlar:**
-  1. Yedi günlük tahmin ve saatlik sıcaklık eğrisi; mevcut `ui/charts` bileşenleri yeter.
-  2. Hareket olarak yalnız eğrinin çizilişi ve gün değişimi (`<ViewTransition>`).
-  3. `prefers-reduced-motion` açıkken hareketsiz hâl.
-- **Seçim:** Yağmur ve bulut canlandırması için canvas kullanılabilir. Dikkat çeker ama pil yer ve
-  "basılı ajanda" görünümüne uymaz; önerim eğriyle yetinmek.
-- **Boy:** orta. **Bitti:** hareket kapalıyken de bütün bilgi okunuyor.
+## Anahtarsız başlanabilen
 
 ### 74 Crypto Price Tracker
 
@@ -69,70 +37,13 @@ Dışarıda, çünkü canlı fiyat servisi ister.
 - **Nereye girer:** Para › Kur sayfasına ikinci bir liste: elle yazılan kurların yanında, kaynağı belli
   kripto kurları.
 - **Adımlar:**
-  1. Dış veri katmanı; istek yalnız sayfa açıkken ve en sık beş dakikada bir.
+  1. Yeni servis (katman hazır); istek yalnız sayfa açıkken ve en sık beş dakikada bir.
   2. Kullanıcının seçtiği en çok on para; fiyat ve son bir günlük değişim.
   3. "Elimde şu kadar var" alanı ve lira karşılığı.
 - **Seçim:** Borsaların kendi uçları daha sık güncellenir ama her biri ayrı biçimdedir ve tarayıcıdan
   erişime çoğu zaman kapalıdır (doğrulanmadı).
 - **Boy:** küçük. **Bitti:** sınır aşılınca (429) hata yerine son fiyat ve saati görünüyor.
 - **Dikkat:** Alım satım önerisi ya da "al/sat" rengi konmaz, yalnız bilgi gösterilir.
-
-### 28 GitHub Profile Finder
-
-Dışarıda, çünkü GitHub'ın servisine bağlıdır.
-
-- **Gereken:** GitHub REST API. Kimliksiz IP başına saatte 60, kimlikle 5.000 istek.
-- **Nereye girer:** Kariyer › CV sayfasına "GitHub'dan projeleri al" düğmesi. Tek başına profil arama
-  sayfası bu uygulamada işe yaramaz.
-- **Adımlar:**
-  1. Kullanıcı adını al, `/users/{ad}/repos` yanıtından herkese açık depoları listele.
-  2. Kullanıcı işaretlediklerini CV'nin projeler bölümüne aktarır; metin elle düzenlenir.
-  3. Yanıttaki kalan istek başlığını okuyup sınır dolunca ne zaman açılacağını yaz.
-- **Seçim:** GraphQL tek istekte daha çok bilgi verir ama kimliksiz çalışmaz. Kimliksiz REST yeterlidir.
-- **Boy:** küçük. **Bitti:** olmayan kullanıcı, boş profil ve dolmuş sınır ayrı ayrı anlatılıyor.
-
-### 11 Cat Generator App
-
-Dışarıda, çünkü resimler başkasının servisinden gelir ve ajandada bir işi yoktur.
-
-- **Gereken:** Kedi resmi veren herkese açık servisler var (thecatapi.com, cataas.com); güncel
-  sınırları ve lisansları doğrulanmadı.
-- **Nereye girer:** Odak'ın mola ekranına, istenirse açılan "Molada bir kedi" seçeneği.
-- **Adımlar:**
-  1. Servisin koşullarını ve resim lisansını oku.
-  2. Dış veri katmanından tek resim; genişlik ve yükseklik baştan ayrılır ki sayfa zıplamasın.
-  3. Anlamlı `alt` metni ("Rastgele kedi fotoğrafı") ve resim gelmezse sessizce gizlenme.
-- **Seçim:** Ağ istemeyen yol, izinli yirmi otuz fotoğrafı uygulamayla dağıtmaktır. Daha öngörülebilir,
-  ama paketi büyütür. Önerim bu.
-- **Boy:** küçük. **Bitti:** ayar kapalıyken hiç istek çıkmıyor.
-
-### 13 Chuck Norris Joke Generator
-
-Dışarıda, çünkü şakalar başkasının servisinden ve İngilizce gelir.
-
-- **Gereken:** chucknorris.io uzun süredir herkese açık bir servis; bugünkü koşulları doğrulanmadı.
-- **Nereye girer:** 11 ile aynı yer: mola ekranı.
-- **Adımlar:**
-  1. Servisin çalıştığını ve koşullarını doğrula.
-  2. Mola başına bir istek, 11'in ayarıyla aynı aç kapa.
-  3. İçerik süzgeci: servis kategori veriyorsa uygunsuz olanları dışarıda bırak.
-- **Seçim:** Kendi yazacağın elli kısa Türkçe mola cümlesi, ağ ve çeviri sorunu olmadan aynı işi görür.
-  Önerim bu; o zaman 11 ile birleşir.
-- **Boy:** küçük. **Bitti:** mola ekranı ağ olmadan da eksik görünmüyor.
-
-### 9 Breaking Bad Characters
-
-Dışarıda, çünkü tek bir dizinin karakter listesidir. Üstelik bu işte hep kullanılan
-breakingbadapi.com'un kapandığı yazılıyor (kaynak bir geliştirici yazısı, servisin kendi duyurusu değil).
-
-- **Gereken:** Yaşayan bir kaynak. Dizi ve oyuncu bilgisi için TMDB kullanılabilir (bkz. 25).
-- **Nereye girer:** Kendi başına girmez; 25 yapılırsa bir yapımın oyuncu listesi olarak onun içine düşer.
-- **Adımlar:**
-  1. 25'in kendisi.
-  2. Yapım sayfasına oyuncu ve karakter listesi, arama ve süzme.
-- **Seçim:** Ders amaçlı yapılacaksa karakterleri kendin yazdığın bir JSON dosyası yeterlidir. Dizinin
-  görselleri telifli olduğu için dağıtılmaz.
-- **Boy:** küçük (25'ten sonra). **Bitti:** karakter araması 25'in içinde çalışıyor.
 
 ## Önce ince sunucu isteyenler
 
@@ -164,6 +75,20 @@ Dışarıda, çünkü film servisi anahtar ister ve anahtar tarayıcıda duramaz
      düğmesi için daha güvenli).
 - **Seçim:** İki ayrı sayfa yerine tek sayfa: arama kutusu boşken keşfet, doluyken bul.
 - **Boy:** küçük (25'ten sonra). **Bitti:** geri dönünce liste kaldığı yerde duruyor.
+
+### 9 Breaking Bad Characters
+
+Dışarıda, çünkü tek bir dizinin karakter listesidir. Üstelik bu işte hep kullanılan
+breakingbadapi.com'un kapandığı yazılıyor (kaynak bir geliştirici yazısı, servisin kendi duyurusu değil).
+
+- **Gereken:** Yaşayan bir kaynak. Dizi ve oyuncu bilgisi için TMDB kullanılabilir (bkz. 25).
+- **Nereye girer:** Kendi başına girmez; 25 yapılırsa bir yapımın oyuncu listesi olarak onun içine düşer.
+- **Adımlar:**
+  1. 25'in kendisi.
+  2. Yapım sayfasına oyuncu ve karakter listesi, arama ve süzme.
+- **Seçim:** Ders amaçlı yapılacaksa karakterleri kendin yazdığın bir JSON dosyası yeterlidir. Dizinin
+  görselleri telifli olduğu için dağıtılmaz.
+- **Boy:** küçük (25'ten sonra). **Bitti:** karakter araması 25'in içinde çalışıyor.
 
 ### 30 Image Finder
 
@@ -238,9 +163,7 @@ Canlı tablo gibi göstermek yanıltıcı olurdu.
 
 28 Aralık 2026'da okundu:
 
-- Open-Meteo koşulları: <https://open-meteo.com/en/terms>
 - CoinGecko anahtarsız erişim: <https://docs.coingecko.com>
-- GitHub REST sınırları: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
 - TMDB soruları: <https://developer.themoviedb.org/docs/faq>
 - Unsplash kuralları: <https://help.unsplash.com/api-guidelines/unsplash-api-guidelines>
 - NewsAPI fiyatları: <https://newsapi.org/pricing>

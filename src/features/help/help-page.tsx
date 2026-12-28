@@ -32,6 +32,16 @@ const questions: readonly { question: string; answer: ReactNode }[] = [
     ),
   },
   {
+    question: 'Uygulama internete bir şey gönderir mi?',
+    answer: (
+      <p>
+        Sen açmadıkça hayır. Hava durumu, GitHub araması, kedi resmi ve şaka başkasının servisinden
+        gelir; dördü de kapalı başlar. <Link to="/ayarlar">Ayarlar</Link>’daki “Dış veri” bölümünde
+        her birinin yanında kime ne gittiği yazar. Kayıtların hiçbirine gitmez.
+      </p>
+    ),
+  },
+  {
     question: 'Hesap çubuğuna neler yazabilirim?',
     answer: (
       <>
@@ -60,7 +70,7 @@ const questions: readonly { question: string; answer: ReactNode }[] = [
     question: 'Döviz kuru neden kendiliğinden gelmiyor?',
     answer: (
       <p>
-        Güncel kur başkasının servisini, çoğu zaman da bir anahtar ister. Kuru bir kez sen yazarsın;
+        Para hesapları dışarıdan gelen bir sayıya bağlı kalmasın diye. Kuru bir kez sen yazarsın;
         yanında yazdığın gün durur, eskiyince belli olur.
       </p>
     ),
@@ -113,7 +123,7 @@ function ProjectList() {
   return (
     <Section title="100 mini projenin hangisi nerede">
       <p>
-        Ajanda, 100 mini projelik bir listeden tek kişinin gün içinde gerçekten kullanacağı{' '}
+        Ajanda, 100 mini projelik bir listeden kendi sunucusu olmadan yapılabilen{' '}
         {projects.filter(isIn).length} tanesini birleştirir. Kalanların neden dışarıda kaldığı
         yanında yazar.
       </p>

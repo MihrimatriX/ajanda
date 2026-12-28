@@ -1,7 +1,8 @@
 # Ekran görüntüleri
 
 Bütün bölümler, bilgisayar (1440 piksel) ve telefon (390 piksel) genişliğinde. Kayıtlar uygulamanın kendi
-örnek kayıtlarıdır; adlar ve tutarlar uydurmadır. Uzun sayfaların altı kesilmiştir.
+örnek kayıtlarıdır; adlar ve tutarlar uydurmadır. Dış servislerin yanıtları da örnektir. Uzun sayfaların altı
+kesilmiştir.
 
 Bunlar bir tarayıcıdan alınmadı: uygulama jsdom'da açıldı, çıkan sayfa kendi stil dosyalarıyla bir görüntü
 çiziciden (takumi) geçirildi. Yerleşim, renk ve yazı gerçeğe çok yakındır; form alanlarının oku, işareti gibi
@@ -30,6 +31,12 @@ Görevler, günün hedefleri, geri sayım ve haftalık alışkanlıklar tek sayf
 | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | <img src="bugun-gorev-bilgisayar.webp" width="640" alt="Bugün, Görev düzenleme: bilgisayar"> | <img src="bugun-gorev-telefon.webp" width="220" alt="Bugün, Görev düzenleme: telefon"> |
 
+### Hava satırı açıkken
+
+| Bilgisayar                                                                                      | Telefon                                                                                   |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| <img src="bugun-hava-bilgisayar.webp" width="640" alt="Bugün, Hava satırı açıkken: bilgisayar"> | <img src="bugun-hava-telefon.webp" width="220" alt="Bugün, Hava satırı açıkken: telefon"> |
+
 ## Hesap çubuğu
 
 Ctrl K ile açılır; yazarken sonuç altında görünür. Ayrıntısı: [komut-satiri.md](../bolumler/komut-satiri.md).
@@ -39,6 +46,12 @@ Ctrl K ile açılır; yazarken sonuç altında görünür. Ayrıntısı: [komut-
 | Bilgisayar                                                                                             | Telefon                                                                                          |
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | <img src="bugun-komut-bilgisayar.webp" width="640" alt="Hesap çubuğu, 1250 + %20 yazınca: bilgisayar"> | <img src="bugun-komut-telefon.webp" width="220" alt="Hesap çubuğu, 1250 + %20 yazınca: telefon"> |
+
+### `kişi 5` yazınca
+
+| Bilgisayar                                                                                        | Telefon                                                                                     |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| <img src="komut-kisi-bilgisayar.webp" width="640" alt="Hesap çubuğu, kişi 5 yazınca: bilgisayar"> | <img src="komut-kisi-telefon.webp" width="220" alt="Hesap çubuğu, kişi 5 yazınca: telefon"> |
 
 ## Odak
 
@@ -186,6 +199,218 @@ Başvuru panosu, ilan karşılaştırma, CV, fotoğraf, kartvizit ve imza. Ayrı
 | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | <img src="kariyer-imza-bilgisayar.webp" width="640" alt="Kariyer, İmza, çizim öncesi: bilgisayar"> | <img src="kariyer-imza-telefon.webp" width="220" alt="Kariyer, İmza, çizim öncesi: telefon"> |
 
+### Şirkete yaz
+
+| Bilgisayar                                                                                         | Telefon                                                                                      |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| <img src="kariyer-sirkete-yaz-bilgisayar.webp" width="640" alt="Kariyer, Şirkete yaz: bilgisayar"> | <img src="kariyer-sirkete-yaz-telefon.webp" width="220" alt="Kariyer, Şirkete yaz: telefon"> |
+
+### GitHub, örnek yanıtla
+
+| Bilgisayar                                                                                              | Telefon                                                                                           |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| <img src="kariyer-github-bilgisayar.webp" width="640" alt="Kariyer, GitHub, örnek yanıtla: bilgisayar"> | <img src="kariyer-github-telefon.webp" width="220" alt="Kariyer, GitHub, örnek yanıtla: telefon"> |
+
+## Yaşam
+
+Tarif, antrenman ve hava. Hava değerleri örnektir, servisten alınmadı. Ayrıntısı: [yasam.md](../bolumler/yasam.md).
+
+### Tarifler
+
+| Bilgisayar                                                                               | Telefon                                                                            |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| <img src="yasam-tarifler-bilgisayar.webp" width="640" alt="Yaşam, Tarifler: bilgisayar"> | <img src="yasam-tarifler-telefon.webp" width="220" alt="Yaşam, Tarifler: telefon"> |
+
+### Tek tarif
+
+| Bilgisayar                                                                             | Telefon                                                                          |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| <img src="yasam-tarif-bilgisayar.webp" width="640" alt="Yaşam, Tek tarif: bilgisayar"> | <img src="yasam-tarif-telefon.webp" width="220" alt="Yaşam, Tek tarif: telefon"> |
+
+### Pişirirken
+
+| Bilgisayar                                                                                    | Telefon                                                                                 |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| <img src="yasam-tarif-pisir-bilgisayar.webp" width="640" alt="Yaşam, Pişirirken: bilgisayar"> | <img src="yasam-tarif-pisir-telefon.webp" width="220" alt="Yaşam, Pişirirken: telefon"> |
+
+### Tarif düzenleme
+
+| Bilgisayar                                                                                           | Telefon                                                                                        |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| <img src="yasam-tarif-duzenle-bilgisayar.webp" width="640" alt="Yaşam, Tarif düzenleme: bilgisayar"> | <img src="yasam-tarif-duzenle-telefon.webp" width="220" alt="Yaşam, Tarif düzenleme: telefon"> |
+
+### Programlar ve geçmiş
+
+| Bilgisayar                                                                                            | Telefon                                                                                         |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| <img src="yasam-antrenman-bilgisayar.webp" width="640" alt="Yaşam, Programlar ve geçmiş: bilgisayar"> | <img src="yasam-antrenman-telefon.webp" width="220" alt="Yaşam, Programlar ve geçmiş: telefon"> |
+
+### Program düzenleme
+
+| Bilgisayar                                                                                                 | Telefon                                                                                              |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| <img src="yasam-antrenman-program-bilgisayar.webp" width="640" alt="Yaşam, Program düzenleme: bilgisayar"> | <img src="yasam-antrenman-program-telefon.webp" width="220" alt="Yaşam, Program düzenleme: telefon"> |
+
+### Süren antrenman
+
+| Bilgisayar                                                                                             | Telefon                                                                                          |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| <img src="yasam-antrenman-surer-bilgisayar.webp" width="640" alt="Yaşam, Süren antrenman: bilgisayar"> | <img src="yasam-antrenman-surer-telefon.webp" width="220" alt="Yaşam, Süren antrenman: telefon"> |
+
+### Bitmiş antrenman
+
+| Bilgisayar                                                                                             | Telefon                                                                                          |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| <img src="yasam-antrenman-eski-bilgisayar.webp" width="640" alt="Yaşam, Bitmiş antrenman: bilgisayar"> | <img src="yasam-antrenman-eski-telefon.webp" width="220" alt="Yaşam, Bitmiş antrenman: telefon"> |
+
+### Hava
+
+| Bilgisayar                                                                       | Telefon                                                                    |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| <img src="yasam-hava-bilgisayar.webp" width="640" alt="Yaşam, Hava: bilgisayar"> | <img src="yasam-hava-telefon.webp" width="220" alt="Yaşam, Hava: telefon"> |
+
+### Hava, yağmurlu gün
+
+| Bilgisayar                                                                                            | Telefon                                                                                         |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| <img src="yasam-hava-yagmur-bilgisayar.webp" width="640" alt="Yaşam, Hava, yağmurlu gün: bilgisayar"> | <img src="yasam-hava-yagmur-telefon.webp" width="220" alt="Yaşam, Hava, yağmurlu gün: telefon"> |
+
+## Mola
+
+Oyunlar, çalgılar, test ve hikâye yapma, kısa ara. Ayrıntısı: [mola.md](../bolumler/mola.md).
+
+### İçindekiler
+
+| Bilgisayar                                                                       | Telefon                                                                    |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| <img src="mola-bilgisayar.webp" width="640" alt="Mola, İçindekiler: bilgisayar"> | <img src="mola-telefon.webp" width="220" alt="Mola, İçindekiler: telefon"> |
+
+### XOX
+
+| Bilgisayar                                                                   | Telefon                                                                |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| <img src="mola-xox-bilgisayar.webp" width="640" alt="Mola, XOX: bilgisayar"> | <img src="mola-xox-telefon.webp" width="220" alt="Mola, XOX: telefon"> |
+
+### Taş, kâğıt, makas
+
+| Bilgisayar                                                                                 | Telefon                                                                              |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| <img src="mola-tkm-bilgisayar.webp" width="640" alt="Mola, Taş, kâğıt, makas: bilgisayar"> | <img src="mola-tkm-telefon.webp" width="220" alt="Mola, Taş, kâğıt, makas: telefon"> |
+
+### Yirmi bir
+
+| Bilgisayar                                                                               | Telefon                                                                            |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| <img src="mola-yirmi-bir-bilgisayar.webp" width="640" alt="Mola, Yirmi bir: bilgisayar"> | <img src="mola-yirmi-bir-telefon.webp" width="220" alt="Mola, Yirmi bir: telefon"> |
+
+### Satranç
+
+| Bilgisayar                                                                           | Telefon                                                                        |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| <img src="mola-satranc-bilgisayar.webp" width="640" alt="Mola, Satranç: bilgisayar"> | <img src="mola-satranc-telefon.webp" width="220" alt="Mola, Satranç: telefon"> |
+
+### Dinozor koşusu
+
+| Bilgisayar                                                                               | Telefon                                                                            |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| <img src="mola-kosu-bilgisayar.webp" width="640" alt="Mola, Dinozor koşusu: bilgisayar"> | <img src="mola-kosu-telefon.webp" width="220" alt="Mola, Dinozor koşusu: telefon"> |
+
+### Renk bulma, soru
+
+| Bilgisayar                                                                                 | Telefon                                                                              |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| <img src="mola-renk-bilgisayar.webp" width="640" alt="Mola, Renk bulma, soru: bilgisayar"> | <img src="mola-renk-telefon.webp" width="220" alt="Mola, Renk bulma, soru: telefon"> |
+
+### Renk bulma, cevap
+
+| Bilgisayar                                                                                        | Telefon                                                                                     |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| <img src="mola-renk-cevap-bilgisayar.webp" width="640" alt="Mola, Renk bulma, cevap: bilgisayar"> | <img src="mola-renk-cevap-telefon.webp" width="220" alt="Mola, Renk bulma, cevap: telefon"> |
+
+### Macera
+
+| Bilgisayar                                                                         | Telefon                                                                      |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| <img src="mola-macera-bilgisayar.webp" width="640" alt="Mola, Macera: bilgisayar"> | <img src="mola-macera-telefon.webp" width="220" alt="Mola, Macera: telefon"> |
+
+### Yazma hızı
+
+| Bilgisayar                                                                            | Telefon                                                                         |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| <img src="mola-yazma-bilgisayar.webp" width="640" alt="Mola, Yazma hızı: bilgisayar"> | <img src="mola-yazma-telefon.webp" width="220" alt="Mola, Yazma hızı: telefon"> |
+
+### Davul
+
+| Bilgisayar                                                                       | Telefon                                                                    |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| <img src="mola-davul-bilgisayar.webp" width="640" alt="Mola, Davul: bilgisayar"> | <img src="mola-davul-telefon.webp" width="220" alt="Mola, Davul: telefon"> |
+
+### Piyano
+
+| Bilgisayar                                                                         | Telefon                                                                      |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| <img src="mola-piyano-bilgisayar.webp" width="640" alt="Mola, Piyano: bilgisayar"> | <img src="mola-piyano-telefon.webp" width="220" alt="Mola, Piyano: telefon"> |
+
+### Testler
+
+| Bilgisayar                                                                              | Telefon                                                                           |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| <img src="mola-test-liste-bilgisayar.webp" width="640" alt="Mola, Testler: bilgisayar"> | <img src="mola-test-liste-telefon.webp" width="220" alt="Mola, Testler: telefon"> |
+
+### Test çözerken
+
+| Bilgisayar                                                                                  | Telefon                                                                               |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| <img src="mola-test-coz-bilgisayar.webp" width="640" alt="Mola, Test çözerken: bilgisayar"> | <img src="mola-test-coz-telefon.webp" width="220" alt="Mola, Test çözerken: telefon"> |
+
+### Test hazırlarken
+
+| Bilgisayar                                                                                         | Telefon                                                                                      |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| <img src="mola-test-duzenle-bilgisayar.webp" width="640" alt="Mola, Test hazırlarken: bilgisayar"> | <img src="mola-test-duzenle-telefon.webp" width="220" alt="Mola, Test hazırlarken: telefon"> |
+
+### Hikâyeler
+
+| Bilgisayar                                                                                  | Telefon                                                                               |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| <img src="mola-hikaye-liste-bilgisayar.webp" width="640" alt="Mola, Hikâyeler: bilgisayar"> | <img src="mola-hikaye-liste-telefon.webp" width="220" alt="Mola, Hikâyeler: telefon"> |
+
+### Hikâye okurken
+
+| Bilgisayar                                                                                     | Telefon                                                                                  |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| <img src="mola-hikaye-oku-bilgisayar.webp" width="640" alt="Mola, Hikâye okurken: bilgisayar"> | <img src="mola-hikaye-oku-telefon.webp" width="220" alt="Mola, Hikâye okurken: telefon"> |
+
+### Hikâye yazarken
+
+| Bilgisayar                                                                                          | Telefon                                                                                       |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| <img src="mola-hikaye-duzenle-bilgisayar.webp" width="640" alt="Mola, Hikâye yazarken: bilgisayar"> | <img src="mola-hikaye-duzenle-telefon.webp" width="220" alt="Mola, Hikâye yazarken: telefon"> |
+
+### Görsel şaka, seçim öncesi
+
+| Bilgisayar                                                                                               | Telefon                                                                                            |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| <img src="mola-saka-once-bilgisayar.webp" width="640" alt="Mola, Görsel şaka, seçim öncesi: bilgisayar"> | <img src="mola-saka-once-telefon.webp" width="220" alt="Mola, Görsel şaka, seçim öncesi: telefon"> |
+
+### Görsel şaka
+
+| Bilgisayar                                                                            | Telefon                                                                         |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| <img src="mola-saka-bilgisayar.webp" width="640" alt="Mola, Görsel şaka: bilgisayar"> | <img src="mola-saka-telefon.webp" width="220" alt="Mola, Görsel şaka: telefon"> |
+
+### Uyum hesabı
+
+| Bilgisayar                                                                            | Telefon                                                                         |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| <img src="mola-uyum-bilgisayar.webp" width="640" alt="Mola, Uyum hesabı: bilgisayar"> | <img src="mola-uyum-telefon.webp" width="220" alt="Mola, Uyum hesabı: telefon"> |
+
+### Kısa ara
+
+| Bilgisayar                                                                        | Telefon                                                                     |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| <img src="mola-ara-bilgisayar.webp" width="640" alt="Mola, Kısa ara: bilgisayar"> | <img src="mola-ara-telefon.webp" width="220" alt="Mola, Kısa ara: telefon"> |
+
 ## Özet, Ayarlar, Yardım
 
 Dönem özeti, görünüm ve yedek, 100 projenin yeri. Ayrıntısı: [ozet-ayarlar-yardim.md](../bolumler/ozet-ayarlar-yardim.md).
@@ -217,6 +442,10 @@ Dönem özeti, görünüm ve yedek, 100 projenin yeri. Ayrıntısı: [ozet-ayarl
 | Özet                                                                                | Çizim                                                                                        |
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | <img src="ozet-bilgisayar-koyu.webp" width="430" alt="Koyu tema, Özet: bilgisayar"> | <img src="defter-cizim-bilgisayar-koyu.webp" width="430" alt="Koyu tema, Çizim: bilgisayar"> |
+
+| Hava                                                                                      | Satranç                                                                                        |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| <img src="yasam-hava-bilgisayar-koyu.webp" width="430" alt="Koyu tema, Hava: bilgisayar"> | <img src="mola-satranc-bilgisayar-koyu.webp" width="430" alt="Koyu tema, Satranç: bilgisayar"> |
 
 | Bugün                                                                           | Odak                                                                          | Kartlar                                                                                   |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |

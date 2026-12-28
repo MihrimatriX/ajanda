@@ -85,7 +85,7 @@ export const githubUser = {
   name: 'Örnek Hesap',
   bio: 'Küçük araçlar yazar.',
   location: 'İzmir',
-  avatar_url: 'https://avatars.githubusercontent.com/u/1?v=4',
+  avatar_url: 'https://resim.example/hesap.png',
   html_url: 'https://github.com/ornek-hesap',
   public_repos: 4,
   followers: 12,
