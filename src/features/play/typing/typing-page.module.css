@@ -1,0 +1,111 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  max-width: 46rem;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+}
+
+.time .numeral {
+  font-size: 3rem;
+}
+
+/* Görünmez alan yazının tam üstünde durur: metnin neresine basılsa klavye açılır. */
+.paper {
+  position: relative;
+  padding: var(--s3) 0;
+  border-block: 1px solid var(--line-strong);
+}
+
+.paper:focus-within {
+  border-block-color: var(--accent);
+  box-shadow:
+    inset 0 1px var(--accent),
+    inset 0 -1px var(--accent);
+}
+
+.paper textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  resize: none;
+  cursor: text;
+  /* iOS, 16 pikselden küçük alana odaklanınca sayfayı büyütür. */
+  font-size: 1rem;
+}
+
+/* Beş satır görünür (typing-page.tsx, VISIBLE_LINES); gerisi yazdıkça yukarı kayar. */
+.text {
+  position: relative;
+  height: 5lh;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 1.25rem;
+  line-height: 1.8;
+  text-wrap: wrap;
+  /* Satır sonuna denk gelen boşluk da sıradaki harf olunca görünsün. */
+  white-space: break-spaces;
+  /* Parçalar ilerledikçe harf aralığı oynayıp satırları yeniden böldürmesin. */
+  font-kerning: none;
+}
+
+.text [data-mark='right'] {
+  color: var(--ink);
+}
+
+.text [data-mark='wrong'] {
+  background: var(--red-soft);
+  color: var(--red);
+  text-decoration: underline wavy;
+  text-underline-offset: 0.2em;
+}
+
+.text [data-mark='current'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Düğme gelip gidince alttaki grafik oynamasın. */
+.actions {
+  min-height: var(--control);
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+}
+
+.result:focus {
+  outline: none;
+}
+
+.result .numeral {
+  font-size: 5rem;
+}
+
+.confused {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s6);
+}
+
+.confused li {
+  display: grid;
+  gap: var(--s1);
+}
+
+.confused .numeral {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}

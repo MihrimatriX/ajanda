@@ -1,0 +1,47 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  max-width: 60rem;
+}
+
+.points .numeral {
+  font-size: 3rem;
+}
+
+/* Yer çizgisi iki kenara kadar uzar: resim çerçevesiz, sayfanın içine basılmış durur. */
+.stage {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Koşarken parmak sayfayı kaydırmaz, zıplatır; öbür zamanlarda resmin üstünden kaydırılabilir. */
+.stage[data-running] {
+  touch-action: none;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 32 / 10;
+  border-block: 1px solid var(--line);
+}
+
+/* Dar ekranda resim yanlardan kırpılır, küçülmez: dinozor görünür kalır. */
+@media (max-width: 40rem) {
+  .stage canvas {
+    aspect-ratio: 18 / 10;
+  }
+}
+
+.status {
+  min-height: 3.5rem;
+}
+
+.status[data-over] {
+  font-size: var(--text-l);
+  font-weight: 650;
+}
