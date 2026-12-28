@@ -1,0 +1,6 @@
+/* Hikâye listesi: dosyadan alma hatası. */
+.error {
+  flex-basis: 100%;
+  color: var(--red);
+  font-weight: 600;
+}

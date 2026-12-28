@@ -1,0 +1,114 @@
+/* Sahne listesi: basılı bir içindekiler sayfası; açık olan sahne vurgu zeminindedir. */
+.scenes li + li {
+  border-top: 1px solid var(--line);
+}
+
+.scenes button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  min-height: var(--control);
+  padding: var(--s2);
+  border: 0;
+  background: none;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.scenes button:hover {
+  background: var(--paper-sunk);
+}
+
+.scenes button[aria-current] {
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.scenes button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Odak başlığa sahne açılınca, kodla gelir. */
+.heading {
+  scroll-margin-top: var(--s7);
+  overflow-wrap: anywhere;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--control);
+  align-items: end;
+  gap: var(--s2);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.condition {
+  grid-column: 1 / -1;
+}
+
+.condition summary {
+  min-height: 1.75rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.flags {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  align-items: end;
+  gap: var(--s3);
+  padding-block: var(--s2) var(--s3);
+}
+
+.flags > p {
+  grid-column: 1 / -1;
+}
+
+.sceneActions {
+  margin-inline: calc(var(--s3) * -1);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+/* `Disclosure` kendi düğmesini çizer; görünüşü `Button`ın sade hâliyle aynıdır. */
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--control);
+  padding: 0 var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: none;
+  font-weight: 600;
+}
+
+.download:hover {
+  background: var(--paper-sunk);
+}
+
+@container (max-width: 52rem) {
+  /* Uzun hikâyede liste ekranı doldurmasın; açık sahne hemen altında kalsın. */
+  .scenes {
+    max-height: 16rem;
+    overflow-y: auto;
+    border-block: 1px solid var(--line);
+  }
+}
+
+@media (pointer: coarse) {
+  .condition summary {
+    min-height: var(--control);
+    align-content: center;
+  }
+}
