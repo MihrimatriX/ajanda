@@ -112,6 +112,7 @@ function QuizView({ deck }: { deck: Deck }) {
   return (
     <Page
       title={`${deck.title}: sınav`}
+      width="narrow"
       actions={<ButtonLink to={`/kartlar/${deck.id}`}>Desteye dön</ButtonLink>}
     >
       {distinctAnswers(cards) < OPTION_COUNT ? (

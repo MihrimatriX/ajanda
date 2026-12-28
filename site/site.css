@@ -333,7 +333,8 @@ img {
 }
 
 .wide img {
-  aspect-ratio: 2880 / 1900;
+  /* En kısa görüntünün boyu; daha uzun çerçeve onu büyütüp yanlarını keser. */
+  aspect-ratio: 2880 / 1800;
 }
 
 .side {

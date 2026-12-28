@@ -8,8 +8,10 @@
 
 .head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-inline: calc(var(--s3) * -1);
+  /* Sağdaki çerçevesiz düğmenin yazısı kenarla hizalansın; soldaki dönüş zaten hizalıdır. */
+  margin-inline-end: calc(var(--s3) * -1);
 }
 
 /* Uzun formun neresinde olunursa olunsun “Bitti” görünür. */
@@ -144,8 +146,14 @@
   border-top: 1px solid var(--line);
 }
 
+/* “yemek kaşığı” kesilmeden sığar. */
 .ingredient {
-  grid-template-columns: 5rem minmax(0, 2fr) minmax(0, 3fr) auto;
+  grid-template-columns: 4.5rem minmax(9rem, 2fr) minmax(0, 3fr) auto;
+}
+
+/* Düzenlerken malzeme satırı dört alandır, okurkenkinden geniş yer ister. */
+.editing ~ .columns {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .actions {
@@ -159,12 +167,12 @@
 }
 
 @media (max-width: 52rem) {
-  .columns {
+  .columns,
+  .editing ~ .columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Telefonda malzeme iki satıra iner; ad bütün genişliği alır. */
 @media (max-width: 34rem) {
   .start {
     align-self: stretch;
@@ -177,7 +185,10 @@
   .basics > :first-child {
     grid-column: 1 / -1;
   }
+}
 
+/* Telefonda ve iki sütunun dar olduğu pencerede malzeme iki satıra iner; ad bütün genişliği alır. */
+@media (max-width: 34rem), (min-width: 52.01rem) and (max-width: 72rem) {
   .ingredient {
     grid-template-columns: 5rem minmax(0, 1fr) auto;
   }

@@ -60,6 +60,7 @@ export function StoriesPage() {
 
   return (
     <GamePage
+      width="narrow"
       title="Hikâyeler"
       actions={
         <>

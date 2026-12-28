@@ -177,7 +177,7 @@ export function ColorPage() {
   };
 
   return (
-    <GamePage title="Renk bulma" sound help={help}>
+    <GamePage width="narrow" title="Renk bulma" sound help={help}>
       {game && question ? (
         <div className={styles.game}>
           <div className={styles.progress}>

@@ -85,7 +85,14 @@ function PdfButton() {
   return (
     <>
       <Button icon="file" disabled={state.busy} onClick={() => input.current?.click()}>
-        {state.busy ? 'Okunuyor…' : 'PDF’ten not'}
+        {state.busy ? (
+          'Okunuyor…'
+        ) : (
+          // Telefonda yalnız “PDF” görünür, üç düğme tek satıra sığar; adı ekran okuyucuda tamdır.
+          <span>
+            PDF<span className={styles.rest}>’ten not</span>
+          </span>
+        )}
       </Button>
       <input
         ref={input}
@@ -182,7 +189,7 @@ export function NotebookPage() {
             // `key`: düzenleyicinin alanları bağımsızdır, başka notta baştan kurulmalı.
             <NoteEditor key={open.id} note={open} />
           ) : (
-            <p className="muted">
+            <p className={styles.nothing}>
               {noteId ? 'Bu not yok; silinmiş olabilir.' : 'Okumak için soldan bir not seç.'}
             </p>
           )}

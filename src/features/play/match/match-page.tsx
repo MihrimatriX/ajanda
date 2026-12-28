@@ -35,6 +35,7 @@ export function MatchPage() {
 
   return (
     <GamePage
+      width="narrow"
       title="Uyum hesabı"
       helpTitle="Nasıl hesaplanır"
       help={

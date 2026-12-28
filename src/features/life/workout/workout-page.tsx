@@ -11,7 +11,7 @@ import type { Workout } from '@/db/schema';
 import { formatClock, formatDay } from '@/lib/dates';
 import { Button, ButtonLink } from '@/ui/button';
 import { Icon } from '@/ui/icon';
-import { Empty, Section } from '@/ui/page';
+import { BackLink, Empty, Section } from '@/ui/page';
 import { useCountdown } from '../shared/countdown';
 import { CountdownPanel } from '../shared/countdown-panel';
 import { doneCount, durationMinutes, firstUnfinished, groupSets, setText } from './plan';
@@ -26,9 +26,7 @@ function Header({ workout }: { workout: Workout }) {
   const navigate = useNavigate();
   return (
     <header className={styles.head}>
-      <ButtonLink to="/yasam/antrenman" variant="quiet" icon="left">
-        Antrenman
-      </ButtonLink>
+      <BackLink to="/yasam/antrenman" label="Antrenman" />
       <Button
         variant="quiet"
         icon="trash"

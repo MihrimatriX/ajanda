@@ -140,12 +140,8 @@ export function BoardPage() {
 
   return (
     <div className="stack">
-      <div className="row">
-        <Button
-          icon="add"
-          variant={applications.length === 0 ? 'primary' : 'plain'}
-          onClick={() => setAdding(true)}
-        >
+      <div className={styles.tools}>
+        <Button icon="add" variant="primary" onClick={() => setAdding(true)}>
           Başvuru ekle
         </Button>
       </div>

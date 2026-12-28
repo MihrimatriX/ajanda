@@ -3,14 +3,38 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s2) var(--s4);
-  padding: var(--s2) var(--s6);
-  border-bottom: 1px solid var(--line);
+  gap: var(--s1) var(--s4);
+  padding: var(--s1) var(--s6);
+  border-radius: 3px 12px 0 0;
+  background: var(--accent-soft);
+}
+
+/* Örnek duruyorken şerit yalnız hatırlatmadır; boş ajandada ise ilk adımın kendisidir. */
+.banner[data-start] {
+  padding-block: var(--s4);
+  font-size: var(--text-l);
+}
+
+.banner[data-start] button {
+  font-size: var(--text-m);
+}
+
+.banner button:not(:hover) {
+  color: inherit;
+}
+
+.banner[data-start] button {
+  color: var(--on-accent);
 }
 
 @media (max-width: 52rem) {
   .banner {
-    padding-inline: var(--s4);
+    padding-inline: var(--s4) var(--s2);
+    border-radius: 10px 10px 0 0;
+  }
+
+  .banner[data-start] {
+    padding-inline-end: var(--s4);
   }
 }
 

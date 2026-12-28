@@ -145,15 +145,12 @@ function QuizView({ quiz }: { quiz: Quiz }) {
   return (
     <Page
       title={quiz.title.trim() || 'Adsız test'}
+      back={{ to: '/mola/test', label: 'Testler' }}
+      width="narrow"
       actions={
-        <>
-          <ButtonLink to={`/mola/test/${quiz.id}/duzenle`} variant="quiet">
-            Düzenle
-          </ButtonLink>
-          <ButtonLink to="/mola/test" icon="left" variant="quiet">
-            Testler
-          </ButtonLink>
-        </>
+        <ButtonLink to={`/mola/test/${quiz.id}/duzenle`} variant="quiet" icon="edit">
+          Düzenle
+        </ButtonLink>
       }
     >
       {questions.length === 0 || quiz.results.length === 0 ? (

@@ -128,8 +128,9 @@ Adlar ve dosyalar İngilizce, ekrandaki yazılar, adresler ve açıklamalar Tür
 
 - **Sınandı:** Kurallar, her bölümün baştan sona kullanımı, 52 adresin boş ve dolu açılışı, erişilebilirlik
   kuralları (axe), klavyeyle sıralama, yedek alma ve yükleme. Kapak renginin yazı karşıtlığı hesapla denetlenir.
-- **Sınanmadı:** Gerçek tarayıcı ve gerçek telefon. Fareyle sürükleme, çoklu dokunma, çizim, fotoğraf kırpma, yazdırma, ses,
-  PDF okuma, satrancın ayrı iş parçacığı, ekranı açık tutma ve e-posta programının açılması denenmedi. Dört dış servis
-  canlı çağrılmadı; testler sahte yanıtladır. Görünüm, koyu tema da içinde, yalnız [ekran görüntülerinde](docs/ekran-goruntuleri/README.md)
-  gözden geçirildi; onlar da tarayıcıdan alınmadı.
+- **Gözle bakıldı:** Bütün sayfalar, koyu tema da içinde, bilgisayar ve telefon boyunda Chrome'da açılıp
+  [ekran görüntülerinde](docs/ekran-goruntuleri/README.md) gözden geçirildi.
+- **Sınanmadı:** Gerçek telefon, Firefox ve Safari. Fareyle sürükleme, çoklu dokunma, çizim, fotoğraf kırpma, yazdırma, ses,
+  PDF okuma, satrançta bilgisayarın hamlesi, ekranı açık tutma ve e-posta programının açılması denenmedi. Dört dış servis
+  canlı çağrılmadı; testler sahte yanıtladır.
 - **Yayın:** `main`e her gönderim [GitHub Pages](docs/mimari.md#yayın)'e çıkar. O iş akışı testleri çalıştırmaz.

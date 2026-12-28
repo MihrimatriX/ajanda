@@ -158,6 +158,7 @@
 
   .transport {
     grid-template-columns: auto minmax(0, 24rem);
+    justify-content: start;
   }
 
   .line {

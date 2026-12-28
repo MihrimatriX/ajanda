@@ -29,7 +29,7 @@ function explain(error: unknown): string {
 export function ErrorView() {
   const error = useRouteError();
   return (
-    <Page title="Bir şey ters gitti">
+    <Page title="Bir şey ters gitti" width="narrow">
       <div className="stack" role="alert">
         <p>{explain(error)}</p>
         <details>
@@ -50,12 +50,14 @@ export function ErrorView() {
 /** Bilinmeyen adres. Kart sayfaları da adresteki deste silinmişse bunu çizer. */
 export function NotFound() {
   return (
-    <Page title="Böyle bir sayfa yok">
+    <Page title="Böyle bir sayfa yok" width="narrow">
       <div className="stack">
         <p>Adres değişmiş ya da kayıt silinmiş olabilir.</p>
-        <ButtonLink to="/" variant="primary">
-          Bugün’e dön
-        </ButtonLink>
+        <div className="row">
+          <ButtonLink to="/" variant="primary">
+            Bugün’e dön
+          </ButtonLink>
+        </div>
       </div>
     </Page>
   );

@@ -1,0 +1,36 @@
+.gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--s4);
+  max-width: 34rem;
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+
+.gate dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s2) var(--s4);
+}
+
+.gate dt {
+  color: var(--ink-soft);
+}
+
+.gate dd {
+  overflow-wrap: anywhere;
+}
+
+.gate p:last-child {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+@media (max-width: 34rem) {
+  .gate {
+    padding: var(--s4);
+  }
+}

@@ -279,15 +279,11 @@ function QuizEditor({ quiz }: { quiz: Quiz }) {
   return (
     <Page
       title="Testi düzenle"
+      back={{ to: '/mola/test', label: 'Testler' }}
       actions={
-        <>
-          <ButtonLink to={`/mola/test/${quiz.id}`} variant="primary" icon="play">
-            Testi çöz
-          </ButtonLink>
-          <ButtonLink to="/mola/test" icon="left" variant="quiet">
-            Testler
-          </ButtonLink>
-        </>
+        <ButtonLink to={`/mola/test/${quiz.id}`} variant="primary" icon="play">
+          Testi çöz
+        </ButtonLink>
       }
     >
       <div className={parts.editor}>

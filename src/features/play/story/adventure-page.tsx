@@ -6,6 +6,7 @@ import { SavedStory } from './story-player';
 export function AdventurePage() {
   return (
     <GamePage
+      width="narrow"
       title={`Macera: ${adventure.title}`}
       help={
         <p>

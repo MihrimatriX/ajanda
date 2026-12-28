@@ -14,6 +14,7 @@ export function QuizzesPage() {
 
   return (
     <GamePage
+      width="narrow"
       title="Testler"
       actions={
         quizzes.length > 0 && (

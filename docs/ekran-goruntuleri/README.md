@@ -4,10 +4,10 @@ Bütün bölümler, bilgisayar (1440 piksel) ve telefon (390 piksel) genişliği
 örnek kayıtlarıdır; adlar ve tutarlar uydurmadır. Dış servislerin yanıtları da örnektir. Uzun sayfaların altı
 kesilmiştir.
 
-Bunlar bir tarayıcıdan alınmadı: uygulama jsdom'da açıldı, çıkan sayfa kendi stil dosyalarıyla bir görüntü
-çiziciden (takumi) geçirildi. Yerleşim, renk ve yazı gerçeğe çok yakındır; form alanlarının oku, işareti gibi
-tarayıcının kendi çizdiği parçalar taklittir. Gerçek tarayıcıdan alınması
-[A1](../yol-haritalari/uygulamanin-eksikleri.md#a1-gerçek-tarayıcıda-test) ile gelir.
+Hepsi gerçek bir tarayıcıdan alındı: derlenmiş uygulama başsız Chrome'da açıldı, örnek kayıtlar yüklendi, her
+durum düğmelere basılarak kuruldu. Saat 28 Aralık 2026, 14:20'ye sabitlendi. Koyu temalı kareler, açık temalı
+eşleriyle aynı andandır. Düğmelerin klavye odağı çizgisi gizlendi. Telefon kareleri telefondan değil, aynı
+tarayıcının 390 piksellik dokunmatik kipinden gelir.
 
 ## Bugün
 

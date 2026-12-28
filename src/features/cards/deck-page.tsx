@@ -163,6 +163,7 @@ function DeckView({ deck }: { deck: Deck }) {
   return (
     <Page
       title={deck.title}
+      back={{ to: '/kartlar', label: 'Kartlar' }}
       actions={
         <>
           {ready.length > 0 && (

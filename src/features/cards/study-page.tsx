@@ -142,7 +142,11 @@ function StudyView({ deck }: { deck: Deck }) {
   // Bir kez alınır: canlı liste izlenseydi cevaplanan kart, günü ileri gittiği için aradan düşerdi.
   const [initial, setInitial] = useState<readonly Card[]>(() => dueCards(cards, today));
   return (
-    <Page title={deck.title} actions={<ButtonLink to={`/kartlar/${deck.id}`}>Bitir</ButtonLink>}>
+    <Page
+      title={deck.title}
+      width="narrow"
+      actions={<ButtonLink to={`/kartlar/${deck.id}`}>Bitir</ButtonLink>}
+    >
       {initial.length > 0 ? (
         <Session initial={initial} onFinish={() => setInitial([])} />
       ) : (

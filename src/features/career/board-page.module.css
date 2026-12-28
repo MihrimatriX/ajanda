@@ -1,3 +1,9 @@
+/* Ekleme düğmesi, öbür bölümlerdeki gibi sağdadır. */
+.tools {
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* Sütunlar kutu değil, defterin düşey çizgileriyle ayrılır. */
 .board {
   display: grid;

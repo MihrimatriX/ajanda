@@ -1,8 +1,12 @@
+/* Bölümlerin boyu çok farklıdır; ızgara yerine sütun akışı arada boşluk bırakmaz. */
 .page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s7);
-  max-width: 44rem;
+  columns: 2 26rem;
+  column-gap: var(--s7);
+}
+
+.page > * {
+  break-inside: avoid;
+  margin-bottom: var(--s6);
 }
 
 .legend {
@@ -15,6 +19,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--s4);
+}
+
+/* Altı kapak telefonda da yan yana durur. */
+@media (max-width: 34rem) {
+  .covers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));
+    gap: var(--s3) var(--s2);
+    justify-items: center;
+  }
 }
 
 .covers label {

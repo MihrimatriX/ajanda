@@ -1,32 +1,30 @@
-.decks {
+.deck {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
-  column-gap: var(--s7);
-}
-
-.decks li {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s3);
-  min-height: 5.5rem;
-  border-top: 1px solid var(--line);
 }
 
-.decks a:first-child {
-  display: block;
-  overflow-wrap: anywhere;
+.deck > span:nth-child(2) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.decks li > span:nth-child(2) > a {
-  color: var(--ink);
-  font-size: var(--text-l);
-  font-weight: 650;
-  text-decoration: none;
+/* Fişin tamamı desteye gider; “Çalış” onun üstünde kendi yerini tutar. Fişin bağlantı kuralları
+   (base.css) düğmenin yazısını ve alanını da değiştirirdi. */
+.deck .study {
+  position: relative;
+  color: var(--accent);
+  font-size: inherit;
+  line-height: inherit;
 }
 
-.decks li > span:nth-child(2) > a:hover {
-  text-decoration: underline;
+.deck .study::after {
+  content: none;
+}
+
+.deck .study:focus-visible {
+  outline: 2px solid var(--accent);
 }
 
 .due {

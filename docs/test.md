@@ -28,16 +28,17 @@ arasındaki hataları kaçırırlar.
 ## Neyi sınamaz
 
 jsdom ekrana çizmez. Şunlar testlerde yoktur ve gerçek bir tarayıcıda da henüz denenmedi: fare ve parmakla
-sürükleme, çizimin ve oyun tuvalinin görüntüsü, fotoğraf kırpma sonucu, yazdırma, bütün sesler, pil bilgisi, ekranı
-açık tutma, pdf.js'in ve satrancın Worker'ı, e-posta programının açılması, dört dış servisin canlı yanıtı, koyu tema
-ve yazı karşıtlığı (kapak renginin hesabı dışında). Planı:
+sürükleme, elle çizim, fotoğraf kırpma sonucu, yazdırma, bütün sesler, ekranı açık tutma, pdf.js'in ve satrancın
+Worker'ı, e-posta programının açılması, dört dış servisin canlı yanıtı. Yerleşim, koyu tema ve yazı karşıtlığı
+Chrome'da bir kez elle denetlendi; bunu yineleyen bir test yoktur. Planı:
 [A1 Gerçek tarayıcıda test](yol-haritalari/uygulamanin-eksikleri.md#a1-gerçek-tarayıcıda-test).
 
 Bu boşluğun bedeli görüldü: [ekran görüntüleri](ekran-goruntuleri/README.md) çıkarılırken, bütün testler
 geçtiği hâlde üç görünüm hatası bulundu. Grafik sütunları tabana oturmuyordu, çalışma kartının çizgisi yazının
 üstünden geçiyordu, okuma görünümündeki yapılacak listesinde kutunun önünde bir de nokta vardı. Yaşam ve Mola
 eklenirken iki tane daha çıktı: büyük rakamlar küçük kalıyordu, tek kaydın sayfasında hiçbir sekme seçili değildi; ikisinin
-de artık testi var. Stil
+de artık testi var. Görüntüler ilk kez gerçek tarayıcıdan alınınca bir hata daha görüldü: Kur sayfasında, telefonda
+para biriminin son harfi seçimin okuna giriyordu. Stil
 değiştiren bir işte testin yeşil olması yetmez, sayfaya bakılır.
 
 ## Yeni test yazmak

@@ -14,8 +14,8 @@ export function SampleBanner() {
   if (state === 'sample') {
     return (
       <aside aria-label="Örnek kayıtlar" className={styles.banner}>
-        <p>Gördüklerin örnek kayıtlar.</p>
-        <Button size="s" onClick={removeSample}>
+        <p className="small">Gördüklerin örnek kayıtlar.</p>
+        <Button size="s" variant="quiet" onClick={removeSample}>
           Örnekleri sil, boş başla
         </Button>
       </aside>
@@ -23,9 +23,9 @@ export function SampleBanner() {
   }
   if (state === 'empty' && atHome) {
     return (
-      <aside aria-label="Başlangıç" className={styles.banner}>
+      <aside aria-label="Başlangıç" className={styles.banner} data-start>
         <p>Ajandan boş. Aşağıdan ilk görevini ekle ya da önce dolu hâlini gör.</p>
-        <Button size="s" onClick={() => addSample(today)}>
+        <Button variant="primary" onClick={() => addSample(today)}>
           Örnek kayıtlarla gez
         </Button>
       </aside>

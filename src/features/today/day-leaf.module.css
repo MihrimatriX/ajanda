@@ -8,18 +8,23 @@
 
 .leaf h1 {
   display: grid;
+  grid-template: 'month month' auto 'number weekday' auto / auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: var(--s3);
   font-size: var(--text-l);
   font-weight: 650;
 }
 
 .month {
+  grid-area: month;
   padding-bottom: var(--s3);
   border-bottom: 2px solid var(--ink);
 }
 
 .number {
-  margin: 0.14em 0 0.08em -0.04em;
-  font-size: clamp(7rem, 5rem + 9vw, 11.5rem);
+  grid-area: number;
+  margin: 0.16em 0 0.04em -0.04em;
+  font-size: clamp(6rem, 4rem + 4vw, 8rem);
   font-weight: 800;
 }
 
@@ -27,8 +32,11 @@
   color: var(--red);
 }
 
+/* Alt kenarı rakamın alt kenarıyla hizalanır. */
 .weekday {
-  font-size: var(--text-xl);
+  grid-area: weekday;
+  padding-bottom: 0.35em;
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
@@ -47,7 +55,6 @@
   }
 
   .month {
-    grid-area: month;
     align-self: end;
     padding: 0;
     border: 0;
@@ -55,13 +62,12 @@
   }
 
   .number {
-    grid-area: number;
     margin: 0;
     font-size: 5rem;
   }
 
   .weekday {
-    grid-area: weekday;
+    padding: 0;
     font-size: 1.375rem;
   }
 

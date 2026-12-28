@@ -3,7 +3,7 @@
  * için alt sayfalar `Page` kullanmaz.
  */
 import { Outlet } from 'react-router';
-import { Page, SubNav } from '@/ui/page';
+import { TabbedPage } from '@/ui/page';
 
 const items = [
   { to: '/kariyer', label: 'Başvurular' },
@@ -16,8 +16,8 @@ const items = [
 
 export function CareerLayout() {
   return (
-    <Page title="Kariyer" tabs={<SubNav label="Kariyer bölümleri" items={items} />}>
+    <TabbedPage title="Kariyer" label="Kariyer bölümleri" items={items}>
       <Outlet />
-    </Page>
+    </TabbedPage>
   );
 }
