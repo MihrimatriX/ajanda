@@ -1,0 +1,98 @@
+/*
+ * Tuşların renkleri sabittir: koyu temada da beyaz tuş beyaz, siyah tuş siyahtır. Basılı tuş kapak
+ * rengini alır.
+ */
+.keyboard {
+  --ivory: #fff;
+  --ebony: #17201d;
+
+  display: flex;
+  height: clamp(12rem, 26cqi, 16rem);
+  /* Çalarken sayfa kaymasın, yazı seçilmesin. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.octave {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.white,
+.black {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s1);
+  padding: 0 0 var(--s2);
+  border: 1px solid var(--line-strong);
+  border-radius: 0 0 5px 5px;
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.white {
+  /* Komşu iki çerçeve tek çizgi olsun. */
+  margin-inline-start: -1px;
+  background: var(--ivory);
+  color: var(--ebony);
+}
+
+.black {
+  position: absolute;
+  inset-block-start: 0;
+  /* Sırası kadar beyaz tuşun bittiği çizgi. */
+  inset-inline-start: calc(var(--at) * 100% / 7);
+  z-index: 1;
+  width: 10%;
+  height: 60%;
+  translate: -50% 0;
+  border-color: var(--ebony);
+  background: var(--ebony);
+  color: var(--ivory);
+}
+
+.white[data-active] {
+  background: color-mix(in oklab, var(--cover) 38%, white);
+}
+
+.black[data-active] {
+  background: color-mix(in oklab, var(--cover) 45%, white);
+  color: var(--ebony);
+}
+
+.white:focus-visible {
+  outline-color: var(--ebony);
+  outline-offset: -4px;
+}
+
+.black:focus-visible {
+  outline-color: var(--ivory);
+  outline-offset: -4px;
+}
+
+/*
+ * Harf, bağlı klavyesi olanın işine yarar; telefonda yalnız yer kaplar. Yazı değil süstür: düğmenin
+ * adı notadır.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .white::before,
+  .black::before {
+    content: attr(data-letter);
+    font-weight: 500;
+    opacity: 0.75;
+  }
+}
+
+/* Dar kâğıtta tek oktav: on dört tuş parmağa sığmaz. */
+@container (max-width: 39.99rem) {
+  .octave:not([data-shown]) {
+    display: none;
+  }
+}

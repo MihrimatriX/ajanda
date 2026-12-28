@@ -1,0 +1,183 @@
+/* Ölçü alınan genişlik kâğıdınkidir; sekmeler açıkken pencere geniş olsa da kâğıt dar kalabilir. */
+.page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s6);
+}
+
+.pads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s1);
+}
+
+.pads button {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  min-height: 5.5rem;
+  padding: var(--s2) 0.375rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: none;
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: start;
+  /* Vuruş sayfayı kaydırmasın, iki parmak da yakınlaştırmasın. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tuşun rakamı yazı değil süstür: adı “Trampet” olan düğmeye sesle de öyle seslenilir. */
+.pads button::before {
+  content: attr(data-key);
+  font-size: 1.75rem;
+  font-stretch: 62%;
+  font-weight: 700;
+  line-height: 0.86;
+  color: var(--accent);
+}
+
+/* Dokunmatikte “üzerinde” hâli parmak kalkınca da sürer; ped basılı sanılır. */
+@media (hover: hover) {
+  .pads button:hover {
+    background: var(--paper-sunk);
+  }
+}
+
+.pads button:active,
+.pads button[data-held] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.pads button:active::before,
+.pads button[data-held]::before {
+  color: inherit;
+}
+
+.transport {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s4);
+}
+
+/* “Çal” ve “Durdur”un yeri, yazıları farklı uzunlukta olsa da oynamasın. */
+.transport > button {
+  min-width: 7.5rem;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.presets [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.error {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.presets + p {
+  min-height: 1.5em;
+  margin-block: var(--s3);
+}
+
+.grid {
+  border-top: 1px solid var(--line);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  padding-block: var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+/* Dar kâğıtta bir ses iki satırdır: on altı adım yana kaymadan sığar. */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--s1);
+}
+
+.cells button {
+  height: var(--control);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: none;
+}
+
+/* Vuruş dört adımdır; bir dolu bir boş zemin, saymadan yer bulduruyor. */
+.cells button:is(:nth-child(8n + 5), :nth-child(8n + 6), :nth-child(8n + 7), :nth-child(8n + 8)) {
+  background: var(--paper-sunk);
+}
+
+.cells button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* Çalan adım: hücrenin altında kalın çizgi. */
+.cells button[data-now] {
+  box-shadow: inset 0 -5px 0 var(--ink);
+}
+
+.cells button[data-now][aria-pressed='true'] {
+  box-shadow: inset 0 -5px 0 var(--on-accent);
+}
+
+@container (min-width: 46rem) {
+  .pads {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--s2);
+  }
+
+  .pads button {
+    padding-inline: var(--s3);
+  }
+
+  .transport {
+    grid-template-columns: auto minmax(0, 24rem);
+  }
+
+  .line {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    padding-block: var(--s1);
+  }
+
+  .cells {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+}
+
+/* Uzun ızgarada aşağı inince “Durdur” elden kaçmasın. */
+@container (max-width: 45.99rem) {
+  .transport {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-block: var(--s2);
+    background: var(--paper);
+  }
+}
