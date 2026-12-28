@@ -1,5 +1,5 @@
 # main'e her gönderimde tanıtım sayfasını ve uygulamayı GitHub Pages'e koyar.
-# Testler burada çalışmaz; göndermeden önce `npm run check` çalıştırılır (docs/test.md).
+# Testler burada değil denetim.yml'de çalışır; yayın onun sonucunu beklemez.
 name: GitHub Pages
 
 on:

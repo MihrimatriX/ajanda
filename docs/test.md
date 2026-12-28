@@ -3,6 +3,11 @@
 `npm run check` tipleri, lint'i, biçimi, testleri ve derlemeyi sırayla çalıştırır. Göndermeden önce bu
 komut geçmelidir.
 
+## Kendiliğinden denetim
+
+Her gönderimde [denetim.yml](../.github/workflows/denetim.yml) aynı komutu GitHub'da, Node 22 ve 26 ile çalıştırır;
+sonuç PR'da görünür. Kırmızı denetim birleştirmeyi kendiliğinden durdurmaz, bakıp karar vermek gerekir.
+
 ## Üç katman
 
 | Katman    | Nerede                                         | Neyi sınar                                                                                        |

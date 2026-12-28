@@ -1,0 +1,36 @@
+# Her gönderimde, hangi dal olursa olsun, `npm run check` çalıştırır: tip, lint, biçim, test, derleme.
+# Sonuç PR'da ve commit'in yanında görünür. Yayını bu iş akışı yapmaz (pages.yml).
+name: Denetim
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Aynı dala yeni gönderim gelince eskisi bırakılır; main'de her birleşmenin sonucu kalsın.
+concurrency:
+  group: denetim-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  denetim:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # Biri kırılınca öbürü de bitsin: sorun kodda mı, Node sürümünde mi belli olur.
+      fail-fast: false
+      matrix:
+        # Desteklenen en eski sürüm ve yayının derlendiği sürüm.
+        node: [22, 26]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run check

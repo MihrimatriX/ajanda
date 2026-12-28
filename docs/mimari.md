@@ -232,7 +232,8 @@ istenince iner; bunları hiç kullanmayan biri kodlarını da indirmez.
   `404.html` gelir, uygulama açılır ve adrese kendisi bakar. Bedeli, yanıtın 404 koduyla gelmesidir; ekranda fark etmez.
 - **Kayıtlar:** Tarayıcı depolamayı alan adına göre ayırır, yola göre değil. Aynı `github.io` alan adındaki öbür projeler
   aynı depoyu görür; adlar (`ajanda`, `ajanda:tercihler`) çakışmaz ama "site verilerini temizle" hepsini birden siler.
-- **Testler** bu iş akışında çalışmaz; göndermeden önce `npm run check` çalıştırılır.
+- **Testler** bu iş akışında değil, [denetim.yml](../.github/workflows/denetim.yml)'de çalışır. Yayın onun sonucunu
+  beklemez: kırmızı bir PR birleştirilirse sayfa yine de yenilenir.
 
 Alternatif, uygulamayı doğrudan `/ajanda/`ya koymaktı. Tanıtım sayfası, boş bir ajandayla karşılaşmadan önce ne olduğunu
 ve kayıtların nerede durduğunu anlatsın diye ayrıldı.
