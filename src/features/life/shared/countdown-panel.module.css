@@ -6,8 +6,9 @@
   justify-content: space-between;
   gap: var(--s2) var(--s4);
   min-height: 6rem;
-  padding-block: var(--s3);
-  border-top: 1px solid var(--ink);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
 }
 
 .digits {

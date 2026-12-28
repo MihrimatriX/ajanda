@@ -116,9 +116,9 @@
   stroke: #b3202c;
 }
 
-/* Kart sırtı ajandanın kapağıdır; o da temaya göre değişmez. */
+/* Kart sırtı bölümün derin rengindedir; temaya göre değişmez. */
 .back rect {
-  fill: var(--cover);
+  fill: var(--deep);
   stroke: #7d8984;
   stroke-width: 1.5;
 }

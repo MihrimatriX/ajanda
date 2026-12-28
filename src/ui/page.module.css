@@ -41,32 +41,38 @@
 }
 
 .header h1 {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 2rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 }
 
 .subnav {
   position: relative;
   display: flex;
-  gap: var(--s5);
+  gap: var(--s1);
+  width: fit-content;
+  max-width: 100%;
   margin-bottom: var(--s5);
-  border-bottom: 1px solid var(--line);
+  padding: var(--s1);
+  border-radius: 999px;
+  background: var(--accent-soft);
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-/* Kısa ad (“CV”) da parmakla vurulabilsin; genişlik yazıdan değil buradan gelir. */
 .subnav a {
   flex: none;
-  min-width: 1.75rem;
-  padding: var(--s2) 0 calc(var(--s2) + 1px);
-  text-align: center;
-  margin-bottom: -1px;
-  border-bottom: 3px solid transparent;
+  display: grid;
+  place-items: center;
+  min-height: 2.25rem;
+  padding: 0 var(--s4);
+  border-radius: 999px;
   color: var(--ink-soft);
-  font-weight: 600;
+  font-weight: 650;
   text-decoration: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
 }
 
 .subnav a:hover {
@@ -74,8 +80,8 @@
 }
 
 .subnav a[aria-current='page'] {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .subnav a:focus-visible {
@@ -103,10 +109,11 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--s3);
-  padding: var(--s4) 0;
-  border-top: 1px solid var(--line);
+  padding: var(--s4) var(--s5);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
   color: var(--ink-soft);
-  max-width: 60ch;
+  max-width: 64ch;
 }
 
 .loading {
@@ -124,8 +131,11 @@
 /* Şerit ekranın kenarına kadar uzanır: kesik görünen sekme, yana kaydığını söyler. */
 @media (max-width: 52rem) {
   .subnav {
+    width: auto;
+    max-width: none;
     margin-inline: calc(var(--s4) * -1);
     padding-inline: var(--s4);
+    border-radius: 0;
   }
 }
 

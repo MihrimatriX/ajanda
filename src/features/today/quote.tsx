@@ -25,6 +25,7 @@ export function Quote() {
   return (
     <Section
       title="Defterden"
+      tone="pink"
       actions={
         notes.length > 1 && (
           <IconButton

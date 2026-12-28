@@ -22,29 +22,24 @@
 .totals {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: var(--s3);
   margin-bottom: var(--s6);
-  border-block: 2px solid var(--ink);
 }
 
 .totals > div {
   padding: var(--s3) var(--s4) var(--s4);
-}
-
-.totals > div:first-child {
-  padding-inline-start: 0;
-}
-
-.totals > div + div {
-  border-inline-start: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
 }
 
 .totals dt {
   margin-bottom: var(--s2);
   font-size: var(--text-s);
-  color: var(--ink-soft);
+  font-weight: 600;
 }
 
 .totals dd {
+  color: var(--accent);
   font-size: clamp(1.75rem, 5.2vw, 3.25rem);
 }
 
@@ -99,14 +94,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .totals > div:nth-child(2) {
-    padding-inline-end: 0;
-  }
-
   .totals > div:last-child {
     grid-column: 1 / -1;
-    padding-inline-start: 0;
-    border-inline-start: 0;
-    border-top: 1px solid var(--line);
   }
 }

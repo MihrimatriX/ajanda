@@ -35,7 +35,7 @@ export function PlayPage() {
               {items.map((item) => {
                 const result = item.game && resultOf(item, byGame.get(item.game) ?? []);
                 return (
-                  <li key={item.to} className={`tile ${styles.item}`}>
+                  <li key={item.to} data-tone={item.tone} className={`tile ${styles.item}`}>
                     <Icon name={item.icon} size={28} />
                     <span>
                       <Link to={item.to}>{item.label}</Link>

@@ -53,12 +53,9 @@ export function SignaturePage() {
           <Checkbox
             label="CV’nin altında görünsün"
             checked={cv.showSignature}
-            onChange={(event) => {
-              // Hemen okunur: aşağıdaki işlev çalıştığında React kutuyu kayıttaki hâline döndürmüş
-              // olur.
-              const { checked } = event.target;
-              void updateDocument('cv', (current) => ({ ...current, showSignature: checked }));
-            }}
+            onChange={(showSignature) =>
+              void updateDocument('cv', (current) => ({ ...current, showSignature }))
+            }
           />
         </div>
       )}

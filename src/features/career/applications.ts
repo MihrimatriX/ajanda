@@ -14,6 +14,7 @@ import { byOrder, nextOrder } from '@/lib/order';
 import { newId } from '@/lib/random';
 import type { Lists } from '@/ui/sortable-lists';
 import { toast } from '@/ui/toast';
+import type { Tone } from '@/ui/tone';
 
 /** Aşamaların ekrandaki adı. Sütun sırası `stages` dizisinden gelir, buradan değil. */
 export const stageNames: Record<Stage, string> = {
@@ -22,6 +23,15 @@ export const stageNames: Record<Stage, string> = {
   interview: 'Görüşme',
   offer: 'Teklif',
   closed: 'Kapandı',
+};
+
+/** Panodaki sütunların rengi: görüşme öne çıkar, teklif yeşil, kapanan geri plandadır. */
+export const stageTones: Record<Stage, Tone> = {
+  wish: 'blue',
+  applied: 'violet',
+  interview: 'orange',
+  offer: 'green',
+  closed: 'slate',
 };
 
 export const useApplications = (): Application[] =>

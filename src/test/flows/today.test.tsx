@@ -20,7 +20,7 @@ describe('Bugün', () => {
     await user.click(screen.getByText(/Bugün bitenler: 1/));
     await user.click(await screen.findByRole('checkbox', { name: 'Bitti: Raporu gönder' }));
     await user.click(await screen.findByRole('button', { name: 'Seçenekler: Raporu gönder' }));
-    await user.click(await screen.findByRole('button', { name: 'Sil' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Sil' }));
     await waitFor(async () => expect(await db.tasks.count()).toBe(0));
     await user.click(await screen.findByRole('button', { name: 'Geri al' }));
     expect(await screen.findByRole('checkbox', { name: 'Bitti: Raporu gönder' })).toBeVisible();
@@ -37,14 +37,14 @@ describe('Bugün', () => {
       await waitFor(() => expect(input).toHaveValue(''));
     }
     await user.click(screen.getByRole('button', { name: 'Seçenekler: İkinci' }));
-    await user.click(await screen.findByRole('button', { name: 'Yukarı taşı' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Yukarı taşı' }));
     await waitFor(async () => {
       const rows = await db.tasks.toCollection().sortBy('order');
       expect(rows.map(({ title }) => title)).toEqual(['İkinci', 'Birinci']);
     });
     const options = await screen.findByRole('button', { name: 'Seçenekler: Birinci' });
     if (options.getAttribute('aria-expanded') !== 'true') await user.click(options);
-    await user.click(await screen.findByRole('button', { name: 'Sonraya bırak' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Sonraya bırak' }));
     await waitFor(async () =>
       expect(await db.tasks.filter(({ day }) => day === null).count()).toBe(1),
     );
@@ -57,7 +57,7 @@ describe('Bugün', () => {
     expect(await screen.findByLabelText('Hedef')).toHaveFocus();
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(opener).toHaveFocus();
+    await waitFor(() => expect(opener).toHaveFocus());
   });
 
   it('eksik formda odak hatalı alana gider ve hatası okunur', async () => {
@@ -77,11 +77,11 @@ describe('Bugün', () => {
       button.hasAttribute('aria-expanded'),
     )!;
     await user.click(add);
-    await user.click(await screen.findByRole('button', { name: 'Görev' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Görev' }));
     await screen.findByRole('dialog');
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(add).toHaveFocus();
+    await waitFor(() => expect(add).toHaveFocus());
   });
 
   it('hedef sayılır', async () => {

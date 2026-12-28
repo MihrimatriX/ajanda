@@ -17,7 +17,11 @@
 }
 
 .item > svg {
-  color: var(--accent);
+  box-sizing: content-box;
+  padding: var(--s2);
+  border-radius: 14px;
+  background: var(--vivid);
+  color: #fff;
 }
 
 .item > span {

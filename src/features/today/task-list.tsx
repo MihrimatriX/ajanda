@@ -13,8 +13,9 @@ import { formatDay, formatMinutes, type DayKey } from '@/lib/dates';
 import { shifted } from '@/lib/order';
 import { useToday } from '@/lib/time';
 import { Button } from '@/ui/button';
-import { Disclosure } from '@/ui/disclosure';
+import { CheckBox } from '@/ui/field';
 import { Icon } from '@/ui/icon';
+import { Menu, MenuItem } from '@/ui/menu';
 import { Section } from '@/ui/page';
 import { SortableColumn, SortableItem, SortableLists, type DragHandle } from '@/ui/sortable-lists';
 import { useFocusByTask } from '../focus/sessions';
@@ -103,8 +104,7 @@ function TaskRow({
       </button>
       {/* `label` kutunun çevresini de basılır yapar; adı yine `aria-label` verir. */}
       <label className={styles.check}>
-        <input
-          type="checkbox"
+        <CheckBox
           aria-label={`Bitti: ${task.title}`}
           // Satır yalnız açık görev için çizilir; işaretlenince kayıt değişir, görev bitenlere geçer.
           checked={false}
@@ -124,36 +124,28 @@ function TaskRow({
           )}
         </span>
       )}
-      <Disclosure label={`Seçenekler: ${task.title}`} icon="more" className={styles.more}>
-        {(close) => {
-          const item = (text: string, run: () => unknown, disabled = false) => (
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={() => {
-                close();
-                void run();
-              }}
-            >
-              {text}
-            </button>
-          );
-          return (
-            <>
-              {item('Düzenle', onEdit)}
-              {item('Buna odaklan', async () => {
-                // Sayacı başlatmaz, yalnız görevi seçer.
-                await updateDocument('timer', (timer) => ({ ...timer, taskId: task.id }));
-                await navigate('/odak');
-              })}
-              {item('Yukarı taşı', () => shift(-1), ids[0] === task.id)}
-              {item('Aşağı taşı', () => shift(1), ids.at(-1) === task.id)}
-              {item(list === 'today' ? 'Sonraya bırak' : 'Bugüne al', sendToOther)}
-              {item('Sil', () => deleteTask(task))}
-            </>
-          );
-        }}
-      </Disclosure>
+      <Menu label={`Seçenekler: ${task.title}`} icon="more" className={styles.more}>
+        <MenuItem onSelect={onEdit}>Düzenle</MenuItem>
+        <MenuItem
+          onSelect={async () => {
+            // Sayacı başlatmaz, yalnız görevi seçer.
+            await updateDocument('timer', (timer) => ({ ...timer, taskId: task.id }));
+            await navigate('/odak');
+          }}
+        >
+          Buna odaklan
+        </MenuItem>
+        <MenuItem disabled={ids[0] === task.id} onSelect={() => shift(-1)}>
+          Yukarı taşı
+        </MenuItem>
+        <MenuItem disabled={ids.at(-1) === task.id} onSelect={() => shift(1)}>
+          Aşağı taşı
+        </MenuItem>
+        <MenuItem onSelect={sendToOther}>
+          {list === 'today' ? 'Sonraya bırak' : 'Bugüne al'}
+        </MenuItem>
+        <MenuItem onSelect={() => deleteTask(task)}>Sil</MenuItem>
+      </Menu>
     </>
   );
 }
@@ -185,7 +177,8 @@ export function TaskList() {
           (['today', 'later'] as const).map((list) => (
             <div key={list} className={styles.list}>
               <h3 id={`gorev-${list}`}>
-                {listNames[list]} <span className="muted tabular">{current[list].length}</span>
+                {listNames[list]}{' '}
+                <span className={`tabular ${styles.count}`}>{current[list].length}</span>
               </h3>
               <SortableColumn id={list} aria-labelledby={`gorev-${list}`}>
                 {current[list].map((id, index) => {
@@ -227,8 +220,7 @@ export function TaskList() {
             {groups.done.map((task) => (
               <li key={task.id} className={styles.row}>
                 <label className={styles.check}>
-                  <input
-                    type="checkbox"
+                  <CheckBox
                     aria-label={`Bitti: ${task.title}`}
                     checked
                     onChange={() => setTaskDone(task, false, today)}

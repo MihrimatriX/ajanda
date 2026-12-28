@@ -17,6 +17,7 @@
 }
 
 .result strong {
+  color: var(--accent);
   font-size: clamp(3rem, 11vw, 6.5rem);
 }
 

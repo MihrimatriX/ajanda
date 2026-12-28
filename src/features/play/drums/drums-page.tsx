@@ -54,7 +54,7 @@ function Pads({ onHit }: { onHit: (voice: VoiceId) => void }) {
   }, []);
 
   return (
-    <div role="group" aria-label="Davul takımı" className={styles.pads}>
+    <div role="group" aria-label="Davul takımı" className={`tones ${styles.pads}`}>
       {voices.map(({ id, name }, i) => (
         <button
           key={id}
@@ -105,7 +105,7 @@ function Grid({
   };
 
   return (
-    <div ref={grid} role="group" aria-label="Adımlar" className={styles.grid}>
+    <div ref={grid} role="group" aria-label="Adımlar" className={`tones ${styles.grid}`}>
       {voices.map(({ id, name }, voice) => (
         <div key={id} className={styles.line}>
           <span className={styles.name}>{name}</span>

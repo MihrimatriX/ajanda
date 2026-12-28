@@ -5,7 +5,7 @@
   justify-content: space-between;
   gap: var(--s1) var(--s4);
   padding: var(--s1) var(--s6);
-  border-radius: 3px 12px 0 0;
+  border-radius: 14px 24px 0 0;
   background: var(--accent-soft);
 }
 
@@ -19,6 +19,11 @@
   font-size: var(--text-m);
 }
 
+/* Düğmenin zemini yalnız üzerine gelince görünür; yazısı kâğıdın kenar boşluğuna hizalanır. */
+.banner:not([data-start]) button {
+  margin-inline: calc(var(--s3) * -1);
+}
+
 .banner button:not(:hover) {
   color: inherit;
 }
@@ -29,12 +34,8 @@
 
 @media (max-width: 52rem) {
   .banner {
-    padding-inline: var(--s4) var(--s2);
-    border-radius: 10px 10px 0 0;
-  }
-
-  .banner[data-start] {
-    padding-inline-end: var(--s4);
+    padding-inline: var(--s4);
+    border-radius: 20px 20px 0 0;
   }
 }
 

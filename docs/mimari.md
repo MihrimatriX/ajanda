@@ -29,7 +29,7 @@ her seferinde karar vermektir.
 
 ## Sayfa açılışı
 
-1. [index.html](../index.html) içindeki kısa betik tema ve kapak rengini ilk boyamadan önce uygular.
+1. [index.html](../index.html) içindeki kısa betik temayı ve bölümün rengini ilk boyamadan önce uygular.
 2. [main.tsx](../src/main.tsx) tercihleri denetlenmiş hâliyle yeniden uygular, `createRoutes()` ile
    yönlendiriciyi kurar. `onizleme` derlemesinin farkları [preview.ts](../src/app/preview.ts)
    içindedir.
@@ -183,13 +183,13 @@ iki tanedir: her tuş bir yazmadır, başka sekmede yapılan değişiklik açık
 alma hakkı da biter. Alternatif, bildirim yığınıdır; tek satır daha sakindir, ama arka arkaya iki silmede
 yalnız sonuncusu geri alınır.
 
-## Tercihler, tema ve kapak rengi
+## Tercihler, tema ve renk
 
-[preferences.ts](../src/lib/preferences.ts) temayı, kapağı ve oyun sesini `localStorage`da tutar. IndexedDB eşzamanlı
+[preferences.ts](../src/lib/preferences.ts) temayı, rengi ve oyun sesini `localStorage`da tutar. IndexedDB eşzamanlı
 okunamadığı için orada dursaydı sayfa bir an yanlış renkte görünürdü. Anahtarın adı ve alanları
 `index.html`deki betikte bir kez daha yazılıdır, ikisi birlikte değişmelidir. Belgeye yalnız
-`data-theme` ve `--cover` yazılır; öbür renkleri `tokens.css` türetir. Kullanıcının seçtiği kapak,
-üstünde beyaz yazı okunana kadar koyulaştırılıp saklanır.
+`data-theme` ile, tek renk seçilmişse `--one` ve `--one-deep` yazılır; öbür renkleri `tokens.css` türetir. Bölümün
+kendi rengi tercih değildir, adresten gelir ([tasarım sistemi](tasarim-sistemi.md#tonlar)).
 
 ## Kabuktaki ortak araçlar
 
@@ -202,14 +202,15 @@ okunamadığı için orada dursaydı sayfa bir an yanlış renkte görünürdü.
 
 ## Kod bölme
 
-Her sayfa kendi parçasıdır. [vite.config.ts](../vite.config.ts) kütüphaneleri iki sabit gruba ayırır;
+Her sayfa kendi parçasıdır. [vite.config.ts](../vite.config.ts) kütüphaneleri üç sabit gruba ayırır;
 uygulama kodu değişince tarayıcı bunları yeniden indirmez:
 
 | Parça            | İçeriği                                                        | Boyut (sıkıştırılmamış) | Ne zaman iner              |
 | ---------------- | -------------------------------------------------------------- | ----------------------: | -------------------------- |
 | `react`          | react, react-dom, react-router, scheduler                      |                  317 kB | Açılışta                   |
 | `veri`           | dexie, dexie-react-hooks, zod                                  |                  191 kB | Açılışta                   |
-| `index`          | Kabuk, adres tablosu                                           |                   58 kB | Açılışta                   |
+| `radix`          | Radix UI, `cva`, `cn` ve bunların bağımlılıkları               |                  154 kB | Açılışta                   |
+| `index`          | Kabuk, ortak parçalar, adres tablosu                           |                   67 kB | Açılışta                   |
 | `sortable-lists` | dnd-kit ve sıralanabilir liste                                 |                  121 kB | Bugün ve Kariyer panosunda |
 | `chess-page`     | Satranç; chess.js içinde. Arama ayrıca 6 kB'lık Worker dosyası |                   50 kB | Satranç açılınca           |
 | `pdf`            | pdf.js; ayrıca 1.272 kB'lık worker dosyası                     |                  444 kB | Deftere PDF alınınca       |
@@ -254,7 +255,7 @@ ve kayıtların nerede durduğunu anlatsın diye ayrıldı.
 
 - Dış servislerin hiçbiri canlı denenmedi; testler sahte yanıtladır.
 - Service worker yoktur. Kayıtlar cihazda dursa da uygulama ağ olmadan açılmaz.
-- İlk açılışta sayfanın kodu inene kadar yalnız kapak rengindeki zemin görünür.
+- İlk açılışta sayfanın kodu inene kadar yalnız bölümün rengindeki zemin görünür.
 - Yeni sürüm yayınlanınca açık kalmış sekme eski parçayı bulamayabilir; hata ekranı yenilemeyi önerir.
 - Bölümler birbirinin iç dosyalarına ulaşabilir, dışa açık bir `index.ts` sınırı yoktur.
 

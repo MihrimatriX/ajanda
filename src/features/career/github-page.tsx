@@ -122,7 +122,7 @@ function Repos({ profile }: { profile: Profile }) {
           <Checkbox
             label={`Kopyalananlar da (${forks})`}
             checked={withForks}
-            onChange={(event) => setWithForks(event.target.checked)}
+            onChange={setWithForks}
           />
         )
       }
@@ -147,7 +147,7 @@ function Repos({ profile }: { profile: Profile }) {
                 }
                 checked={added || chosen.has(repo.id)}
                 disabled={added}
-                onChange={(event) => toggle(repo.id, event.target.checked)}
+                onChange={(checked) => toggle(repo.id, checked)}
               />
               <p className="small muted">
                 {[

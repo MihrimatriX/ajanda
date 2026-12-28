@@ -69,9 +69,11 @@ export function DinoPage() {
     sizes.observe(canvas.current);
     const dark = window.matchMedia('(prefers-color-scheme: dark)');
     dark.addEventListener('change', repaint);
-    // Tema ve kapak rengi belgenin kökünde durur; başka sekmeden de değişebilir.
+    // Tema ve renk belgenin kökünde durur; başka sekmeden de değişebilir.
     const theme = new MutationObserver(repaint);
-    theme.observe(document.documentElement, { attributeFilter: ['data-theme', 'style'] });
+    theme.observe(document.documentElement, {
+      attributeFilter: ['data-theme', 'data-tone', 'style'],
+    });
     return () => {
       sizes.disconnect();
       theme.disconnect();
@@ -239,12 +241,7 @@ export function DinoPage() {
           >
             {label}
           </Button>
-          <Checkbox
-            label={SLOW}
-            checked={slow}
-            disabled={playing}
-            onChange={(event) => setSlow(event.target.checked)}
-          />
+          <Checkbox label={SLOW} checked={slow} disabled={playing} onChange={setSlow} />
         </div>
         <Score game="dino" kind="score" />
       </div>

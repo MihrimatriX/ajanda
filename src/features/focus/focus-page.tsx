@@ -120,7 +120,12 @@ export function FocusPage() {
         <title>{`${formatDuration(remaining)} ${phaseNames[timer.phase]} · Ajanda`}</title>
       )}
       <div className={styles.page}>
-        <section aria-label="Süre" className={styles.timer}>
+        {/* Mola başka renktedir: uzaktan bakınca hangi aşamada olduğun anlaşılır. */}
+        <section
+          aria-label="Süre"
+          data-tone={timer.phase === 'focus' ? undefined : 'green'}
+          className={styles.timer}
+        >
           <Segmented
             label="Aşama"
             options={phases}
@@ -128,7 +133,7 @@ export function FocusPage() {
             onChange={(phase) => change((t) => goToPhase(t, phase))}
           />
           {/* `timer` rolü kendiliğinden okunmaz; ekran okuyucu her saniye konuşmaz. */}
-          <p role="timer" className={`numeral ${styles.digits}`} data-phase={timer.phase}>
+          <p role="timer" className={`numeral ${styles.digits}`}>
             {formatDuration(remaining)}
           </p>
           <Ruler minutes={total / 60} progress={progress} />

@@ -28,7 +28,7 @@ export function Bars({
 }) {
   const max = full ?? Math.max(...bars.map(({ value, limit }) => Math.max(value, limit ?? 0)), 1);
   return (
-    <ul className={styles.bars}>
+    <ul className={`tones ${styles.bars}`}>
       {bars.map(({ label, value, limit, note }) => {
         const over = limit !== undefined && value > limit;
         return (

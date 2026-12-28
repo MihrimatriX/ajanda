@@ -136,7 +136,7 @@ function dinosaur(context: Context, world: World, { ink, soft, paper, accent }: 
     [17, -48],
     [28, -45],
   ] as const;
-  // Önce kâğıt renginde kalın, sonra kapak renginde ince: atkı koyu gövdeden ayrılsın.
+  // Önce kâğıt renginde kalın, sonra bölümün renginde ince: atkı koyu gövdeden ayrılsın.
   for (const [color, extra] of [
     [paper, 3.5],
     [accent, 0],

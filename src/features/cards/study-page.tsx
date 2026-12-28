@@ -15,15 +15,17 @@ import { usePageKeys } from '@/lib/keys';
 import { useToday } from '@/lib/time';
 import { Button, ButtonLink } from '@/ui/button';
 import { Empty, Page } from '@/ui/page';
+import { Progress } from '@/ui/progress';
+import type { Tone } from '@/ui/tone';
 import { dueCards, gradeCard, isReady, useDeck, useDeckCards } from './decks';
 import { intervalLabel, review, type Grade } from './srs';
 import styles from './study.module.css';
 
-const grades: readonly { value: Grade; label: string }[] = [
-  { value: 'again', label: 'Bilemedim' },
-  { value: 'hard', label: 'Zor' },
-  { value: 'good', label: 'Bildim' },
-  { value: 'easy', label: 'Kolay' },
+const grades: readonly { value: Grade; label: string; tone: Tone }[] = [
+  { value: 'again', label: 'Bilemedim', tone: 'rose' },
+  { value: 'hard', label: 'Zor', tone: 'orange' },
+  { value: 'good', label: 'Bildim', tone: 'green' },
+  { value: 'easy', label: 'Kolay', tone: 'blue' },
 ];
 
 /** Kuyruk oturum başında kurulur; bilinemeyen kart sona eklenir, bilinene kadar oturum bitmez. */
@@ -64,12 +66,7 @@ function Session({ initial, onFinish }: { initial: readonly Card[]; onFinish: ()
       <p className="muted tabular">
         {initial.length} kartın {known} tanesi tamam
       </p>
-      <progress
-        className={styles.progress}
-        aria-label="İlerleme"
-        max={initial.length}
-        value={known}
-      />
+      <Progress label="İlerleme" value={known} max={initial.length} />
       <div className={styles.card} key={`${card.id}-${queue.length}`}>
         <p className={styles.front}>{card.front}</p>
         {/* Bölge baştan durur, cevap içine sonra gelir; ekran okuyucu değişikliği okur. */}
@@ -77,9 +74,10 @@ function Session({ initial, onFinish }: { initial: readonly Card[]; onFinish: ()
       </div>
       {open ? (
         <div className={styles.grades} role="group" aria-label="Ne kadar bildin">
-          {grades.map(({ value, label }, i) => (
+          {grades.map(({ value, label, tone }, i) => (
             <Button
               key={value}
+              data-tone={tone}
               // Basılan “Cevabı göster” kaldırılır; odak en sık verilen cevaba geçer, kaybolmaz.
               {...(value === 'good' && { ref: focusOnMount, variant: 'primary' })}
               onClick={() => answer(value)}

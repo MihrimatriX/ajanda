@@ -204,7 +204,7 @@ function Editor({
             <Checkbox
               label="Fotoğraf görünsün"
               checked={cv.showPhoto}
-              onChange={(e) => set({ showPhoto: e.target.checked })}
+              onChange={(showPhoto) => set({ showPhoto })}
             />
           ) : (
             <Link to="/kariyer/fotograf">Fotoğraf ekle</Link>
@@ -213,7 +213,7 @@ function Editor({
             <Checkbox
               label="İmza görünsün"
               checked={cv.showSignature}
-              onChange={(e) => set({ showSignature: e.target.checked })}
+              onChange={(showSignature) => set({ showSignature })}
             />
           ) : (
             <Link to="/kariyer/imza">İmza ekle</Link>

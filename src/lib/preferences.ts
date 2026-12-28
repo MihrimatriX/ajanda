@@ -1,8 +1,8 @@
 /**
- * Cihaz tercihleri: tema, kapak rengi, oyun sesi. Bunlar localStorage'da durur, kayıtlar IndexedDB'de.
+ * Cihaz tercihleri: tema, renk, oyun sesi. Bunlar localStorage'da durur, kayıtlar IndexedDB'de.
  * Neden: görünüm ilk boyamadan önce, eşzamanlı okunmalı; yoksa sayfa bir an yanlış renkte görünür.
  *
- * Tema ve kapağı, aynı anahtar ve alan adlarıyla index.html'deki betik de okur; birini değiştiren öbürünü de
+ * Tema ve rengi, aynı anahtar ve alan adlarıyla index.html'deki betik de okur; birini değiştiren öbürünü de
  * değiştirmelidir.
  *
  * Değer modülde durur, bileşenler `useSyncExternalStore` ile dinler: Context sağlayıcısı gerekmez,
@@ -10,35 +10,41 @@
  */
 import { useSyncExternalStore } from 'react';
 import { z } from 'zod';
+import { readableOn } from './color';
+
+const hex = z.string().regex(/^#[\da-f]{6}$/i);
 
 // `catch`: bozuk ya da eski bir değer yalnız kendi alanını ilk hâline döndürür, öbürü kalır.
 const schema = z.object({
   theme: z.enum(['system', 'light', 'dark']).catch('system'),
-  cover: z
-    .string()
-    .regex(/^#[\da-f]{6}$/i)
-    .catch('#1d4d3f'),
+  /** `null`: her bölüm kendi renginde. Seçilmiş renk iki hâliyle saklanır; betik hesap yapamaz. */
+  color: z.object({ vivid: hex, deep: hex }).nullable().catch(null),
   /** Mola'daki oyunların sesi; davul, piyano ve odak zili buna bakmaz. */
   sound: z.boolean().catch(true),
 });
 
 export type Preferences = z.infer<typeof schema>;
+type Color = NonNullable<Preferences['color']>;
 
-/** Hazır kapak renkleri. Hepsinin üstünde beyaz yazı okunur; color.test.ts bunu denetler. */
-export const covers = [
-  { name: 'Çam', value: '#1d4d3f' },
-  { name: 'Lacivert', value: '#1f3a68' },
-  { name: 'Vişne', value: '#7a1f35' },
-  { name: 'Kiremit', value: '#95421f' },
-  { name: 'Patlıcan', value: '#4a2f63' },
-  { name: 'Antrasit', value: '#353b40' },
-] as const;
+/** Tek renk isteyen için hazır renkler. Değerler tokens.css'teki tonlardır; color.test.ts denetler. */
+export const colors: readonly (Color & { name: string })[] = [
+  { name: 'Mor', vivid: '#8257ff', deep: '#5f2eea' },
+  { name: 'Gül', vivid: '#ff4d7d', deep: '#d0124f' },
+  { name: 'Turuncu', vivid: '#ff8a1f', deep: '#b34700' },
+  { name: 'Yeşil', vivid: '#12b76a', deep: '#067a48' },
+  { name: 'Turkuaz', vivid: '#06b6c4', deep: '#0b7285' },
+  { name: 'Mavi', vivid: '#2e90fa', deep: '#175cd3' },
+  { name: 'Pembe', vivid: '#e64bd0', deep: '#b01a9a' },
+];
 
 /**
- * Kapakla beyaz yazı arasındaki en az karşıtlık. 4,5 değil, çünkü sekmeler kapağın %14 beyaza
- * karışmış hâlidir (`--desk-tab`); kapak 6,3 olunca onların yazısı da 4,5'in üstünde kalır.
+ * Serbest seçilen rengin iki hâli. Canlı hâl, beyazda ve koyu kâğıtta seçilecek kadar; derin hâl, beyazda
+ * ve kendi açık tonunda yazı olarak okunacak kadar kaydırılır. Sarı da lacivert de seçilebilir.
  */
-export const COVER_CONTRAST = 6.3;
+export const toColor = (value: string): Color => ({
+  vivid: readableOn(readableOn(value, '#ffffff', 2.4), '#1b1728', 3.9),
+  deep: readableOn(value, '#ffffff', 5.4),
+});
 
 const KEY = 'ajanda:tercihler';
 const listeners = new Set<() => void>();
@@ -53,17 +59,28 @@ function load(): Preferences {
 
 let current = load();
 
+/** Telefonda tarayıcının üst çubuğunu masanın rengine boyar; ikisi tek zemin gibi durur. */
+export function paintBrowserBar(): void {
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', getComputedStyle(document.documentElement).backgroundColor);
+}
+
 /**
- * Tercihi belgeye yazar: `data-theme` ve `--cover`. Renklerin gerisi tokens.css'te bunlardan türer.
+ * Tercihi belgeye yazar: `data-theme`, `--one` ve `--one-deep`. Renklerin gerisi tokens.css'te bunlardan
+ * türer.
  */
 export function applyPreferences(root: HTMLElement = document.documentElement): void {
   if (current.theme === 'system') delete root.dataset.theme;
   else root.dataset.theme = current.theme;
-  root.style.setProperty('--cover', current.cover);
-  // Telefonda tarayıcının üst çubuğu da kapak renginde olur.
-  root.ownerDocument
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', current.cover);
+  if (current.color) {
+    root.style.setProperty('--one', current.color.vivid);
+    root.style.setProperty('--one-deep', current.color.deep);
+  } else {
+    root.style.removeProperty('--one');
+    root.style.removeProperty('--one-deep');
+  }
+  paintBrowserBar();
 }
 
 /** Tercihi değiştirir, saklar ve hemen uygular. */

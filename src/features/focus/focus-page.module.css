@@ -16,9 +16,6 @@
   margin: var(--s3) 0 0 -0.03em;
   font-size: clamp(6.5rem, 21vw, 17rem);
   font-weight: 800;
-}
-
-.digits:not([data-phase='focus']) {
   color: var(--accent);
 }
 
@@ -27,7 +24,7 @@
 
   position: relative;
   height: 3.5rem;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--vivid);
 }
 
 /* Dakika çizgileri öğe değil, tekrar eden zemindir: 90 dakikada 90 öğe çizilmez. */
@@ -49,7 +46,8 @@
   inset: 0 auto auto 0;
   width: var(--progress);
   height: 0.75rem;
-  background: var(--accent);
+  border-end-end-radius: 6px;
+  background: var(--vivid);
   transition: width 400ms linear;
 }
 

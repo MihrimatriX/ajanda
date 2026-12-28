@@ -11,6 +11,9 @@ import { watchDownloads } from '../downloads';
 const button = (name: string | RegExp) => screen.findByRole('button', { name });
 const link = (name: string | RegExp) => screen.findByRole('link', { name });
 const press = async (user: App['user'], name: string | RegExp) => user.click(await button(name));
+/** Menüden seçer; iş, menü kapanıp odak düğmeye döndükten sonra çalışır. */
+const pick = async (user: App['user'], name: string) =>
+  user.click(await screen.findByRole('menuitem', { name }));
 const follow = async (user: App['user'], name: string | RegExp) => user.click(await link(name));
 const group = async (name: string) => within(await screen.findByRole('group', { name }));
 
@@ -223,13 +226,13 @@ describe('Hikâyeler', () => {
     const lastDownload = watchDownloads();
     const { user } = await openApp('/mola/hikaye/ornek-hikaye-anahtar/duzenle');
     await press(user, 'İndir');
-    await press(user, 'Okur için web sayfası');
-    expect(lastDownload()!.name).toBe('kayip-anahtar.html');
+    await pick(user, 'Okur için web sayfası');
+    await waitFor(() => expect(lastDownload()?.name).toBe('kayip-anahtar.html'));
     expect(await lastDownload()!.blob.text()).toContain('<title>Kayıp anahtar</title>');
     await press(user, 'İndir');
-    await press(user, 'Ajanda dosyası');
+    await pick(user, 'Ajanda dosyası');
+    await waitFor(() => expect(lastDownload()?.name).toBe('kayip-anahtar.json'));
     const { name, blob } = lastDownload()!;
-    expect(name).toBe('kayip-anahtar.json');
 
     await follow(user, 'Hikâyeler');
     const input = await screen.findByLabelText('Hikâye dosyası');

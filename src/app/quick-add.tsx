@@ -10,8 +10,8 @@ import { EntryDialog } from '@/features/money/entry-dialog';
 import { createNote } from '@/features/notebook/notes';
 import { CountdownDialog } from '@/features/today/countdowns';
 import { TaskDialog } from '@/features/today/task-form';
-import { Disclosure } from '@/ui/disclosure';
-import { Icon, type IconName } from '@/ui/icon';
+import type { IconName } from '@/ui/icon';
+import { Menu, MenuItem } from '@/ui/menu';
 
 type DialogName = 'task' | 'entry' | 'countdown';
 
@@ -28,36 +28,20 @@ export function QuickAdd({ className }: { className?: string | undefined }) {
 
   return (
     <>
-      <Disclosure label="Ekle" icon="add" className={className}>
-        {(hide) => (
-          <>
-            {dialogs.map(({ name, label, icon }) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => {
-                  hide();
-                  setDialog(name);
-                }}
-              >
-                <Icon name={icon} />
-                {label}
-              </button>
-            ))}
-            {/* Notun penceresi yok: boş not hemen yazılır, defterde açılır. */}
-            <button
-              type="button"
-              onClick={async () => {
-                hide();
-                await navigate(`/defter/${await createNote('text')}`);
-              }}
-            >
-              <Icon name="notebook" />
-              Not
-            </button>
-          </>
-        )}
-      </Disclosure>
+      <Menu label="Ekle" icon="add" className={className}>
+        {dialogs.map(({ name, label, icon }) => (
+          <MenuItem key={name} icon={icon} onSelect={() => setDialog(name)}>
+            {label}
+          </MenuItem>
+        ))}
+        {/* Notun penceresi yok: boş not hemen yazılır, defterde açılır. */}
+        <MenuItem
+          icon="notebook"
+          onSelect={async () => navigate(`/defter/${await createNote('text')}`)}
+        >
+          Not
+        </MenuItem>
+      </Menu>
       {/* Kapanan pencere sökülür; bir sonraki açılışta alanlar kendiliğinden boştur. */}
       {dialog === 'task' && <TaskDialog onClose={close} />}
       {dialog === 'entry' && <EntryDialog onClose={close} />}

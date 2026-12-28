@@ -7,7 +7,7 @@ import type { World } from './engine';
 
 export interface Stage {
   paint: (world: World) => void;
-  /** Tema ya da kapak rengi değişince. */
+  /** Tema ya da renk değişince. */
   refresh: () => void;
 }
 

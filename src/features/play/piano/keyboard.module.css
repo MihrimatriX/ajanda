@@ -59,11 +59,11 @@
 }
 
 .white[data-active] {
-  background: color-mix(in oklab, var(--cover) 38%, white);
+  background: color-mix(in oklab, var(--vivid) 38%, white);
 }
 
 .black[data-active] {
-  background: color-mix(in oklab, var(--cover) 45%, white);
+  background: color-mix(in oklab, var(--vivid) 45%, white);
   color: var(--ebony);
 }
 

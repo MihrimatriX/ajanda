@@ -1,4 +1,4 @@
-/* Kâğıda kalemle çizilmiş XOX: ince çizgiler, mürekkeple X, kapak rengiyle O. */
+/* Kâğıda kalemle çizilmiş XOX: ince çizgiler, mürekkeple X, bölümün rengiyle O. */
 .table {
   display: grid;
   grid-template:

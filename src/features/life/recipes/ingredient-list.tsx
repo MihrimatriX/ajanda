@@ -4,6 +4,7 @@
  */
 import type { Recipe } from '@/db/schema';
 import { amountText } from './scale';
+import { CheckBox } from '@/ui/field';
 import styles from './recipe-page.module.css';
 
 export function IngredientList({
@@ -24,8 +25,7 @@ export function IngredientList({
         return (
           <li key={ingredient.id}>
             <label>
-              <input
-                type="checkbox"
+              <CheckBox
                 checked={ticked.has(ingredient.id)}
                 onChange={() => onTick(ingredient.id)}
               />

@@ -3,8 +3,7 @@
   grid-template-columns: 4rem 1fr;
   align-items: center;
   gap: var(--s3);
-  padding: var(--s2) 0;
-  border-top: 1px solid var(--line);
+  padding: var(--s1) 0;
 }
 
 .list li > span:last-child {
@@ -13,13 +12,17 @@
 }
 
 .left {
-  display: flex;
-  align-items: baseline;
+  display: grid;
+  justify-items: center;
   gap: var(--s1);
+  padding: var(--s2) var(--s1) var(--s1);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .left [class~='numeral'] {
-  font-size: 2.25rem;
+  font-size: 2rem;
 }
 
 .name {

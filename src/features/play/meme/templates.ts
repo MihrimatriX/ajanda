@@ -7,10 +7,10 @@
  */
 import type { Caption } from './layout';
 
-const INK = '#17201d';
-const GREEN = '#1d4d3f';
-const MIST = '#dfe7e3';
-const SAGE = '#9db4aa';
+const INK = '#1d1830';
+const VIOLET = '#7c5cff';
+const MIST = '#ffe9c7';
+const CORAL = '#ff8f7a';
 
 const WIDTH = 1200;
 const HEIGHT = 900;
@@ -25,14 +25,14 @@ const scene = (content: string): string =>
 const pile = (x: number, bottom: number, width: number, shifts: readonly number[]): string =>
   shifts
     .map((shift, i) => {
-      const fill = i % 4 === 2 ? SAGE : '#fff';
+      const fill = i % 4 === 2 ? CORAL : '#fff';
       return `<rect x="${x + shift}" y="${bottom - (i + 1) * 26}" width="${width}" height="26" rx="3" fill="${fill}" stroke-width="6"/>`;
     })
     .join('');
 
 const desk = scene(
   // Yığınların arkasından bakan kişi; masa, gövdesini örter.
-  `<path d="M470 700c0-90 50-130 130-130s130 40 130 130z" fill="${GREEN}"/>` +
+  `<path d="M470 700c0-90 50-130 130-130s130 40 130 130z" fill="${VIOLET}"/>` +
     '<circle cx="600" cy="500" r="96" fill="#fff"/>' +
     `<path d="M506 482c6-66 44-96 94-96s90 30 94 92c-40-6-60-22-76-46-24 34-60 50-112 50z" fill="${INK}"/>` +
     `<path d="M566 516v10M640 516v10" stroke-width="14"/><path d="M584 564c12-8 24-8 36 0"/>` +
@@ -57,9 +57,9 @@ const cat = scene(
     `<path d="M480 440l10 8 10-8" stroke="#fff" stroke-width="6"/>` +
     `<path d="M560 436l74-14M560 452l76 4" stroke-width="5"/><path d="M400 446l-60-8M402 460l-58 12" stroke-width="5"/>` +
     // Boş kap: iç yüzü görünür, içinde bir şey yok.
-    `<path d="M730 664l44 108h232l44-108z" fill="${GREEN}"/>` +
+    `<path d="M730 664l44 108h232l44-108z" fill="${VIOLET}"/>` +
     '<ellipse cx="890" cy="664" rx="160" ry="34" fill="#fff"/>' +
-    `<path d="M764 676c40-22 212-22 252 0" stroke="${SAGE}"/>`,
+    `<path d="M764 676c40-22 212-22 252 0" stroke="${CORAL}"/>`,
 );
 
 const door = (x: number, fill: string, knob: number): string =>
@@ -72,8 +72,8 @@ const door = (x: number, fill: string, knob: number): string =>
 
 const doors = scene(
   `<path d="M-20 720h1240v200H-20z" fill="${MIST}"/>` +
-    door(170, SAGE, 252) +
-    door(750, GREEN, 28).replaceAll(`stroke-width="6"`, `stroke="${SAGE}" stroke-width="6"`) +
+    door(170, CORAL, 252) +
+    door(750, VIOLET, 28).replaceAll(`stroke-width="6"`, `stroke="${CORAL}" stroke-width="6"`) +
     // Arkası dönük, karar veremeyen kişi.
     `<path d="M494 900c0-150 30-214 106-214s106 64 106 214z" fill="${INK}"/>` +
     `<circle cx="600" cy="604" r="68" fill="#fff"/>` +
@@ -93,17 +93,17 @@ const person = (x: number, height: number, fill: string): string => {
 
 const queue = scene(
   `<path d="M-20 740h1240v180H-20z" fill="${MIST}"/>` +
-    person(40, 330, SAGE) +
+    person(40, 330, CORAL) +
     person(158, 380, '#fff') +
-    person(276, 300, GREEN) +
+    person(276, 300, VIOLET) +
     person(394, 360, INK) +
     person(512, 340, '#fff') +
-    person(630, 390, SAGE) +
+    person(630, 390, CORAL) +
     person(748, 310, INK) +
     // Gişe: perdesi inik.
-    `<path d="M870 330h350v410H870z" fill="${GREEN}"/><path d="M850 330h370v-54H850z" fill="#fff"/>` +
+    `<path d="M870 330h350v410H870z" fill="${VIOLET}"/><path d="M850 330h370v-54H850z" fill="#fff"/>` +
     '<rect x="920" y="400" width="240" height="180" fill="#fff"/>' +
-    `<path d="M920 436h240M920 472h240M920 508h240M920 544h240" stroke="${SAGE}" stroke-width="6"/>` +
+    `<path d="M920 436h240M920 472h240M920 508h240M920 544h240" stroke="${CORAL}" stroke-width="6"/>` +
     '<path d="M896 600h324" stroke="#fff" stroke-width="16"/>',
 );
 

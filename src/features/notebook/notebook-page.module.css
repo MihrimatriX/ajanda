@@ -14,27 +14,27 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s1) var(--s3);
+  gap: var(--s1);
 }
 
 .tags button {
   min-height: 1.75rem;
-  padding: 0;
+  padding: 0 var(--s3);
   border: 0;
-  background: none;
-  color: var(--ink-soft);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: var(--text-s);
   font-weight: 600;
 }
 
 .tags button:hover {
-  color: var(--ink);
+  background: var(--accent-mid);
 }
 
 .tags button[aria-pressed='true'] {
-  color: var(--accent);
-  text-decoration: underline 2px;
-  text-underline-offset: 0.3em;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .note {
@@ -98,7 +98,7 @@
   min-height: 24rem;
   padding: var(--s5);
   border-radius: var(--radius-l);
-  background: var(--paper-sunk);
+  background: var(--accent-soft);
   color: var(--ink-soft);
   text-align: center;
 }

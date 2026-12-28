@@ -1,9 +1,10 @@
 import babel from '@rolldown/plugin-babel';
+import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
+  plugins: [tailwindcss(), react(), babel({ presets: [reactCompilerPreset()] })],
   resolve: { tsconfigPaths: true },
   // Önizleme tek bir sayfanın içinde açılır, adresler göreli olmalı (bkz. src/main.tsx).
   base: mode === 'onizleme' ? './' : '/',
@@ -18,6 +19,10 @@ export default defineConfig(({ mode }) => ({
               test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
             },
             { name: 'veri', test: /node_modules[\\/](dexie|dexie-react-hooks|zod)[\\/]/ },
+            {
+              name: 'radix',
+              test: /node_modules[\\/](radix-ui|@radix-ui|@floating-ui|react-remove-scroll.*|react-style-singleton|aria-hidden|use-.*|cn|clsx|tailwind-merge|class-variance-authority)[\\/]/,
+            },
           ],
         },
       },

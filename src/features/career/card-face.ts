@@ -20,12 +20,12 @@ export const patterns = [
  * Hazır renkler; hepsinin üstünde yazı en az 4,5:1 karşıtlıkla okunur (`career.test.ts` denetler).
  */
 export const pairs: readonly { name: string; from: string; to: string }[] = [
-  { name: 'Çam', from: '#1d4d3f', to: '#0d2a22' },
-  { name: 'Gece', from: '#1f3a68', to: '#101d38' },
-  { name: 'Vişne', from: '#7a1f35', to: '#46101f' },
-  { name: 'Bal', from: '#f2c14e', to: '#e59a2f' },
-  { name: 'Kâğıt', from: '#f4f1ea', to: '#dcd5c6' },
-  { name: 'Deniz', from: '#0f6e78', to: '#0a3f52' },
+  { name: 'Mor', from: '#5f2eea', to: '#3a1699' },
+  { name: 'Gün batımı', from: '#d0124f', to: '#7a1fa2' },
+  { name: 'Deniz', from: '#0b7285', to: '#1b4fc4' },
+  { name: 'Orman', from: '#067a48', to: '#0b4a5c' },
+  { name: 'Bal', from: '#ffd54a', to: '#ff9a3d' },
+  { name: 'Gece', from: '#2a2350', to: '#141026' },
 ];
 
 /** Geçişin iki ucunda da en okunur kalan yazı rengi ve oradaki en düşük karşıtlık. */

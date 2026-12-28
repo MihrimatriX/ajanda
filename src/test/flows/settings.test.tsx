@@ -39,21 +39,20 @@ describe('Ayarlar', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('tema ve kapak rengi seçilir', async () => {
+  it('tema ve tek renk seçilir, “Renkli” bölüm renklerine döner', async () => {
     const { user } = await openApp('/ayarlar');
+    const root = document.documentElement;
     await user.click(await screen.findByRole('radio', { name: 'Koyu' }));
-    await waitFor(() => expect(document.documentElement.dataset.theme).toBe('dark'));
-    const before = document.documentElement.style.getPropertyValue('--cover');
-    const covers = screen
-      .getAllByRole('radio')
-      .filter(
-        (radio) =>
-          !['Koyu', 'Açık', 'Cihaz'].some((n) => radio.closest('label')?.textContent.includes(n)),
-      );
-    await user.click(covers.at(-1)!);
-    await waitFor(() =>
-      expect(document.documentElement.style.getPropertyValue('--cover')).not.toBe(before),
-    );
+    await waitFor(() => expect(root.dataset.theme).toBe('dark'));
+
+    expect(screen.getByRole('radio', { name: 'Renkli' })).toBeChecked();
+    expect(root.dataset.tone).toBe('slate');
+    await user.click(screen.getByRole('radio', { name: 'Yeşil' }));
+    await waitFor(() => expect(root.style.getPropertyValue('--one')).toBe('#12b76a'));
+    expect(root.style.getPropertyValue('--one-deep')).toBe('#067a48');
+
+    await user.click(screen.getByRole('radio', { name: 'Renkli' }));
+    await waitFor(() => expect(root.style.getPropertyValue('--one')).toBe(''));
   });
 });
 

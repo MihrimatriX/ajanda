@@ -5,6 +5,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { Link, useLocation, type To } from 'react-router';
 import { Icon } from './icon';
+import type { Tone } from './tone';
 import styles from './page.module.css';
 
 type NavItem = { to: string; label: string };
@@ -113,18 +114,25 @@ export function TabbedPage({
 /** Adını kendi başlığından alan bölüm; ekran okuyucuda bölümler arasında gezilebilir. */
 export function Section({
   title,
+  tone,
   actions,
   children,
   className,
 }: {
   title: string;
+  /** Bölüm sayfanınkinden başka bir renkteyse (tokens.css, `data-tone`). */
+  tone?: Tone;
   actions?: ReactNode;
   children: ReactNode;
   className?: string | undefined;
 }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={[styles.section, className].filter(Boolean).join(' ')}>
+    <section
+      aria-labelledby={id}
+      data-tone={tone}
+      className={[styles.section, className].filter(Boolean).join(' ')}
+    >
       <header className={styles.sectionHeader}>
         <h2 id={id}>{title}</h2>
         {actions}

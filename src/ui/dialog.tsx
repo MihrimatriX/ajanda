@@ -1,15 +1,14 @@
 /**
- * Kalıcı (modal) pencere ve onay sorusu. Ekleme ve düzenleme formları, hesap çubuğu ve yedekleme
- * soruları bunu kullanır.
+ * Kalıcı (modal) pencere ve onay sorusu; shadcn/ui'dan uyarlandı, altında Radix var: odak hapsi, Esc,
+ * dışarı tıklama ve arkadaki sayfanın ekran okuyucudan gizlenmesi oradan gelir.
  *
- * Hazır bir kütüphane ya da elle yazılmış odak hapsi yerine yerel `<dialog>` ve `showModal()`:
- * arkadaki sayfa etkisizleşir, pencere `z-index` hesabı olmadan en üste çıkar.
  * `open` özelliği yoktur; üst bileşen `{acik && <Dialog …/>}` yazar. Böylece içerideki form her
  * açılışta sıfırdan başlar, kapanışta temizlenecek durum kalmaz.
  */
-import { useId, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { cn } from 'cn';
+import { AlertDialog, Dialog as Modal } from 'radix-ui';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, IconButton } from './button';
-import styles from './dialog.module.css';
 
 /**
  * Yazılacak ilk alan. Radyo ve kutucuklar sayılmaz: harcama formunda tutar, tür seçiminden
@@ -17,10 +16,62 @@ import styles from './dialog.module.css';
  */
 const firstField = 'input:not([type="radio"], [type="checkbox"]), textarea, select';
 
+// Taşan pencere, örtünün içinde değil kendi içinde kayar; başlığı hep aynı yerde başlar.
+const overlayLook =
+  'fixed inset-0 z-50 grid place-items-center bg-black/55 p-4 animate-in fade-in-0 duration-200';
+const contentLook = cn(
+  'max-h-[min(44rem,calc(100dvh-2rem))] w-full max-w-120 overflow-y-auto overscroll-contain',
+  'rounded-lg bg-popover px-6 pt-4 pb-6 text-popover-foreground shadow-(--lift) outline-none',
+  'animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-2 duration-200',
+);
+
 /**
- * Yerel `<dialog>`: odak hapsi, Esc ve arka planın kapanması tarayıcıdan gelir.
- * Ekrana konduğu an açıktır; kapatmak için üst bileşen onu kaldırır.
+ * Kapanınca odağı pencereyi açan öğeye verir. Radix bunu yalnız kendi `Trigger`ı varsa yapar; burada
+ * pencereyi açan düğme üst bileşenin herhangi bir yerindedir.
  */
+function useReturnFocus() {
+  const [opener] = useState(() => document.activeElement);
+  return (event: Event) => {
+    event.preventDefault();
+    if (opener instanceof HTMLElement) opener.focus();
+  };
+}
+
+/** Seçim listesi açık mı. `:open`ı bilmeyen tarayıcı hata verir; orada liste zaten sistemindir. */
+function isListOpen(): boolean {
+  try {
+    return document.querySelector('select:open') !== null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Pencerede seçim listesi açıkken Esc ve dışarı tıklama yalnız listeyi kapatsın, doldurulan form
+ * gitmesin. Radix ikisini de belgede dinler; tuş ondan önce, `window`da durdurulur. Listeyi yine
+ * tarayıcı kapatır. Tıklama Radix'e liste kapandıktan sonra ulaşır, bu yüzden basıldığı an saklanır.
+ */
+function useOpenListFirst() {
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && isListOpen()) event.stopPropagation();
+    };
+    const onPointerDown = () => {
+      wasOpen.current = isListOpen();
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('pointerdown', onPointerDown, true);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('pointerdown', onPointerDown, true);
+    };
+  }, []);
+  return (event: Event) => {
+    if (wasOpen.current) event.preventDefault();
+  };
+}
+
 export function Dialog({
   title,
   onClose,
@@ -32,60 +83,42 @@ export function Dialog({
   children: ReactNode;
   wide?: boolean;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  // Yazı seçerken fare pencerenin dışında bırakılırsa tıklama arka plandan gelmiş görünür; basıldığı
-  // yer de arka plan değilse pencere kapanmaz.
-  const pressedOutside = useRef(false);
-  const titleId = useId();
-
-  // Layout effect: temizliği, pencere belgeden çıkmadan önce çalışır. `close()` odağı pencereyi
-  // açan düğmeye ancak o zaman geri verebilir; `useEffect` ile odak sayfanın başına düşer.
-  useLayoutEffect(() => {
-    const dialog = ref.current;
-    dialog?.showModal();
-    // Tarayıcı odağı ilk düğmeye, yani “Kapat”a verir. React'in `autoFocus`u da işe yaramaz:
-    // pencere açılmadan, alan daha görünmezken çalışır.
-    dialog?.querySelector<HTMLElement>(firstField)?.focus();
-    return () => dialog?.close();
-  }, []);
-
+  const returnFocus = useReturnFocus();
+  const keepForList = useOpenListFirst();
   return (
-    // Arka plana tıklama fareye ektir; klavyede Esc ve kapat düğmesi aynı işi görür.
-    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
-    <dialog
-      ref={ref}
-      aria-labelledby={titleId}
-      className={[styles.dialog, wide && styles.wide].filter(Boolean).join(' ')}
-      onCancel={(event) => {
-        // Kapatmayı React yapar; tarayıcı kendisi kapatsaydı üst bileşen pencereyi hâlâ açık
-        // sanırdı.
-        event.preventDefault();
-        onClose();
-      }}
-      onPointerDown={(event) => {
-        pressedOutside.current = event.target === event.currentTarget;
-      }}
-      onClick={(event) => {
-        // `padding` pencerede değil içindeki kutudadır; pencerenin kendisine gelen tıklama bu
-        // yüzden arka plandandır.
-        if (event.target === event.currentTarget && pressedOutside.current) onClose();
-      }}
-    >
-      <div className={styles.body}>
-        <header className={styles.header}>
-          <h2 id={titleId}>{title}</h2>
-          <IconButton icon="close" label="Kapat" onClick={onClose} />
-        </header>
-        {children}
-      </div>
-    </dialog>
+    <Modal.Root open onOpenChange={onClose}>
+      <Modal.Portal>
+        <Modal.Overlay className={overlayLook}>
+          <Modal.Content
+            aria-describedby={undefined}
+            className={cn(contentLook, wide && 'max-w-176')}
+            onOpenAutoFocus={(event) => {
+              // Radix odağı ilk düğmeye, yani “Kapat”a verir; yazı alanı varsa oradan başlanır.
+              const field = (event.currentTarget as HTMLElement).querySelector<HTMLElement>(
+                firstField,
+              );
+              if (!field) return;
+              event.preventDefault();
+              field.focus();
+            }}
+            onCloseAutoFocus={returnFocus}
+            onPointerDownOutside={keepForList}
+          >
+            <header className="-mr-3 mb-3 flex items-center justify-between gap-3">
+              <Modal.Title>{title}</Modal.Title>
+              <IconButton icon="close" label="Kapat" onClick={onClose} />
+            </header>
+            {children}
+          </Modal.Content>
+        </Modal.Overlay>
+      </Modal.Portal>
+    </Modal.Root>
   );
 }
 
 /**
- * Geri dönüşü zor işler için soru. Yazı alanı olmadığından odak ilk düğmede, “Kapat”ta kalır;
- * alışkanlıkla Enter'a basmak silmez. Tek kaydı silerken soru yerine bildirimdeki “Geri al”
- * kullanılır.
+ * Geri dönüşü zor işler için soru. Dışarı tıklamak kapatmaz, odak “Vazgeç”te başlar; alışkanlıkla
+ * Enter'a basmak silmez. Tek kaydı silerken soru yerine bildirimdeki “Geri al” kullanılır.
  */
 export function ConfirmDialog({
   title,
@@ -100,23 +133,32 @@ export function ConfirmDialog({
   onConfirm: () => void;
   onClose: () => void;
 }) {
+  const returnFocus = useReturnFocus();
   return (
-    <Dialog title={title} onClose={onClose}>
-      <div className="stack">
-        {children}
-        <div className={styles.actions}>
-          <Button onClick={onClose}>Vazgeç</Button>
-          <Button
-            variant="danger"
-            onClick={() => {
-              onConfirm();
-              onClose();
-            }}
+    <AlertDialog.Root open onOpenChange={onClose}>
+      <AlertDialog.Portal>
+        <AlertDialog.Overlay className={overlayLook}>
+          <AlertDialog.Content
+            className={cn(contentLook, 'grid gap-4 pt-6')}
+            onCloseAutoFocus={returnFocus}
           >
-            {confirm}
-          </Button>
-        </div>
-      </div>
-    </Dialog>
+            <AlertDialog.Title>{title}</AlertDialog.Title>
+            <AlertDialog.Description asChild>
+              <div>{children}</div>
+            </AlertDialog.Description>
+            <div className="flex flex-wrap justify-end gap-2">
+              <AlertDialog.Cancel asChild>
+                <Button>Vazgeç</Button>
+              </AlertDialog.Cancel>
+              <AlertDialog.Action asChild>
+                <Button variant="danger" onClick={onConfirm}>
+                  {confirm}
+                </Button>
+              </AlertDialog.Action>
+            </div>
+          </AlertDialog.Content>
+        </AlertDialog.Overlay>
+      </AlertDialog.Portal>
+    </AlertDialog.Root>
   );
 }

@@ -34,7 +34,7 @@
   justify-content: space-between;
   gap: calc(8 * var(--mm));
   padding-bottom: calc(6 * var(--mm));
-  border-bottom: calc(0.7 * var(--mm)) solid var(--cover);
+  border-bottom: calc(0.7 * var(--mm)) solid var(--deep);
 }
 
 .head h2 {
@@ -56,7 +56,7 @@
   padding-top: calc(1.6 * var(--mm));
   font-size: calc(4.8 * var(--mm));
   font-weight: 550;
-  color: var(--cover);
+  color: var(--deep);
 }
 
 .contact {
@@ -82,7 +82,7 @@
   font-size: calc(3.9 * var(--mm));
   font-weight: 700;
   line-height: 1.32;
-  color: var(--cover);
+  color: var(--deep);
 }
 
 .block p {

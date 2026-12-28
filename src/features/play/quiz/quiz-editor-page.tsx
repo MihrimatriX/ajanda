@@ -325,9 +325,9 @@ function QuizEditor({ quiz }: { quiz: Quiz }) {
                 <Checkbox
                   label="Ayrıntılı puan"
                   checked={detailed}
-                  onChange={(event) => {
-                    setWantsDetail(event.target.checked);
-                    if (event.target.checked || isSimpleQuiz(quiz)) return;
+                  onChange={(checked) => {
+                    setWantsDetail(checked);
+                    if (checked || isSimpleQuiz(quiz)) return;
                     edit(simplify);
                     toast('Her şık tek sonuca 1 puan veriyor.', () =>
                       edit((now) => restorePoints(now, quiz)),

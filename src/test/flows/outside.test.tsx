@@ -153,11 +153,9 @@ describe('Dış servisler', () => {
     ]);
     const { user } = await openApp('/ayarlar');
     const section = await screen.findByRole('region', { name: 'Dış veri' });
-    const toggle = within(section).getByRole('checkbox', { name: 'Açık: Hava durumu' });
+    const toggle = within(section).getByRole('switch', { name: 'Hava durumu' });
     expect(toggle).toBeChecked();
-    expect(
-      within(section).getByRole('checkbox', { name: 'Açık: GitHub profili' }),
-    ).not.toBeChecked();
+    expect(within(section).getByRole('switch', { name: 'GitHub profili' })).not.toBeChecked();
     await user.click(toggle);
     await waitFor(async () =>
       expect((await db.remoteCache.toArray()).map(({ key }) => key)).toEqual(['jokes:dev']),
