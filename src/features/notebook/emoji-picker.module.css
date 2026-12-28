@@ -1,0 +1,33 @@
+/* Pencere arama sonucuna göre boy değiştirip zıplamasın: listenin yüksekliği sabittir. */
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s4);
+  height: min(24rem, 50dvh);
+  overflow-y: auto;
+  /* Kenardaki düğmelerin odak halkası kırpılmasın. */
+  padding: var(--s1);
+  margin: calc(var(--s1) * -1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+}
+
+.grid button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.grid button:hover {
+  background: var(--paper-sunk);
+}

@@ -2,9 +2,9 @@
  * Mola bölümünün örnekleri: oyun sonuçları, bir test ve bir hikâye. sample.ts bunları öbür
  * örneklerle birlikte yükler; kimlikler aynı `ornek-` ile başlar.
  */
-import type { DayKey } from '@/lib/dates';
+import { addDays, type DayKey } from '@/lib/dates';
 import type { Backup } from './backup';
-import type { Choice, Quiz, Scene, Story } from './schema';
+import type { Choice, Play, Quiz, Scene, Story } from './schema';
 
 const quizId = 'ornek-test-mola';
 const results = {
@@ -165,12 +165,50 @@ const story: Omit<Story, 'updatedAt'> = {
   ],
 };
 
+/** [oyun, kaç gün önce, sonuç, puan, ek bilgi]. Sıra, oynanma sırasıdır. */
+const played: readonly (readonly [Play['game'], number, Play['outcome'], number | null, string])[] =
+  [
+    ['typing', 24, null, 31, '%89 doğruluk'],
+    ['ticTacToe', 22, 'win', null, 'Orta'],
+    ['typing', 20, null, 34, '%91 doğruluk'],
+    ['chess', 18, 'loss', null, 'Orta'],
+    ['color', 17, null, 6, 'Orta'],
+    ['typing', 16, null, 33, '%94 doğruluk'],
+    ['ticTacToe', 13, 'draw', null, 'Zor'],
+    ['dino', 12, null, 184, 'Yavaş mod'],
+    ['typing', 11, null, 38, '%93 doğruluk'],
+    ['blackjack', 9, 'loss', null, '-10 fiş'],
+    ['blackjack', 9, 'win', null, '+15 fiş'],
+    ['typing', 7, null, 41, '%95 doğruluk'],
+    ['chess', 6, 'win', null, 'Kolay'],
+    ['dino', 5, null, 312, ''],
+    ['rockPaperScissors', 4, 'win', null, 'Tahminci, 3-1'],
+    ['color', 3, null, 8, 'Orta'],
+    ['typing', 2, null, 44, '%96 doğruluk'],
+    ['dino', 1, null, 267, ''],
+  ];
+
+const plays = (today: DayKey): Play[] =>
+  played.map(([game, ago, outcome, score, detail], i) => {
+    const day = addDays(today, -ago);
+    return {
+      id: `ornek-oyun-${i}`,
+      game,
+      day,
+      // Aynı gün oynananlar sırasını korusun diye her biri bir dakika sonradır.
+      playedAt: new Date(`${day}T12:30:00`).getTime() + i * 60_000,
+      outcome,
+      score,
+      detail,
+    };
+  });
+
 export function samplePlay(
   today: DayKey,
 ): Pick<Backup['tables'], 'plays' | 'quizzes' | 'stories' | 'storySaves'> {
   const updatedAt = new Date(`${today}T09:00:00`).getTime();
   return {
-    plays: [],
+    plays: plays(today),
     quizzes: [{ ...quiz, updatedAt }],
     stories: [{ ...story, updatedAt }],
     storySaves: [],

@@ -2,9 +2,10 @@
  * Dikey sütun grafik: Özet'teki dönemler ve Para'daki birikim hesabı. Grafik kütüphanesi yok;
  * iki basit grafik için HTML ve CSS yetiyor, renkler ve koyu tema tokens.css'ten geliyor.
  */
-import { useState, type CSSProperties, type PointerEvent } from 'react';
-import { clamp, sum } from '@/lib/numbers';
+import { useState } from 'react';
+import { sum } from '@/lib/numbers';
 import { niceScale } from './scale';
+import { Scrubber, Tooltip } from './scrubber';
 import styles from './charts.module.css';
 
 export interface Series {
@@ -20,10 +21,7 @@ export interface Datum {
   values: readonly number[];
 }
 
-/**
- * Sütun grafik: tek dizi, yığılı ya da yan yana. Üstünde görünmez bir `<input type="range">` durur;
- * fareyle gezmek, parmakla kaydırmak ve ok tuşları aynı ipucunu açar, ekran okuyucu değeri okur.
- */
+/** Sütun grafik: tek dizi, yığılı ya da yan yana. Değerler arasında `Scrubber` ile gezilir. */
 export function Columns({
   title,
   data,
@@ -49,14 +47,6 @@ export function Columns({
     datum
       ? `${datum.label}: ${series.map(({ name }, i) => `${series.length > 1 ? `${name} ` : ''}${format(datum.values[i] ?? 0)}`).join(', ')}`
       : '';
-
-  // Basılmadan gezinen fare, sürgünün değerini değiştirmez; hangi sütunda olduğu konumdan bulunur.
-  const onPointerMove = (event: PointerEvent<HTMLInputElement>) => {
-    const { left, width } = event.currentTarget.getBoundingClientRect();
-    setActive(
-      clamp(Math.floor(((event.clientX - left) / width) * data.length), 0, data.length - 1),
-    );
-  };
 
   return (
     <figure className={styles.figure}>
@@ -103,25 +93,15 @@ export function Columns({
               </div>
             ))}
           </div>
-          <input
-            type="range"
-            min={0}
-            max={Math.max(0, data.length - 1)}
-            value={active ?? data.length - 1}
-            aria-label={`${title}: değerler arasında gez`}
-            aria-valuetext={describe(data[active ?? data.length - 1])}
-            onChange={(event) => setActive(event.target.valueAsNumber)}
-            onPointerMove={onPointerMove}
-            onPointerLeave={() => setActive(null)}
-            onFocus={() => setActive(active ?? data.length - 1)}
-            onBlur={() => setActive(null)}
+          <Scrubber
+            title={title}
+            count={data.length}
+            active={active}
+            onActive={setActive}
+            describe={(index) => describe(data[index])}
           />
           {shown && active !== null && (
-            <div
-              aria-hidden="true"
-              className={styles.tooltip}
-              style={{ '--at': (active + 0.5) / data.length } as CSSProperties}
-            >
+            <Tooltip at={(active + 0.5) / data.length}>
               <strong>{shown.label}</strong>
               {series.map(({ name, color }, i) => (
                 <span key={name}>
@@ -130,7 +110,7 @@ export function Columns({
                   <b className="tabular">{format(shown.values[i] ?? 0)}</b>
                 </span>
               ))}
-            </div>
+            </Tooltip>
           )}
         </div>
         <div aria-hidden="true" className={styles.ticks}>

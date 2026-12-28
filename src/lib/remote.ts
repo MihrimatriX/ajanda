@@ -17,7 +17,8 @@ export class RemoteError extends Error {
   }
 }
 
-const messages: Record<RemoteReason, string> = {
+/** Hatanın ekranda okunacak cümlesi. */
+export const remoteMessages: Record<RemoteReason, string> = {
   offline: 'Servise ulaşılamadı. İnternet bağlantını denetle ya da biraz sonra yeniden dene.',
   timeout: 'Servis yanıt vermedi. Biraz sonra yeniden dene.',
   missing: 'Aranan bulunamadı.',
@@ -26,9 +27,9 @@ const messages: Record<RemoteReason, string> = {
   failed: 'Servis şu an çalışmıyor. Biraz sonra yeniden dene.',
 };
 
-/** Hatanın ekranda okunacak cümlesi. */
-export const remoteMessage = (error: unknown): string =>
-  messages[error instanceof RemoteError ? error.reason : 'failed'];
+/** Yakalanan hatanın nedeni; tanınmayan hata “servis çalışmıyor” sayılır. */
+export const remoteReason = (error: unknown): RemoteReason =>
+  error instanceof RemoteError ? error.reason : 'failed';
 
 function reasonOf(status: number): RemoteReason {
   if (status === 404) return 'missing';

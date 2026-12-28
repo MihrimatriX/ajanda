@@ -1,0 +1,18 @@
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 2.75rem;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.line svg {
+  flex: none;
+}
+
+.line:hover strong {
+  text-decoration: underline;
+}

@@ -1,12 +1,13 @@
 /**
- * `/kariyer/basvuru/:applicationId`: tek başvurunun alanları, ilan ile CV'nin karşılaştırması ve
- * mülakat destesine geçiş.
+ * `/kariyer/basvuru/:applicationId`: tek başvurunun alanları, ilan ile CV'nin karşılaştırması,
+ * mülakat destesine geçiş ve şirkete yazma penceresi.
  *
  * Metin alanları `defaultValue` ile denetimsizdir. Yazılan değer IndexedDB'den dolanıp geri gelir;
  * `value` olsaydı React alanı her tuşta bir an eski hâline döndürür, imleç sona atlardı. Başka
  * başvuruya geçince alanları tazeleyen, `key={application.id}`dir. Aşama ve günler ise
  * denetimlidir, çünkü aşama değişince başvuru günü kendiliğinden dolabilir.
  */
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useStoredDocument } from '@/db/db';
 import { stages, type Application } from '@/db/schema';
@@ -25,6 +26,7 @@ import {
   useApplication,
 } from './applications';
 import { KeywordMatch } from './keyword-match';
+import { MailDialog } from './mail-dialog';
 import styles from './application-page.module.css';
 
 /** Alana her şey yazılabilir; bağlantı yalnız http ya da https adreste gösterilir. */
@@ -35,7 +37,8 @@ function ApplicationView({ application }: { application: Application }) {
   const navigate = useNavigate();
   const today = useToday();
   const cv = useStoredDocument('cv');
-  const { id, company, role, stage, url, ad, notes, appliedOn, interviewOn } = application;
+  const [writing, setWriting] = useState(false);
+  const { id, company, role, stage, url, email, ad, notes, appliedOn, interviewOn } = application;
   const left = interviewOn ? diffDays(today, interviewOn) : null;
   const save = (change: Partial<Omit<Application, 'id'>>) => void updateApplication(id, change);
 
@@ -119,6 +122,17 @@ function ApplicationView({ application }: { application: Application }) {
               </Button>
             </div>
           </Section>
+          <Section title="Şirkete yaz">
+            <p className="muted">
+              Aşamaya uyan bir metin hazır gelir, düzeltip e-posta programında açarsın.
+              {email && ` Son yazdığın adres: ${email}`}
+            </p>
+            <div className="row">
+              <Button icon="mail" onClick={() => setWriting(true)}>
+                İletiyi hazırla
+              </Button>
+            </div>
+          </Section>
           <TextField
             label="İlanın adresi"
             type="url"
@@ -161,6 +175,9 @@ function ApplicationView({ application }: { application: Application }) {
           </Section>
         </div>
       </div>
+      {writing && (
+        <MailDialog application={application} cv={cv} onClose={() => setWriting(false)} />
+      )}
     </article>
   );
 }

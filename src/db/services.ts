@@ -7,17 +7,26 @@
  */
 import { useSuspendingLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import { remoteMessage } from '@/lib/remote';
+import { remoteReason, type RemoteReason } from '@/lib/remote';
 import { db, readDocument, updateDocument, useStoredDocument } from './db';
 import type { ServiceName } from './schema';
 
 /** Ayarlar'da gösterilen bilgi: servis neye yarar, ona ne gider. */
 export const serviceInfo: Record<
   ServiceName,
-  { label: string; provider: string; url: string; purpose: string; sends: string }
+  {
+    label: string;
+    /** Kapalıyken sayfada duran düğmenin adı. */
+    enable: string;
+    provider: string;
+    url: string;
+    purpose: string;
+    sends: string;
+  }
 > = {
   weather: {
     label: 'Hava durumu',
+    enable: 'Hava durumunu aç',
     provider: 'Open-Meteo',
     url: 'https://open-meteo.com/',
     purpose: 'Yaşam › Hava sayfası ve Bugün’deki kısa satır.',
@@ -25,6 +34,7 @@ export const serviceInfo: Record<
   },
   github: {
     label: 'GitHub profili',
+    enable: 'GitHub aramasını aç',
     provider: 'GitHub',
     url: 'https://github.com/',
     purpose: 'Kariyer › GitHub sayfası: profili bulma ve depoları CV’ye alma.',
@@ -32,19 +42,28 @@ export const serviceInfo: Record<
   },
   cats: {
     label: 'Kedi resmi',
+    enable: 'Kedi resmini aç',
     provider: 'Cats as a Service',
     url: 'https://cataas.com/',
-    purpose: 'Mola › Ara: molada bir kedi fotoğrafı.',
+    purpose: 'Mola › Kısa ara: rastgele bir kedi fotoğrafı.',
     sends: 'IP adresin.',
   },
   jokes: {
     label: 'Chuck Norris şakası',
+    enable: 'Şakaları aç',
     provider: 'chucknorris.io',
     url: 'https://api.chucknorris.io/',
-    purpose: 'Mola › Ara: İngilizce, rastgele bir şaka.',
+    purpose: 'Mola › Kısa ara: İngilizce, rastgele bir şaka.',
     sends: 'IP adresin.',
   },
 };
+
+export const serviceNames = [
+  'weather',
+  'github',
+  'cats',
+  'jokes',
+] as const satisfies readonly ServiceName[];
 
 export const useServices = () => useStoredDocument('services');
 
@@ -59,25 +78,25 @@ export interface Remote<T> {
   value: T | null;
   fetchedAt: number | null;
   loading: boolean;
-  /** Son denemenin hatası, ekranda okunacak hâliyle. */
-  error: string;
+  /** Son denemenin hatası; ekranda `remoteMessages` ile okunur. */
+  error: RemoteReason | null;
   refresh: () => Promise<void>;
 }
 
-/** Servise gider, yanıtı saklar. Hata fırlatmaz, ekranda okunacak metnini döner. */
+/** Servise gider, yanıtı saklar. Hata fırlatmaz, nedenini döner. */
 async function renew<T>(
   service: ServiceName,
   query: string,
   load: (query: string) => Promise<T>,
-): Promise<string> {
+): Promise<RemoteReason | null> {
   try {
     const value = await load(query);
     // İstek sürerken servis kapatıldıysa yanıt saklanmaz.
     if ((await readDocument('services'))[service])
       await db.remoteCache.put({ key: `${service}:${query}`, value, fetchedAt: Date.now() });
-    return '';
+    return null;
   } catch (error) {
-    return remoteMessage(error);
+    return remoteReason(error);
   }
 }
 
@@ -101,9 +120,11 @@ export function useRemote<T>(
     ['remote', key],
   );
   // Yükleme durumu hangi anahtara aitse onunla durur; başka yere geçince eski hata görünmez.
-  const [status, setStatus] = useState<{ key: string; loading: boolean; error: string } | null>(
-    null,
-  );
+  const [status, setStatus] = useState<{
+    key: string;
+    loading: boolean;
+    error: RemoteReason | null;
+  } | null>(null);
 
   const fetchedAt = cached?.fetchedAt ?? null;
   useEffect(() => {
@@ -121,10 +142,10 @@ export function useRemote<T>(
     value: (cached?.value ?? null) as T | null,
     fetchedAt,
     loading: current?.loading ?? (key !== null && fetchedAt === null),
-    error: current?.error ?? '',
+    error: current?.error ?? null,
     refresh: async () => {
       if (key === null || query === null) return;
-      setStatus({ key, loading: true, error: '' });
+      setStatus({ key, loading: true, error: null });
       const error = await renew(service, query, load);
       setStatus({ key, loading: false, error });
     },

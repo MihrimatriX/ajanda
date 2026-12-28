@@ -59,6 +59,37 @@ describe('Kariyer', () => {
     await waitFor(async () => expect(await stored()).toBeNull());
   });
 
+  it('şirkete yazılacak iletiyi hazırlar, e-posta programında açar, adresi saklar', async () => {
+    await updateDocument('cv', (cv) => ({ ...cv, name: 'Deniz Örnek' }));
+    await db.applications.add(application);
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    const { user } = await openApp('/kariyer/basvuru/b');
+    await user.click(await screen.findByRole('button', { name: 'İletiyi hazırla' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Şirkete yaz' }));
+    const body = dialog.getByLabelText<HTMLTextAreaElement>('İleti');
+    expect(body.value).toMatch(/Deniz Örnek$/);
+    await user.type(body, '{Control>}{End}{/Control} Ek satır');
+
+    // Adres yazılmadan da kopyalanır; yazılanlar yerinde kalır.
+    await user.click(dialog.getByRole('button', { name: 'Kopyala' }));
+    expect(await dialog.findByText('Konu ve ileti kopyalandı.')).toBeInTheDocument();
+    expect(await navigator.clipboard.readText()).toContain('Ek satır');
+
+    await user.click(dialog.getByRole('button', { name: 'E-posta programında aç' }));
+    expect(await dialog.findByText('Geçerli bir e-posta adresi yaz.')).toBeInTheDocument();
+    expect(open).not.toHaveBeenCalled();
+    expect(dialog.getByLabelText<HTMLTextAreaElement>('İleti').value).toContain('Ek satır');
+
+    await user.type(dialog.getByLabelText('Kime'), 'ik@ornek.example');
+    await user.click(dialog.getByRole('button', { name: 'E-posta programında aç' }));
+    await waitFor(() => expect(open).toHaveBeenCalledOnce());
+    expect(open.mock.lastCall?.[0]).toMatch(/^mailto:ik@ornek\.example\?subject=.+Ek%20sat%C4%B1r/);
+    await waitFor(async () =>
+      expect(await db.applications.get('b')).toMatchObject({ email: 'ik@ornek.example' }),
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('ilandaki kelimeleri CV’de arar', async () => {
     await updateDocument('cv', (cv) => ({ ...cv, name: 'Deniz', skills: 'React, TypeScript' }));
     await db.applications.add(application);

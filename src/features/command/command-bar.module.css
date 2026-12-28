@@ -54,7 +54,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.result[data-kind='password'] .title {
+.result:is([data-kind='password'], [data-kind='person']) .title {
   font-size: var(--text-l);
   user-select: all;
 }

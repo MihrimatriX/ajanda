@@ -22,6 +22,7 @@ import styles from './command-bar.module.css';
 const icons: Record<Result['kind'], IconName> = {
   value: 'copy',
   password: 'copy',
+  person: 'copy',
   info: 'help',
   go: 'right',
   task: 'add',
@@ -29,6 +30,7 @@ const icons: Record<Result['kind'], IconName> = {
 const hints: Record<Result['kind'], string> = {
   value: 'Kopyala',
   password: 'Kopyala',
+  person: 'Kopyala',
   info: '',
   go: 'Git',
   task: 'Ekle',
@@ -40,7 +42,7 @@ export function CommandBar({ onClose }: { onClose: () => void }) {
   const rates = useRates();
   const listId = useId();
   const [query, setQuery] = useState('');
-  // `query`den türediği hâlde state'te: çizimde hesaplansaydı parola her çizimde değişirdi.
+  // `query`den türediği hâlde state'te: çizimde hesaplansaydı rastgele üretilen her çizimde değişirdi.
   const [results, setResults] = useState<Result[]>([]);
   const [active, setActive] = useState(0);
   const [message, setMessage] = useState('');
@@ -64,6 +66,7 @@ export function CommandBar({ onClose }: { onClose: () => void }) {
     switch (result.kind) {
       case 'value':
       case 'password':
+      case 'person':
         setMessage(
           (await copyText(result.copy))
             ? 'Kopyalandı.'
@@ -96,7 +99,7 @@ export function CommandBar({ onClose }: { onClose: () => void }) {
   };
 
   const optionId = (index: number) => `${listId}-${index}`;
-  const hasPassword = results.some((result) => result.kind === 'password');
+  const random = results.some(({ kind }) => kind === 'password' || kind === 'person');
 
   return (
     <Dialog title="Hesapla ya da git" onClose={onClose} wide>
@@ -142,7 +145,7 @@ export function CommandBar({ onClose }: { onClose: () => void }) {
             </div>
           ))}
         </div>
-        {hasPassword && (
+        {random && (
           <Button size="s" icon="dice" onClick={() => typeFromButton(query)}>
             Başka üret
           </Button>

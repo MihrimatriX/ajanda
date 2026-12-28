@@ -58,7 +58,7 @@
  * Görünmez sürgü grafiğin tamamını kaplar. `pan-y`: dikey kaydırma sayfada kalır, yatay hareket
  * gezer.
  */
-.plot input {
+.scrubber {
   position: absolute;
   inset: 0;
   width: 100%;

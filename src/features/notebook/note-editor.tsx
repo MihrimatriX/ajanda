@@ -1,11 +1,12 @@
 /**
- * Açık notun düzenleyicisi: başlık, metin ya da çizim, iğne, silme, HTML kopyalama.
+ * Açık notun düzenleyicisi: başlık, metin ya da çizim, emoji, iğne, silme, HTML kopyalama.
  *
  * Alanlar bilerek `defaultValue` ile, yani React'e bağlı olmadan çalışır. Her tuş veritabanına
  * yazılır ve not canlı sorgudan geri gelir; `value` ile bağlansaydı gecikmeli dönen metin imleci
  * sona atardı. Bunun gereği olarak çağıran, not değişince `key` ile düzenleyiciyi yeniden kurar.
  */
-import { Activity, lazy, Suspense, useState } from 'react';
+import { Activity, lazy, Suspense, useRef, useState, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router';
 import type { Note } from '@/db/schema';
 import { copyText, downloadBlob, slug, svgToPng } from '@/lib/files';
@@ -19,6 +20,7 @@ import { toast } from '@/ui/toast';
 import { InkEditor } from '../ink/ink-editor';
 import { strokesToSvg, type Size } from '../ink/strokes';
 import { markdownToHtml } from './convert';
+import { EmojiPicker } from './emoji-picker';
 import { deleteNote, togglePin, updateNote } from './notes';
 import styles from './note-editor.module.css';
 
@@ -42,12 +44,21 @@ function Stats({ body }: { body: string }) {
   );
 }
 
-function TextNote({ note, mode }: { note: Note; mode: 'write' | 'read' }) {
+function TextNote({
+  note,
+  mode,
+  ref,
+}: {
+  note: Note;
+  mode: 'write' | 'read';
+  ref: RefObject<HTMLTextAreaElement | null>;
+}) {
   return (
     <>
       {/* Gizlenen yazı alanı sökülmez: Oku'dan dönünce imleç ve geri al geçmişi yerindedir. */}
       <Activity mode={mode === 'write' ? 'visible' : 'hidden'}>
         <textarea
+          ref={ref}
           aria-label="Not"
           className={styles.body}
           placeholder="Markdown yazabilirsin. #etiket yazarsan not onunla bulunur."
@@ -94,6 +105,20 @@ export function NoteEditor({ note }: { note: Note }) {
   const { search } = useLocation();
   const [mode, setMode] = useState<'write' | 'read'>('write');
   const [html, setHtml] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
+  const body = useRef<HTMLTextAreaElement>(null);
+
+  /** Emoji, imlecin olduğu yere girer; yazı seçiliyse onun yerine geçer. */
+  const insert = (char: string) => {
+    // Pencere hemen kapanır ve odağı düğmeye verir; yazı alanına ondan sonra geçilebilir.
+    flushSync(() => setPicking(false));
+    const field = body.current;
+    if (!field) return;
+    field.setRangeText(char, field.selectionStart, field.selectionEnd, 'end');
+    // `setRangeText` `onChange`i tetiklemez; kayıt burada elle yazılır.
+    void updateNote(note.id, { body: field.value });
+    field.focus();
+  };
 
   const copyHtml = async () => {
     // Çevirici inerken geçen sürede bazı tarayıcılar tıklamanın iznini düşürür; o zaman metin
@@ -123,6 +148,9 @@ export function NoteEditor({ note }: { note: Note }) {
           </>
         )}
         <span className={styles.end}>
+          {note.kind === 'text' && mode === 'write' && (
+            <IconButton icon="smile" label="Emoji ekle" onClick={() => setPicking(true)} />
+          )}
           <IconButton
             icon="pin"
             label={note.pinned ? 'İğneyi kaldır' : 'Başa iğnele'}
@@ -148,7 +176,12 @@ export function NoteEditor({ note }: { note: Note }) {
         defaultValue={note.title}
         onChange={(event) => void updateNote(note.id, { title: event.target.value })}
       />
-      {note.kind === 'text' ? <TextNote note={note} mode={mode} /> : <DrawingNote note={note} />}
+      {note.kind === 'text' ? (
+        <TextNote ref={body} note={note} mode={mode} />
+      ) : (
+        <DrawingNote note={note} />
+      )}
+      {picking && <EmojiPicker onPick={insert} onClose={() => setPicking(false)} />}
       {html !== null && (
         <Dialog title="Notun HTML hâli" onClose={() => setHtml(null)} wide>
           <TextArea
