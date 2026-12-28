@@ -1,0 +1,72 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+
+  --status: 3.5rem;
+}
+
+/* Tahta ekrana bir bakışta sığsın: genişliği ekranın yüksekliğini de gözetir. */
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  width: 100%;
+  max-width: max(17rem, min(38rem, 100dvh - 14rem));
+}
+
+/* İki satırlık yer hep ayrılır; yazı uzayınca tahta aşağı kaymaz. */
+.status {
+  display: flex;
+  align-items: end;
+  min-height: var(--status);
+}
+
+.status[data-over] {
+  font-size: var(--text-l);
+  font-weight: 650;
+}
+
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s4);
+}
+
+.promotions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+/* Taşlar tahtadaki renkleriyle, tahtanın açık karesi üstünde durur. */
+.promotions button {
+  --print: #17201d;
+  --light: #f4f6f5;
+
+  display: grid;
+  gap: var(--s1);
+  justify-items: center;
+  padding: var(--s2);
+  border: 1px solid var(--print);
+  border-radius: var(--radius);
+  background: var(--light);
+  color: var(--print);
+  font-weight: 600;
+}
+
+.promotions span {
+  text-transform: capitalize;
+}
+
+@media (min-width: 60rem) {
+  .page {
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+    gap: var(--s6);
+  }
+
+  .side {
+    padding-top: calc(var(--status) + var(--s3));
+  }
+}
