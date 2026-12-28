@@ -28,21 +28,23 @@
   background: var(--accent);
 }
 
-/* Çizgili dosya kartı: üstte kapak renginde tek çizgi, altında soluk satırlar. */
+/*
+ * Çizgili dosya kartı: üstte kapak renginde tek çizgi, altında soluk satırlar. Yazı satırların
+ * üstüne otursun diye üst boşluk, soru ile cevabın arası ve satır yüksekliği hep 2rem katıdır.
+ */
 .card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: var(--s5);
+  gap: 2rem;
   min-height: 17rem;
-  padding: var(--s5);
+  padding: calc(1.25rem + 2rem) var(--s5) var(--s5);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
     linear-gradient(var(--accent), var(--accent)) 0 1.25rem / 100% 2px no-repeat,
     repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--line) calc(2rem - 1px) 2rem) 0
-      1.25rem / 100% 100%;
-  padding-top: calc(1.25rem + var(--s3));
+      1.25rem / 100% 100% no-repeat;
 }
 
 .front {

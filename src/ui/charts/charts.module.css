@@ -94,9 +94,14 @@
   padding-inline: min(2px, 12%);
 }
 
-/* Ters yön: ilk dizi en altta durur, belgedeki sıra ise açıklamadakiyle aynı kalır. */
+/*
+ * Ters yön: ilk dizi en altta durur, belgedeki sıra ise açıklamadakiyle aynı kalır. Ana eksen
+ * burada dikey olduğundan ortalama `align-items` ile yapılır; `justify-content` tabana yaslar,
+ * yoksa üstteki `center` sütunu havada bırakır.
+ */
 .columns[data-layout='stacked'] > div {
   flex-direction: column-reverse;
+  justify-content: flex-start;
   align-items: center;
   gap: 2px;
 }

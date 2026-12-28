@@ -15,6 +15,12 @@
   list-style: revert;
 }
 
+/* Yapılacak listesinde kutunun kendisi işarettir; önüne bir de madde noktası konmaz. */
+.prose :global(.contains-task-list) {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
 .prose :is(h2, h3, h4) {
   margin-top: var(--s2);
 }

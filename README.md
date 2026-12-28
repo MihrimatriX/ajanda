@@ -5,6 +5,16 @@ odak süresi, defter, para, ezber kartları ve iş başvuruları.
 
 Hesap ve sunucu yoktur; her kayıt kullanılan tarayıcıda, o cihazda durur.
 
+| Bugün                                                                                                  | Özet                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/ekran-goruntuleri/bugun-bilgisayar.webp" width="430" alt="Bugün sayfası, bilgisayarda"> | <img src="docs/ekran-goruntuleri/ozet-bilgisayar-koyu.webp" width="430" alt="Özet sayfası, bilgisayarda, koyu tema"> |
+
+| Bugün                                                                                            | Para                                                                                                     | Kartlar                                                                                                 | Kariyer                                                                                                  |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| <img src="docs/ekran-goruntuleri/bugun-telefon.webp" width="200" alt="Bugün sayfası, telefonda"> | <img src="docs/ekran-goruntuleri/para-birikim-telefon.webp" width="200" alt="Birikim hesabı, telefonda"> | <img src="docs/ekran-goruntuleri/kartlar-cevap-telefon.webp" width="200" alt="Kart çalışma, telefonda"> | <img src="docs/ekran-goruntuleri/kariyer-kartvizit-telefon.webp" width="200" alt="Kartvizit, telefonda"> |
+
+Bütün bölümler: [docs/ekran-goruntuleri](docs/ekran-goruntuleri/README.md).
+
 ## Çalıştırma
 
 Node.js 22.12 ya da üstü gerekir (Windows'ta `winget install OpenJS.NodeJS.LTS`).
@@ -92,5 +102,6 @@ Adlar ve dosyalar İngilizce, ekrandaki yazılar, adresler ve açıklamalar Tür
 - **Sınandı:** Kurallar, her bölümün baştan sona kullanımı, 23 adresin boş ve dolu açılışı, erişilebilirlik
   kuralları (axe), klavyeyle sıralama, yedek alma ve yükleme. Kapak renginin yazı karşıtlığı hesapla denetlenir.
 - **Sınanmadı:** Gerçek tarayıcı ve gerçek telefon. Fareyle sürükleme, çizim, fotoğraf kırpma, yazdırma, ses,
-  PDF okuma ve koyu tema gözle doğrulanmadı.
+  PDF okuma denenmedi. Görünüm, koyu tema da içinde, yalnız [ekran görüntülerinde](docs/ekran-goruntuleri/README.md)
+  gözden geçirildi; onlar da tarayıcıdan alınmadı.
 - **Yayınlanmadı:** Uygulama hiçbir sunucuya kurulmadı.
