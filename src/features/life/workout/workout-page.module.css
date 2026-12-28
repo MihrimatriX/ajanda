@@ -1,0 +1,115 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--s4) var(--s7);
+}
+
+.head {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  margin-inline: calc(var(--s3) * -1);
+}
+
+/* Izgara değil: ızgarada yapışkan öğe kendi satırından çıkamaz, `.rest` hiç yapışmazdı. */
+.now {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
+}
+
+.now h2 {
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
+}
+
+/* Uzun hareket listesinde sayaç ekranın altına yapışır, kaydırınca kaybolmaz. */
+.rest {
+  position: sticky;
+  bottom: var(--nav-height, 0px);
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+
+/* Sayaçla aynı yükseklik: “Tamam”a basınca alttaki düğme yerinden oynamaz. */
+.idle {
+  display: flex;
+  align-items: center;
+  min-height: calc(6rem + 1px);
+}
+
+.buttons > * {
+  width: 100%;
+  min-height: 3.75rem;
+  font-size: var(--text-l);
+  white-space: normal;
+}
+
+.exercises button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.25rem;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 3.25rem;
+  padding: var(--s2) var(--s2) var(--s2) var(--s3);
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-inline-start: 3px solid transparent;
+  background: none;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.exercises button:hover {
+  background: var(--paper-sunk);
+}
+
+.exercises [aria-current] {
+  border-inline-start-color: var(--accent);
+  font-weight: 650;
+}
+
+.exercises svg {
+  color: var(--accent);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s6);
+}
+
+.facts :global(.numeral) {
+  font-size: 3.5rem;
+  color: var(--accent);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  padding-block: var(--s3);
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.result > ol:global(.tabular) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s5);
+}
+
+@media (max-width: 52rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

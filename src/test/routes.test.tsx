@@ -25,7 +25,36 @@ const paths = [
   '/kariyer/fotograf',
   '/kariyer/kartvizit',
   '/kariyer/imza',
+  '/kariyer/github',
+  '/yasam',
+  '/yasam/tarif/ornek-tarif-mercimek',
+  '/yasam/tarif/ornek-tarif-mercimek?duzenle=1',
+  '/yasam/tarif/ornek-tarif-mercimek?adim=1',
+  '/yasam/antrenman',
+  '/yasam/antrenman/ornek-antrenman-son',
+  '/yasam/antrenman?program=ornek-program-tum',
+  '/yasam/hava',
   '/ozet',
+  '/mola',
+  '/mola/xox',
+  '/mola/tas-kagit-makas',
+  '/mola/renk',
+  '/mola/yirmi-bir',
+  '/mola/satranc',
+  '/mola/kosu',
+  '/mola/yazma-hizi',
+  '/mola/davul',
+  '/mola/piyano',
+  '/mola/uyum',
+  '/mola/gorsel-saka',
+  '/mola/test',
+  '/mola/test/ornek-test-mola',
+  '/mola/test/ornek-test-mola/duzenle',
+  '/mola/hikaye',
+  '/mola/hikaye/ornek-hikaye-anahtar',
+  '/mola/hikaye/ornek-hikaye-anahtar/duzenle',
+  '/mola/macera',
+  '/mola/ara',
   '/ayarlar',
   '/yardim',
   '/boyle-bir-sayfa-yok',
@@ -61,6 +90,10 @@ describe.each([
       expect(screen.queryByRole('heading', { name: 'Bir şey ters gitti' })).not.toBeInTheDocument();
       expect(await accessibilityProblems()).toEqual([]);
       expect(error).not.toHaveBeenCalled();
+      // Alt sekmesi olan bölümlerde, ayrıntı sayfaları da içinde, hep tek sekme işaretlidir.
+      const tabs = screen.queryAllByRole('navigation', { name: /bölümleri$/ });
+      const open = tabs.map((nav) => nav.querySelectorAll('[aria-current="page"]').length);
+      expect(open).toEqual(tabs.map(() => 1));
     },
   );
 });

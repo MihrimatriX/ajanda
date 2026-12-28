@@ -1,0 +1,38 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s2) var(--s3);
+  max-width: 34rem;
+}
+
+.form > :first-child {
+  flex: 1 1 14rem;
+}
+
+.places {
+  max-width: 34rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.places button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s1);
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  align-content: center;
+  cursor: pointer;
+}
+
+.places button:hover {
+  background: var(--paper-sunk);
+}

@@ -1,0 +1,44 @@
+.intro {
+  max-width: 60ch;
+  margin-bottom: var(--s5);
+  color: var(--ink-soft);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+  gap: var(--s6) var(--s7);
+}
+
+.list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--s3);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.list a {
+  color: var(--ink);
+  font-size: var(--text-l);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* Satırın tamamı basılabilir, bağlantı yine tek kalır. */
+.list a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.list li:hover a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.list li > :last-child {
+  grid-column: 1 / -1;
+}

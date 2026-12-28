@@ -1,0 +1,88 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s2) var(--s3);
+  max-width: 34rem;
+}
+
+.search > :first-child {
+  flex: 1 1 14rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4) var(--s5);
+}
+
+.header img {
+  border-radius: var(--radius);
+  background: var(--paper-sunk);
+}
+
+.header > div {
+  flex: 1 1 16rem;
+  display: grid;
+  gap: var(--s1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.header h2 {
+  font-size: var(--text-xl);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
+  gap: var(--s6) var(--s7);
+  align-items: start;
+}
+
+.repos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+/* Onay kutusunun genişliği kadar içeri. */
+.repos li > p {
+  padding-inline-start: 1.75rem;
+}
+
+.about {
+  display: block;
+}
+
+/* Uzun listede düğme elin altında kalsın. */
+.add {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+@media (max-width: 52rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Alttaki sekme çubuğunun arkasında kalmasın. */
+  .add {
+    position: static;
+  }
+}

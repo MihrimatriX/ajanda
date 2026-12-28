@@ -15,8 +15,9 @@ Kayıtlar IndexedDB'dedir ([veri-modeli.md](veri-modeli.md)), görünümün kura
 | [src/app](../src/app)           | Kabuk, adres tablosu, hata ekranı, hızlı ekleme                            | `features`, `ui`, `lib` |
 
 - Bölüm başka bir bölümün işlevini doğrudan içe aktarabilir; Özet harcamaları, Bugün odak sürelerini
-  böyle alır. `ink` ise kendi sayfası olmayan ortak çizim bölümüdür: Defter ve Kariyer kullanır.
-- Yukarı doğru iki istisna vardır. Kartlar'ın üç sayfası `NotFound`ı
+  böyle alır. İki klasörün kendi sayfası yoktur, öbürleri kullanır: `ink` ortak çizim (Defter, Kariyer), `outside`
+  dış servisin izin kutusu ve kaynak satırıdır (Kariyer, Yaşam, Mola).
+- Yukarı doğru iki istisna vardır. Kartlar'ın üç, Mola'nın dört sayfası `NotFound`ı
   [error-view.tsx](../src/app/error-view.tsx)den, hesap çubuğu bölüm listesini
   [nav.ts](../src/app/nav.ts)den alır.
 - Katman kuralını bir araç denetlemez, uyum içe aktarmalara bakılarak korunur. Dosya döngüsünü oxlint
@@ -60,6 +61,59 @@ flowchart LR
 React Router'ın `loader` ve `action`ı kullanılmaz: kaynak tarayıcıda olduğu için yazmadan sonra yeniden
 yüklenecek bir şey yoktur. Context sağlayıcısı da yoktur; bildirim ve tercihler
 `useSyncExternalStore` ile okunan modüllerdir.
+
+## Dışarıdan veri
+
+Uygulamanın sunucusu yoktur ama dört küçük şey internetten gelebilir: hava durumu, GitHub profili, bir kedi fotoğrafı ve
+bir şaka. Dördü de kapalı başlar ve kullanıcı açmadan hiçbir istek yapılmaz.
+
+```mermaid
+flowchart LR
+  Sayfa[Sayfa] --> Izin{Servis açık mı?}
+  Izin -->|hayır| Kapi[ServiceGate: ne, nereye, aç düğmesi]
+  Izin -->|evet| Onbellek[(remoteCache)]
+  Onbellek -->|eldeki değer hemen| Sayfa
+  Onbellek -->|yok ya da eskidi| Istek[fetchJson]
+  Istek -->|Zod ile denetlenmiş yanıt| Onbellek
+  Istek -->|hata| Satir[SourceLine: nedeni ve Yenile]
+```
+
+| Parça                                                        | İşi                                                                                                                                                                                                         |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [remote.ts](../src/lib/remote.ts)                            | `fetchJson(adres, şema)`: 10 saniye sınır, çerezsiz ve yönlendiren adres vermeden istek, yanıtı şemayla denetleme. Hataları altı nedene ayırır: `offline`, `timeout`, `missing`, `limit`, `shape`, `failed` |
+| [services.ts](../src/db/services.ts)                         | Servislerin açıklaması, açma kapama, önbellek ve `useRemote`                                                                                                                                                |
+| [service-gate.tsx](../src/features/outside/service-gate.tsx) | Kapalıyken sayfanın yerinde duran kutu: ne gelir, kime ne gider, tek düğme                                                                                                                                  |
+| [source-line.tsx](../src/features/outside/source-line.tsx)   | Altta kaynak, alındığı saat, Yenile ve varsa hata                                                                                                                                                           |
+
+Kurallar:
+
+- **Eski değer boş ekrandan iyidir.** Önce eldeki yanıt çizilir, süresi geçtiyse arkadan yenilenir. Yenilenemezse saatiyle
+  birlikte ekranda kalır.
+- **Kapatmak silmektir.** Servis kapanınca saklanan yanıtları da gider. Önbellek yedeğe girmez.
+- **Anahtar yoktur.** Tarayıcıya giden kodda anahtar saklanamaz; anahtar isteyen servis sunucu ister ve
+  [yol haritasındadır](yol-haritalari/disaridan-veri.md).
+- **Yanıta güvenilmez.** Şemaya uymayan yanıt `shape` hatasıdır, ekrana yarım veri gelmez.
+
+Alternatif TanStack Query'dir: tekrar deneme, odaklanınca yenileme ve istek paylaşma hazır gelir. Dört istek için gerekmedi
+ve ikinci bir önbellek olurdu; burada önbellek de Dexie tablosu olduğu için çevrimdışı açılışta çalışır. Eksisi, tekrar
+denemenin elle yazılmış ve sade olmasıdır. Dış veri artarsa ya da sunucu gelirse karar yeniden açılır.
+
+**Yeni bir servis eklemek:**
+
+1. `servicesSchema`ya alanını `.default(false)` ile ekle ([schema.ts](../src/db/schema.ts)), `serviceNames`e adını yaz.
+2. `serviceInfo`yu doldur. Ayarlar ve izin kutusu metni buradan alır, `sends` satırı eksiksiz olmalıdır.
+3. Yükleyen işlevi bileşenin dışında yaz (`loadForecast` gibi) ve `useRemote(ad, sorgu, işlev, süre)` ile oku.
+4. Sayfayı `ServiceGate` ile sar, altına `SourceLine` koy. Servisin kaynak gösterme koşulunu oku.
+5. [outside.ts](../src/test/outside.ts)e sahte yanıtını ekle; testler ağa çıkmaz.
+
+## Ayrı iş parçacığı
+
+Satrancın araması bir saniyeyi geçebildiği için [Worker](../src/features/play/chess/worker.ts)'da çalışır. Her soru kendi
+Worker'ını açar ve yanıt gelince ya da sayfadan çıkılınca kapatır: iptal etmek kapatmaktır, "hangi yanıt hangi sorunun"
+derdi kalmaz. Worker açılamazsa arama sayfanın kendisinde, 300 milisaniye sınırla yapılır.
+
+Ses için dosya ve kütüphane yoktur; [audio.ts](../src/lib/audio.ts) tek bir `AudioContext` paylaşır ve onu ilk dokunuşta
+açar, çünkü tarayıcı dokunulmadan ses çıkartmaz.
 
 ## Adres tablosunun fabrika olması
 
@@ -117,7 +171,7 @@ return useActionState(async (previous: FormState, formData: FormData): Promise<F
 
 ## Kendiliğinden kaydeden düzenleyiciler
 
-Not, CV, başvuru, kartvizit, imza ve birikim ekranlarında "Kaydet" düğmesi yoktur, her değişiklik hemen
+Not, CV, başvuru, kartvizit, imza, birikim, tarif, antrenman, test ve hikâye ekranlarında "Kaydet" düğmesi yoktur, her değişiklik hemen
 yazılır. Metin alanları `defaultValue` ile denetimsizdir: değer IndexedDB'den gecikmeli döndüğü için
 `value` ile bağlansa imleç sona atlardı. Başka bir kayda geçince alanları `key={id}` tazeler. Bedeli
 iki tanedir: her tuş bir yazmadır, başka sekmede yapılan değişiklik açık alanın içine yansımaz.
@@ -131,7 +185,7 @@ yalnız sonuncusu geri alınır.
 
 ## Tercihler, tema ve kapak rengi
 
-[preferences.ts](../src/lib/preferences.ts) temayı ve kapağı `localStorage`da tutar. IndexedDB eşzamanlı
+[preferences.ts](../src/lib/preferences.ts) temayı, kapağı ve oyun sesini `localStorage`da tutar. IndexedDB eşzamanlı
 okunamadığı için orada dursaydı sayfa bir an yanlış renkte görünürdü. Anahtarın adı ve alanları
 `index.html`deki betikte bir kez daha yazılıdır, ikisi birlikte değişmelidir. Belgeye yalnız
 `data-theme` ve `--cover` yazılır; öbür renkleri `tokens.css` türetir. Kullanıcının seçtiği kapak,
@@ -151,19 +205,21 @@ okunamadığı için orada dursaydı sayfa bir an yanlış renkte görünürdü.
 Her sayfa kendi parçasıdır. [vite.config.ts](../vite.config.ts) kütüphaneleri iki sabit gruba ayırır;
 uygulama kodu değişince tarayıcı bunları yeniden indirmez:
 
-| Parça            | İçeriği                                    | Boyut (sıkıştırılmamış) | Ne zaman iner              |
-| ---------------- | ------------------------------------------ | ----------------------: | -------------------------- |
-| `react`          | react, react-dom, react-router, scheduler  |                  317 kB | Açılışta                   |
-| `veri`           | dexie, dexie-react-hooks, zod              |                  186 kB | Açılışta                   |
-| `index`          | Kabuk, adres tablosu                       |                   48 kB | Açılışta                   |
-| `sortable-lists` | dnd-kit ve sıralanabilir liste             |                  121 kB | Bugün ve Kariyer panosunda |
-| `pdf`            | pdf.js; ayrıca 1.272 kB'lık worker dosyası |                  444 kB | Deftere PDF alınınca       |
+| Parça            | İçeriği                                                        | Boyut (sıkıştırılmamış) | Ne zaman iner              |
+| ---------------- | -------------------------------------------------------------- | ----------------------: | -------------------------- |
+| `react`          | react, react-dom, react-router, scheduler                      |                  317 kB | Açılışta                   |
+| `veri`           | dexie, dexie-react-hooks, zod                                  |                  191 kB | Açılışta                   |
+| `index`          | Kabuk, adres tablosu                                           |                   58 kB | Açılışta                   |
+| `sortable-lists` | dnd-kit ve sıralanabilir liste                                 |                  121 kB | Bugün ve Kariyer panosunda |
+| `chess-page`     | Satranç; chess.js içinde. Arama ayrıca 6 kB'lık Worker dosyası |                   50 kB | Satranç açılınca           |
+| `pdf`            | pdf.js; ayrıca 1.272 kB'lık worker dosyası                     |                  444 kB | Deftere PDF alınınca       |
 
 pdf.js, Markdown okuma görünümü, Markdown'dan HTML'e çeviri ve örnek kayıtlar `import()` ile, yalnız
 istenince iner; bunları hiç kullanmayan biri kodlarını da indirmez.
 
 ## Bilinen sınırlar
 
+- Dış servislerin hiçbiri canlı denenmedi; testler sahte yanıtladır.
 - Service worker yoktur. Kayıtlar cihazda dursa da uygulama ağ olmadan açılmaz.
 - İlk açılışta sayfanın kodu inene kadar yalnız kapak rengindeki zemin görünür.
 - Yeni sürüm yayınlanınca açık kalmış sekme eski parçayı bulamayabilir; hata ekranı yenilemeyi önerir.
@@ -174,5 +230,6 @@ istenince iner; bunları hiç kullanmayan biri kodlarını da indirmez.
 1. `src/features/<bölüm>/` altında veri işlevlerini `.ts`, sayfayı `<ad>-page.tsx` olarak yaz. Sayfa
    adlandırılmış dışa açımdır ve [Page](../src/ui/page.tsx) ile başlar; belge başlığını o koyar.
 2. [routes.tsx](../src/app/routes.tsx) içindeki iç sınırın `children`ına bir `page(...)` satırı ekle.
-3. Sekmesi olacaksa [nav.ts](../src/app/nav.ts)ye yaz. Alt çubuk ilk dördü gösterir, sıra önemlidir.
+3. Sekmesi olacaksa [nav.ts](../src/app/nav.ts)ye yaz. Alt çubuk ilk dördü gösterir, sıra önemlidir. Mola'ya oyun
+   ekliyorsan yalnız [play-list.ts](../src/features/play/play-list.ts)e yaz.
 4. Yeni kayıt türü gerekiyorsa [veri-modeli.md](veri-modeli.md) içindeki yükseltme adımlarını izle.

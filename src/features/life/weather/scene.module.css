@@ -1,0 +1,247 @@
+/*
+ * Sahnenin renkleri temadan bağımsızdır: gündüz göğü koyu temada da mavidir. Bu yüzden renk kodları
+ * tokens.css'te değil burada, sahnenin kendi değişkenlerinde durur.
+ */
+.scene {
+  --sky: #a9d3ee;
+  --cloud: #fff;
+  --back: #8fb79a;
+  --front: #5f8f70;
+  --tree: #3d6a50;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--sky);
+}
+
+.scene[data-scene='cloudy'],
+.scene[data-scene='fog'] {
+  --sky: #c3ced5;
+  --cloud: #eef2f4;
+  --back: #94a99d;
+  --front: #6d8a7a;
+  --tree: #4d6759;
+}
+
+.scene[data-scene='rain'] {
+  --sky: #94a7b5;
+  --cloud: #dbe3e8;
+  --back: #75907f;
+  --front: #55725f;
+  --tree: #3c5647;
+}
+
+.scene[data-scene='snow'] {
+  --sky: #b9cbd9;
+  --cloud: #edf3f7;
+  --back: #dfe9ef;
+  --front: #f9fbfc;
+  --tree: #55776a;
+}
+
+.scene[data-scene='thunder'] {
+  --sky: #6d7a8a;
+  --cloud: #aab5c0;
+  --back: #56705f;
+  --front: #3f5748;
+  --tree: #2c4034;
+}
+
+.scene[data-night] {
+  --sky: #1c2c4c;
+  --cloud: #6f7f98;
+  --back: #28404a;
+  --front: #1a2f35;
+  --tree: #101f23;
+}
+
+.scene[data-night][data-scene='snow'] {
+  --back: #7c8ea6;
+  --front: #a3b2c5;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+/* Düğme değişken renkli çizimin üstünde durur; kâğıt zemini onu her sahnede okutur. */
+.toggle {
+  position: absolute;
+  inset: auto var(--s2) var(--s2) auto;
+  background: var(--paper);
+}
+
+.sun circle {
+  fill: #f9c74a;
+}
+
+.rays {
+  fill: none;
+  stroke: #f9c74a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform-origin: 234px 58px;
+  animation: turn 60s linear infinite;
+}
+
+.moon {
+  fill: #f4ecc8;
+}
+
+.stars {
+  fill: #f4ecc8;
+}
+
+.stars circle {
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+.stars circle[data-slow='true'] {
+  animation-duration: 8s;
+  animation-direction: alternate-reverse;
+}
+
+.clouds {
+  fill: var(--cloud);
+}
+
+.clouds > g {
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.clouds > g:last-child {
+  opacity: 0.88;
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+
+.back {
+  fill: var(--back);
+}
+
+.front {
+  fill: var(--front);
+}
+
+.trees {
+  fill: var(--tree);
+  stroke: var(--tree);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.rain {
+  fill: none;
+  stroke: #eaf2f7;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  animation: rain 0.9s linear infinite;
+}
+
+.rain [data-far] {
+  opacity: 0.5;
+}
+
+.snow {
+  fill: #fff;
+}
+
+.snow > g {
+  animation: snow 9s linear infinite;
+}
+
+.snow > [data-layer='far'] {
+  opacity: 0.75;
+  animation-duration: 15s;
+}
+
+.fog {
+  fill: none;
+  stroke: #eef2f4;
+  stroke-width: 11;
+  stroke-linecap: round;
+  opacity: 0.85;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+/* Yalnız şimşeğin kendisi görünüp kaybolur; bütün sahne parlayıp sönmez. */
+.bolt {
+  fill: #fbd84b;
+  animation: bolt 7s linear infinite;
+}
+
+.scene[data-still] * {
+  animation-play-state: paused;
+}
+
+/* base.css süreyi 1 ms'ye indirir; sonsuz canlandırma o zaman titrerdi, burada hiç başlamaz. */
+@media (prefers-reduced-motion: reduce) {
+  .scene * {
+    animation: none;
+  }
+
+  .toggle {
+    display: none;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-9px);
+  }
+
+  to {
+    transform: translateX(13px);
+  }
+}
+
+/* Desenin iki kopyası arasındaki fark: 24 birim sola, bir sahne boyu aşağı. */
+@keyframes rain {
+  to {
+    transform: translate(-24px, 180px);
+  }
+}
+
+@keyframes snow {
+  50% {
+    transform: translate(7px, 90px);
+  }
+
+  to {
+    transform: translate(0, 180px);
+  }
+}
+
+@keyframes bolt {
+  0%,
+  18% {
+    opacity: 1;
+  }
+
+  30%,
+  88% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

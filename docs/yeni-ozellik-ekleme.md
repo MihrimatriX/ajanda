@@ -7,7 +7,8 @@ bakılacak gerçek dosya yazılıdır; yeni özellik aynı kalıbı izler.
 
 - Tek cümleyle yaz: kim, ne zaman, neyi yapacak? "Beklediğim günlere kaç gün kaldığını sabah göreceğim."
 - Var olan bir bölüme sığıyor mu? Yeni sekme en son çaredir; telefondaki alt çubukta yalnız dört yer var.
-- Ağ, anahtar ya da izin istiyorsa önce [yol haritalarındaki](yol-haritalari/README.md) ortak işe bak.
+- Dışarıdan veri istiyorsa [dış veri katmanını](mimari.md#dışarıdan-veri) kullan; servis kapalı başlar. Anahtar ya da
+  sunucu istiyorsa önce [yol haritalarındaki](yol-haritalari/README.md) ortak işe bak.
 
 ## 1. Kayıt
 

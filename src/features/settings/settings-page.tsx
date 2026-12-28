@@ -1,11 +1,12 @@
 /**
- * `/ayarlar`: görünüm, yedek, tarayıcıdaki yer, örnek kayıtlar ve silme. Tema ve kapak rengi
+ * `/ayarlar`: görünüm, yedek, tarayıcıdaki yer, dış servisler, örnek kayıtlar ve silme. Tema ve kapak rengi
  * localStorage'da, kayıtlar IndexedDB'dedir; bu yüzden görünüm yedek dosyasına girmez, “Hepsini
  * sil” de ona dokunmaz.
  */
 import { useEffect, useRef, useState } from 'react';
 import { clearAll, createBackup, readBackup, restoreBackup, type Backup } from '@/db/backup';
 import { useContentState } from '@/db/sample-state';
+import { serviceInfo, serviceNames, setService, useServices } from '@/db/services';
 import { readableOn } from '@/lib/color';
 import { formatDay, toDayKey } from '@/lib/dates';
 import { downloadText } from '@/lib/files';
@@ -14,7 +15,7 @@ import { COVER_CONTRAST, covers, setPreferences, usePreferences } from '@/lib/pr
 import { useToday } from '@/lib/time';
 import { Button } from '@/ui/button';
 import { ConfirmDialog } from '@/ui/dialog';
-import { ColorField, Segmented } from '@/ui/field';
+import { Checkbox, ColorField, Segmented } from '@/ui/field';
 import { Icon } from '@/ui/icon';
 import { Page, Section } from '@/ui/page';
 import { toast } from '@/ui/toast';
@@ -189,6 +190,50 @@ function Storage() {
   );
 }
 
+/**
+ * Dış servislerin anahtarları. Hepsi kapalı gelir; açmadan önce neyin kime gideceği okunabilsin diye
+ * açıklama anahtarın yanındadır, ayrı bir sayfada değil.
+ */
+function OutsideData() {
+  const services = useServices();
+  return (
+    <Section title="Dış veri">
+      <p className="muted">
+        Bu dördü internetten bilgi alır ve kapalı gelir. Açtığın servis IP adresini görür;
+        kayıtların hiçbirine gitmez. Kapatınca ondan gelen bilgi de silinir.
+      </p>
+      <div>
+        {serviceNames.map((name) => {
+          const { label, provider, url, purpose, sends } = serviceInfo[name];
+          return (
+            <div key={name} className={styles.record}>
+              <p>
+                <strong>{label}</strong>
+                <br />
+                <span className="muted">
+                  {purpose} Giden: {sends} Kaynak:{' '}
+                  <a href={url} target="_blank" rel="noreferrer">
+                    {provider}
+                  </a>
+                </span>
+              </p>
+              <Checkbox
+                label={
+                  <>
+                    Açık<span className="sr-only">: {label}</span>
+                  </>
+                }
+                checked={services[name]}
+                onChange={(event) => void setService(name, event.target.checked)}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
 /** Örnek kayıtlar ve toplu silme. Silmeden önce yedek belleğe alınır; geri alma onu yükler. */
 function Records() {
   const state = useContentState();
@@ -249,6 +294,7 @@ export function SettingsPage() {
         <Appearance />
         <BackupSection />
         <Storage />
+        <OutsideData />
         <Records />
       </div>
     </Page>

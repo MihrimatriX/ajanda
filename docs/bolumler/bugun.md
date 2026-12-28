@@ -6,17 +6,18 @@ takvimi yaprağı, en altta defterden seçilmiş bir alıntı durur.
 
 ## Karşıladığı mini projeler
 
-|  No | Özgün ad                    | Buradaki karşılığı              |
-| --: | --------------------------- | ------------------------------- |
-|  16 | Countdown Timer             | Geri sayım (72 ile tek özellik) |
-|  22 | Expand Button               | Üst çubuktaki “Ekle” düğmesi    |
-|  40 | Random Quote Generator      | Defterden alıntı                |
-|  45 | Simple Todo List            | Görevler (60 ile tek özellik)   |
-|  51 | Daily Goals Tracker         | Günün hedefleri                 |
-|  52 | Habit Tracker               | Haftalık alışkanlık şeridi      |
-|  60 | To-Do List with Drag & Drop | Görevler                        |
-|  72 | Custom Countdown Timer      | Geri sayım                      |
-|  77 | Productivity Dashboard      | Sayfanın kendisi                |
+|  No | Özgün ad                    | Buradaki karşılığı                                           |
+| --: | --------------------------- | ------------------------------------------------------------ |
+|  16 | Countdown Timer             | Geri sayım (72 ile tek özellik)                              |
+|  22 | Expand Button               | Üst çubuktaki “Ekle” düğmesi                                 |
+|  40 | Random Quote Generator      | Defterden alıntı                                             |
+|  45 | Simple Todo List            | Görevler (60 ile tek özellik)                                |
+|  51 | Daily Goals Tracker         | Günün hedefleri                                              |
+|  47 | Weather App                 | Tek satır hava; sayfası Yaşam'da ([yasam.md](yasam.md#hava)) |
+|  52 | Habit Tracker               | Haftalık alışkanlık şeridi                                   |
+|  60 | To-Do List with Drag & Drop | Görevler                                                     |
+|  72 | Custom Countdown Timer      | Geri sayım                                                   |
+|  77 | Productivity Dashboard      | Sayfanın kendisi                                             |
 
 “Ekle” düğmesi her sayfada görünür ve [src/app/quick-add.tsx](../../src/app/quick-add.tsx) içindedir;
 buradaki görev ve geri sayım pencerelerini açar.
@@ -36,6 +37,7 @@ buradaki görev ve geri sayım pencerelerini açar.
 | [goals.tsx](../../src/features/today/goals.tsx)                   | Günün hedefleri ve hedef penceresi                          |
 | [countdown-items.ts](../../src/features/today/countdown-items.ts) | İki kaynağın ortak satır tipi, süzme ve sıralama            |
 | [countdowns.tsx](../../src/features/today/countdowns.tsx)         | Geri sayım listesi ve penceresi                             |
+| [weather-line.tsx](../../src/features/today/weather-line.tsx)     | Bugünün havası, tek satır                                   |
 | [quote.tsx](../../src/features/today/quote.tsx)                   | `#alıntı` etiketli notlardan biri                           |
 | [today.test.ts](../../src/features/today/today.test.ts)           | Gruplama, sıralama, adım, zincir ve geri sayım testleri     |
 
@@ -47,13 +49,14 @@ Her bölüm kendi canlı sorgusunu açar (`useSuspendingLiveQuery`), üst bileş
 gelir. İlk okuma bitene kadar sayfa `layout.tsx` içindeki Suspense sınırında bekler; sonra tablo
 değiştikçe yalnız o tabloyu okuyan bölüm yeniden çizilir.
 
-| Bölüm           | Okuduğu                                  | Yazan                                                                 |
-| --------------- | ---------------------------------------- | --------------------------------------------------------------------- |
-| Görevler        | `tasks`, süre için `focusSessions`       | `addTask`, `updateTask`, `setTaskDone`, `saveTaskLists`, `deleteTask` |
-| Alışkanlıklar   | `habits`, `habitLogs`                    | `toggleHabit`, `deleteHabit`; ekleme ve düzenleme pencerede           |
-| Günün hedefleri | `goals`, bugünün `goalLogs` satırları    | `addToGoal`, `deleteGoal` ; ekleme ve düzenleme pencerede             |
-| Geri sayım      | `countdowns`, `applications.interviewOn` | Penceresi                                                             |
-| Alıntı          | `notes`, `tags` dizini üzerinden         | Yazmaz                                                                |
+| Bölüm           | Okuduğu                                   | Yazan                                                                 |
+| --------------- | ----------------------------------------- | --------------------------------------------------------------------- |
+| Görevler        | `tasks`, süre için `focusSessions`        | `addTask`, `updateTask`, `setTaskDone`, `saveTaskLists`, `deleteTask` |
+| Alışkanlıklar   | `habits`, `habitLogs`                     | `toggleHabit`, `deleteHabit`; ekleme ve düzenleme pencerede           |
+| Günün hedefleri | `goals`, bugünün `goalLogs` satırları     | `addToGoal`, `deleteGoal` ; ekleme ve düzenleme pencerede             |
+| Geri sayım      | `countdowns`, `applications.interviewOn`  | Penceresi                                                             |
+| Hava satırı     | `services`, `weatherPlace`, `remoteCache` | Yazmaz; servis kapalıysa ya da yer seçilmediyse çizilmez              |
+| Alıntı          | `notes`, `tags` dizini üzerinden          | Yazmaz                                                                |
 
 Bugünün tarihi `useToday()` ile gelir ve gece yarısı kendiliğinden değişir. Görevlerin gruplanması,
 hedeflerin sıfırlanması ve geri sayımın azalması buna bağlıdır; hiçbiri için zamanlanmış bir iş yoktur.

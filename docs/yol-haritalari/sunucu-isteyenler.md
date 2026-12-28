@@ -1,6 +1,6 @@
 # Sunucu isteyenler
 
-Bu 8 projede bilgi birden çok kişi arasında dolaşır ya da kullanıcı yokken de çalışmak gerekir. Ajanda
+Bu 7 projede bilgi birden çok kişi arasında dolaşır ya da kullanıcı yokken de çalışmak gerekir. Ajanda
 durağan dosyalardan oluştuğu için ikisini de yapamaz.
 
 ## Ortak ilk iş: ince sunucu
@@ -23,22 +23,6 @@ Bir kez kurulur; dış veri anahtarları, yapay zekâ ve aşağıdaki projeler a
 
 **Önerim:** Yalnız anahtar saklamak için Hono; hesap ve paylaşım gerekiyorsa Supabase; sürekli çalışan
 arka plan işi olacaksa ASP.NET Core.
-
-### 3 Basic Contact Form
-
-Dışarıda, çünkü mesajı iletecek bir sunucu ister.
-
-- **Gereken:** Bir uç ve e-posta gönderen servis.
-- **Nereye girer:** Ajanda tek kişiliktir, iletişim formunun alıcısı yoktur. Kişisel sitede işe yarar;
-  buradaki `useFormAction` ve Zod düzeni oraya aynen taşınabilir.
-- **Adımlar:**
-  1. Ad, e-posta, mesaj; hata mesajları alanın altında, ilk hataya odak.
-  2. Aynı Zod şeması sunucuda ikinci kez çalışır; istemci denetimine güvenilmez.
-  3. Spam için gizli alan ve gönderim süresi denetimi, yetmezse Turnstile.
-  4. Başarıda form temizlenir, hatada yazılanlar kalır.
-- **Seçim:** Hazır form servisi en hızlısıdır ama mesajlar üçüncü bir yerde durur. `mailto:` sunucusuzdur
-  ama kullanıcının e-posta programına bağlıdır.
-- **Boy:** küçük (ince sunucu hazırsa). **Bitti:** ağ koptuğunda yazılan mesaj kaybolmuyor.
 
 ### 8 Blog Application
 

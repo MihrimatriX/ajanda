@@ -27,10 +27,14 @@ const everySecond = every(250);
 const everyMinute = every(10_000);
 
 const secondNow = () => Math.floor(Date.now() / 1000);
+const quarterHour = () => Math.floor(Date.now() / 900_000) * 900_000;
 const today = () => toDayKey(new Date());
 
 /** Geçerli an, saniye duyarlığında (epoch saniyesi). */
 export const useSecond = (): number => useSyncExternalStore(everySecond, secondNow);
+
+/** Geçerli an, çeyrek saate yuvarlanmış (epoch ms). Saati buçuklu ülkelerde de saat başını tutar. */
+export const useQuarterHour = (): number => useSyncExternalStore(everyMinute, quarterHour);
 
 /** Bugünün anahtarı; gece yarısı kendiliğinden değişir. */
 export const useToday = (): DayKey => useSyncExternalStore(everyMinute, today);

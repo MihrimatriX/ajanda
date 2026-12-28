@@ -1,0 +1,98 @@
+/* Testi çözme: kapak, soru ve sonuç. */
+.cover,
+.question,
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  align-content: start;
+  max-width: 42rem;
+  overflow-wrap: anywhere;
+}
+
+.cover p,
+.result > p {
+  max-width: 60ch;
+  font-size: var(--text-l);
+  white-space: pre-line;
+}
+
+.progress {
+  color: var(--accent);
+  font-size: 2.25rem;
+}
+
+.question legend {
+  padding: 0 0 var(--s4);
+}
+
+.question h2,
+.result h2 {
+  font-size: var(--text-xl);
+}
+
+/* Odak başlığa yalnız ekran okuyucu için, kodla gelir. */
+.question h2:focus,
+.result h2:focus {
+  outline: none;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+  min-height: 3.25rem;
+  padding: var(--s2) var(--s3);
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.option:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.option:hover {
+  background: var(--paper-sunk);
+}
+
+.option:has(:checked) {
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.option input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.option input:focus-visible {
+  outline: none;
+}
+
+.missing {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.result h2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-stretch: 78%;
+  color: var(--accent);
+}
+
+.result h2 > span {
+  font-size: var(--text-m);
+  font-stretch: 100%;
+  font-weight: 400;
+}

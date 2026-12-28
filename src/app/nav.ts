@@ -19,7 +19,9 @@ export const sections: readonly NavItem[] = [
   { to: '/para', label: 'Para', icon: 'money' },
   { to: '/kartlar', label: 'Kartlar', icon: 'cards' },
   { to: '/kariyer', label: 'Kariyer', icon: 'career' },
+  { to: '/yasam', label: 'Yaşam', icon: 'life' },
   { to: '/ozet', label: 'Özet', icon: 'summary' },
+  { to: '/mola', label: 'Mola', icon: 'game' },
 ];
 
 /** Sekmelerde bir boşlukla ayrılan, günlük iş olmayan sayfalar. */

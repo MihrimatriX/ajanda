@@ -89,7 +89,110 @@ export const createRoutes = (): RouteObject[] => [
                 'imza',
                 async () => (await import('@/features/career/signature-page')).SignaturePage,
               ),
+              page(
+                'github',
+                async () => (await import('@/features/career/github-page')).GithubPage,
+              ),
             ],
+          ),
+          page('yasam', async () => (await import('@/features/life/life-layout')).LifeLayout, [
+            page(
+              undefined,
+              async () => (await import('@/features/life/recipes/recipes-page')).RecipesPage,
+            ),
+            page(
+              'tarif/:recipeId',
+              async () => (await import('@/features/life/recipes/recipe-page')).RecipePage,
+            ),
+            page(
+              'antrenman',
+              async () => (await import('@/features/life/workout/workouts-page')).WorkoutsPage,
+            ),
+            page(
+              'antrenman/:workoutId',
+              async () => (await import('@/features/life/workout/workout-page')).WorkoutPage,
+            ),
+            page(
+              'hava',
+              async () => (await import('@/features/life/weather/weather-page')).WeatherPage,
+            ),
+          ]),
+          page('mola', async () => (await import('@/features/play/play-page')).PlayPage),
+          page(
+            'mola/xox',
+            async () =>
+              (await import('@/features/play/tic-tac-toe/tic-tac-toe-page')).TicTacToePage,
+          ),
+          page(
+            'mola/tas-kagit-makas',
+            async () =>
+              (await import('@/features/play/rock-paper-scissors/rock-paper-scissors-page'))
+                .RockPaperScissorsPage,
+          ),
+          page(
+            'mola/renk',
+            async () => (await import('@/features/play/color/color-page')).ColorPage,
+          ),
+          page(
+            'mola/yirmi-bir',
+            async () => (await import('@/features/play/blackjack/blackjack-page')).BlackjackPage,
+          ),
+          page(
+            'mola/satranc',
+            async () => (await import('@/features/play/chess/chess-page')).ChessPage,
+          ),
+          page('mola/kosu', async () => (await import('@/features/play/dino/dino-page')).DinoPage),
+          page(
+            'mola/yazma-hizi',
+            async () => (await import('@/features/play/typing/typing-page')).TypingPage,
+          ),
+          page(
+            'mola/davul',
+            async () => (await import('@/features/play/drums/drums-page')).DrumsPage,
+          ),
+          page(
+            'mola/piyano',
+            async () => (await import('@/features/play/piano/piano-page')).PianoPage,
+          ),
+          page(
+            'mola/uyum',
+            async () => (await import('@/features/play/match/match-page')).MatchPage,
+          ),
+          page(
+            'mola/gorsel-saka',
+            async () => (await import('@/features/play/meme/meme-page')).MemePage,
+          ),
+          page(
+            'mola/test',
+            async () => (await import('@/features/play/quiz/quizzes-page')).QuizzesPage,
+          ),
+          page(
+            'mola/test/:quizId',
+            async () => (await import('@/features/play/quiz/quiz-page')).PersonalityQuizPage,
+          ),
+          page(
+            'mola/test/:quizId/duzenle',
+            async () => (await import('@/features/play/quiz/quiz-editor-page')).QuizEditorPage,
+          ),
+          page(
+            'mola/hikaye',
+            async () => (await import('@/features/play/story/stories-page')).StoriesPage,
+          ),
+          page(
+            'mola/hikaye/:storyId',
+            async () => (await import('@/features/play/story/story-page')).StoryPage,
+          ),
+          page(
+            'mola/hikaye/:storyId/duzenle',
+            async () => (await import('@/features/play/story/story-editor-page')).StoryEditorPage,
+          ),
+          page(
+            'mola/macera',
+            async () => (await import('@/features/play/story/adventure-page')).AdventurePage,
+          ),
+          page(
+            'mola/ara',
+            async () => (await import('@/features/play/break/break-page')).BreakPage,
           ),
           page('ozet', async () => (await import('@/features/summary/summary-page')).SummaryPage),
           page(

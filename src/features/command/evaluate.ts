@@ -12,6 +12,7 @@ import { ageOn, formatDay, parseTurkishDate, type DayKey } from '@/lib/dates';
 import { clamp, formatNumber, parseNumber } from '@/lib/numbers';
 import { fold, matches } from '@/lib/text';
 import { convert } from '../money/rates';
+import { playGroups } from '../play/play-list';
 import { calculate } from './calculate';
 import {
   makePassphrase,
@@ -21,11 +22,13 @@ import {
   strength,
   type Password,
 } from './password';
+import { makePeople, MAX_PEOPLE, peopleText } from './person';
 
 /** `kind`, satır seçilince ne olacağını belirler; karşılığı command-bar.tsx içindeki `run`. */
 export type Result =
   | { kind: 'value'; title: string; detail: string; copy: string }
   | { kind: 'password'; title: string; detail: string; copy: string }
+  | { kind: 'person'; title: string; detail: string; copy: string }
   | { kind: 'info'; title: string; detail: string }
   | { kind: 'go'; title: string; detail: string; to: string }
   | { kind: 'task'; title: string; detail: string; text: string };
@@ -45,6 +48,11 @@ const pages = [
   { to: '/kariyer/fotograf', label: 'Fotoğraf' },
   { to: '/kariyer/kartvizit', label: 'Kartvizit ve karekod' },
   { to: '/kariyer/imza', label: 'İmza' },
+  { to: '/kariyer/github', label: 'GitHub profili' },
+  { to: '/yasam', label: 'Tarifler' },
+  { to: '/yasam/antrenman', label: 'Antrenman' },
+  { to: '/yasam/hava', label: 'Hava durumu' },
+  ...playGroups.flatMap(({ items }) => items),
   ...utilities,
 ];
 
@@ -150,6 +158,25 @@ function password(query: string): Result | null {
   return null;
 }
 
+/** “kişi” tek, “kişi 5” beş uydurma kişi verir. */
+function person(query: string, { today }: Context): Result | null {
+  const match = /^kisi(?:\s+(\d+))?$/.exec(query);
+  if (!match) return null;
+  const people = makePeople(clamp(Number(match[1] ?? 1), 1, MAX_PEOPLE), today);
+  const [first] = people;
+  if (!first) return null;
+  return {
+    kind: 'person',
+    title:
+      people.length === 1 ? first.name : `${people.length} uydurma kişi: ${first.name} ve ötekiler`,
+    detail:
+      people.length === 1
+        ? `${first.age} yaşında, ${first.city}, ${first.email}. Uydurmadır, kimseyi göstermez.`
+        : 'Tabloya yapıştırılabilir: ad, e-posta, doğum günü, şehir.',
+    copy: peopleText(people),
+  };
+}
+
 /** Tarayıcının bildiği ISO kodları; liste elle tutulmaz. “3 gün” para birimi sanılmasın diye var. */
 const currencyCodes = new Set(Intl.supportedValuesOf('currency'));
 
@@ -191,8 +218,8 @@ function calculation(text: string): Result | null {
 }
 
 /**
- * Yazılanı sırayla her komuta sorar. Parola rastgele üretildiği için bu işlev çizim sırasında
- * değil, yazma olayında çağrılır.
+ * Yazılanı sırayla her komuta sorar. Parola ve kişi rastgele üretildiği için bu işlev çizim
+ * sırasında değil, yazma olayında çağrılır.
  */
 export function evaluate(input: string, context: Context): Result[] {
   const text = input.trim();
@@ -210,6 +237,7 @@ export function evaluate(input: string, context: Context): Result[] {
     bodyMassIndex(query) ??
     temperature(query) ??
     password(query) ??
+    person(query, context) ??
     currency(query, context) ??
     calculation(text);
   const go = pages
@@ -227,5 +255,6 @@ export const examples = [
   { text: '100 usd try', about: 'Kendi girdiğin kurla' },
   { text: 'parola 20', about: 'Rastgele parola' },
   { text: 'parola kelime 6', about: 'Akılda kalan parola' },
+  { text: 'kişi 5', about: 'Form denemek için uydurma kişiler' },
   { text: 'görev: ', about: 'Bugüne görev ekle' },
 ] as const;

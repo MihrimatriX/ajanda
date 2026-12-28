@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
 import type { Note } from '@/db/schema';
 import { joinPdfItems, markdownToHtml } from './convert';
+import { emojiGroups, searchEmoji } from './emoji';
 import { countTags, createNote, filterNotes, togglePin, updateNote } from './notes';
 
 const note = (id: string, change: Partial<Note> = {}): Note => ({
@@ -70,5 +71,24 @@ describe('dönüştürücüler', () => {
         { str: 'Yeni paragraf', hasEOL: false },
       ]),
     ).toBe('Uzun bir kelime ve devamı\n\nYeni paragraf');
+  });
+});
+
+describe('emoji listesi', () => {
+  const all = emojiGroups.flatMap(({ items }) => items);
+
+  it('her emoji bir kez geçer, adı vardır, gruplar boş değildir', () => {
+    expect(new Set(all.map(({ char }) => char)).size).toBe(all.length);
+    expect(new Set(all.map(({ name }) => name)).size).toBe(all.length);
+    expect(emojiGroups.every(({ items }) => items.length > 0)).toBe(true);
+  });
+
+  it('Türkçe kelimeyle arar; işaretsiz ve büyük yazım da bulur', () => {
+    const found = (query: string) =>
+      searchEmoji(query).flatMap(({ items }) => items.map(({ char }) => char));
+    expect(found('kahve')).toContain('☕');
+    expect(found('KOPEK')).toContain('🐕');
+    expect(found('  ')).toHaveLength(all.length);
+    expect(found('böyle bir emoji yok')).toEqual([]);
   });
 });

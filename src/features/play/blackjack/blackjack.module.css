@@ -1,0 +1,168 @@
+/*
+ * Kâğıdın üstünde açılan kartlar; yeşil çuha yok. Kartın yüzü iki temada da beyazdır: oyun kartı
+ * basılı bir nesnedir, koyu temada koyulaşsa kırmızı ve siyah işaretler birbirinden ayrılmazdı.
+ */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--s6) var(--s7);
+  max-width: 60rem;
+}
+
+.game,
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s5);
+}
+
+/* İki satırlık söz de sığar; kartlar yukarı aşağı oynamaz. */
+.state {
+  display: grid;
+  align-items: end;
+  min-height: 2.4em;
+  font-size: var(--text-xl);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.hand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+}
+
+.hand[data-active='true'] {
+  border-top: 3px solid var(--ink);
+  padding-top: calc(var(--s2) - 2px);
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s1) var(--s2);
+  font-weight: 600;
+}
+
+.total > :nth-child(2) {
+  font-size: 2rem;
+}
+
+.mine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+.mine[data-split='true'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Yer yetmeyince öğe daralır, kart taşar: kartlar elde tutulur gibi üst üste biner. */
+.cards {
+  --card: clamp(4.25rem, 19vw, 6rem);
+
+  display: flex;
+  min-height: calc(var(--card) * 1.4);
+}
+
+.cards li {
+  flex: 0 1 calc(var(--card) + var(--s2));
+  min-width: 0;
+}
+
+.cards li:last-child {
+  flex: 0 0 var(--card);
+}
+
+.card,
+.back {
+  width: var(--card);
+  height: auto;
+  animation: put 180ms var(--ease) both;
+}
+
+.card {
+  fill: #17201d;
+}
+
+.card[data-red='true'] {
+  fill: #b3202c;
+}
+
+.card rect {
+  fill: #fff;
+  stroke: #7d8984;
+  stroke-width: 1.5;
+}
+
+.card text {
+  font-size: 38px;
+}
+
+.hat {
+  fill: none;
+  stroke: #17201d;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card[data-red='true'] .hat {
+  stroke: #b3202c;
+}
+
+/* Kart sırtı ajandanın kapağıdır; o da temaya göre değişmez. */
+.back rect {
+  fill: var(--cover);
+  stroke: #7d8984;
+  stroke-width: 1.5;
+}
+
+.back path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
+@keyframes put {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+/* Kasa oynarken boş kalır ama yerini tutar. */
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s3);
+  min-height: calc(var(--control) * 2 + var(--s6));
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s6);
+}
+
+.chips > div {
+  display: grid;
+  gap: var(--s1);
+}
+
+.chips dd {
+  font-size: 3.5rem;
+}
+
+@media (max-width: 52rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -14,6 +14,8 @@ import { addDays, formatDay, monthOf, weekdayIndex, type DayKey } from '@/lib/da
 import type { Backup } from './backup';
 import { db, emptyDocuments } from './db';
 import { SAMPLE_PREFIX } from './sample-state';
+import { sampleLife } from './sample-life';
+import { samplePlay } from './sample-play';
 import type { Application, Bill, Cv, DocumentKey, Documents, Entry, Note } from './schema';
 
 const id = (...parts: (string | number)[]) => SAMPLE_PREFIX + parts.join('-');
@@ -156,6 +158,7 @@ function applicationsFor(today: DayKey): Application[] {
     id: id('basvuru', order),
     order,
     url: '',
+    email: '',
     ad: '',
     notes: '',
     appliedOn: null,
@@ -516,6 +519,8 @@ function build(today: DayKey): Backup {
             }),
           ),
         ),
+      ...sampleLife(today),
+      ...samplePlay(today),
     },
     documents: sampleDocuments,
   };
@@ -577,6 +582,12 @@ export async function clearSample(): Promise<() => Promise<void>> {
       db.decks,
       db.applications,
       db.focusSessions,
+      db.recipes,
+      db.programs,
+      db.workouts,
+      db.plays,
+      db.quizzes,
+      db.stories,
     ];
     await Promise.all(
       owned.map((table) => remove(table, table.where('id').startsWith(SAMPLE_PREFIX))),
@@ -598,6 +609,10 @@ export async function clearSample(): Promise<() => Promise<void>> {
       remove(
         db.habitLogs,
         db.habitLogs.filter((log) => isSample(log.id) || isSample(log.habitId)),
+      ),
+      remove(
+        db.storySaves,
+        db.storySaves.filter((save) => isSample(save.storyId)),
       ),
       remove(
         db.budgets,

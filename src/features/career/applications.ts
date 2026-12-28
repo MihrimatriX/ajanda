@@ -89,6 +89,7 @@ export async function addApplication(
       ...data,
       stage: 'wish',
       order,
+      email: '',
       ad: '',
       notes: '',
       appliedOn: null,

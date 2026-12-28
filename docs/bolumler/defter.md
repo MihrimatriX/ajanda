@@ -12,6 +12,7 @@ değişiklik anında cihaza yazılır. Notun içine yazılan `#etiket`, notu o e
 | 48  | Word Counter App           | Birleşti | Notun altında kelime ve okuma süresi |
 | 67  | Markdown to HTML Converter | Birleşti | "HTML kopyala"                       |
 | 68  | PDF to Text Extractor      | Birleşti | "PDF'ten not"                        |
+| 86  | Emoji Keyboard Extension   | Birleşti | Notun içinde emoji seçici            |
 | 89  | Virtual Whiteboard         | Birleşti | Çizim notu                           |
 
 Deftere dayanan ama başka yerde duran üç madde daha vardır: Bugün'deki alıntı (40, Random Quote
@@ -21,20 +22,21 @@ bileşenini kullanır.
 
 ## Dosyalar
 
-| Dosya                                                              | İşi                                                                 |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| [notes.ts](../../src/features/notebook/notes.ts)                   | Veri katmanı: okuma, süzme, etiket sayımı, ekleme, yazma, silme     |
-| [notebook-page.tsx](../../src/features/notebook/notebook-page.tsx) | Sayfa: liste, arama, etiketler, PDF seçme düğmesi                   |
-| [note-editor.tsx](../../src/features/notebook/note-editor.tsx)     | Açık not: başlık, yazı ya da çizim, okuma, iğne, silme              |
-| [markdown.tsx](../../src/features/notebook/markdown.tsx)           | Okuma görünümü, ayrı parça olarak iner                              |
-| [convert.ts](../../src/features/notebook/convert.ts)               | Markdown'dan HTML metni, PDF'ten düz metin                          |
-| [ink-editor.tsx](../../src/features/ink/ink-editor.tsx)            | Çizim alanı: kalem, silgi, renk, geri al                            |
-| [strokes.ts](../../src/features/ink/strokes.ts)                    | Çizginin geometrisi: yol, silgi isabeti, saran kutu, SVG metni      |
-| [ink.tsx](../../src/features/ink/ink.tsx)                          | Çizimin yalnız gösterimi: listedeki küçük resim, CV'deki imza       |
-| [palette.ts](../../src/features/ink/palette.ts)                    | Dört mürekkep rengi                                                 |
-| [notebook.test.ts](../../src/features/notebook/notebook.test.ts)   | Süzme, etiket ve dönüştürücü testleri                               |
-| [strokes.test.ts](../../src/features/ink/strokes.test.ts)          | Geometri testleri                                                   |
-| [notebook.test.tsx](../../src/test/flows/notebook.test.tsx)        | Ekrandan yazma, okuma, HTML kopyalama, PDF'ten not, silip geri alma |
+| Dosya                                                                                                              | İşi                                                                 |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| [notes.ts](../../src/features/notebook/notes.ts)                                                                   | Veri katmanı: okuma, süzme, etiket sayımı, ekleme, yazma, silme     |
+| [notebook-page.tsx](../../src/features/notebook/notebook-page.tsx)                                                 | Sayfa: liste, arama, etiketler, PDF seçme düğmesi                   |
+| [note-editor.tsx](../../src/features/notebook/note-editor.tsx)                                                     | Açık not: başlık, yazı ya da çizim, okuma, iğne, silme              |
+| [emoji.ts](../../src/features/notebook/emoji.ts), [emoji-picker.tsx](../../src/features/notebook/emoji-picker.tsx) | Emoji listesi, Türkçe adla arama ve pencere                         |
+| [markdown.tsx](../../src/features/notebook/markdown.tsx)                                                           | Okuma görünümü, ayrı parça olarak iner                              |
+| [convert.ts](../../src/features/notebook/convert.ts)                                                               | Markdown'dan HTML metni, PDF'ten düz metin                          |
+| [ink-editor.tsx](../../src/features/ink/ink-editor.tsx)                                                            | Çizim alanı: kalem, silgi, renk, geri al                            |
+| [strokes.ts](../../src/features/ink/strokes.ts)                                                                    | Çizginin geometrisi: yol, silgi isabeti, saran kutu, SVG metni      |
+| [ink.tsx](../../src/features/ink/ink.tsx)                                                                          | Çizimin yalnız gösterimi: listedeki küçük resim, CV'deki imza       |
+| [palette.ts](../../src/features/ink/palette.ts)                                                                    | Dört mürekkep rengi                                                 |
+| [notebook.test.ts](../../src/features/notebook/notebook.test.ts)                                                   | Süzme, etiket ve dönüştürücü testleri                               |
+| [strokes.test.ts](../../src/features/ink/strokes.test.ts)                                                          | Geometri testleri                                                   |
+| [notebook.test.tsx](../../src/test/flows/notebook.test.tsx)                                                        | Ekrandan yazma, okuma, HTML kopyalama, PDF'ten not, silip geri alma |
 
 Kelime sayımı, etiket çıkarma ve arama [lib/text.ts](../../src/lib/text.ts) içindedir.
 
@@ -94,6 +96,15 @@ metin üretir.
 
 Bu kütüphaneler ve pdf.js `import()` ile ilk kullanımda iner; Defter'i açmak onları beklemez.
 
+### Emoji seçici eklenti değil, notun parçası
+
+Listedeki proje bir tarayıcı eklentisiydi. Burada yazı notunun üstünde bir düğmedir: Türkçe adla aranır, seçilen
+emoji imlecin yerine girer.
+
+- Alternatif: ayrı bir eklenti. Her sitede çalışırdı ama mağazaya yüklemek ve ikinci bir kod tabanı isterdi.
+- Artı: kurulum yok. Telefonda zaten klavyenin kendi emojileri vardır, asıl kazanç bilgisayardadır.
+- Eksi: yalnız Defter'de çalışır.
+
 ### PDF cihazda okunur
 
 `pdfjs-dist` dosyayı tarayıcıda, kendi işçisinde (web worker) çözer; dosya hiçbir yere gönderilmez. İşçi
@@ -127,6 +138,7 @@ olmadığı için etiketi de olmaz.
 - Silgi yalnız imlecin son bildirilen yerine bakar; çok hızlı çekilirse aradaki ince çizgileri atlar.
 - Okuma görünümünde üçüncü ve dördüncü düzey başlık aynı görünür (`h4`).
 - Arama bütün notları bellekte tarar.
+- Emoji imlecin yerine `setRangeText` ile girer; tarayıcı bunu geri al geçmişine yazmayabilir, Ctrl Z o adımı atlar.
 
 ## Nasıl genişletilir
 

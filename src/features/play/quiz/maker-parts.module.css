@@ -1,0 +1,109 @@
+/* Test ve hikâye sayfalarının ortak parçaları: liste satırı, iki sütunlu düzenleyici, denetim. */
+.rows > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.name {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.name strong {
+  font-size: var(--text-l);
+  font-weight: 650;
+}
+
+@media (max-width: 40rem) {
+  .rows > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.actions {
+  display: flex;
+  flex: none;
+}
+
+.issues li + li {
+  border-top: 1px solid var(--line);
+}
+
+.issues li {
+  padding: var(--s2) 0;
+}
+
+.issues button {
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.issues button:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (pointer: coarse) {
+  .issues button {
+    min-height: var(--control);
+  }
+}
+
+/*
+ * İki düzenleyicinin yerleşimi. Denetim, geniş ekranda sol sütunun altında durur ve kaydırınca
+ * görünür kalır; dar ekranda en sona iner, çünkü işin bitiminde bakılır.
+ */
+.editor {
+  container-type: inline-size;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'side main'
+    'checks main';
+  gap: var(--s6) var(--s7);
+}
+
+.side {
+  grid-area: side;
+}
+
+.main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.checks {
+  position: sticky;
+  top: var(--s5);
+  grid-area: checks;
+  align-self: start;
+  min-width: 0;
+}
+
+@container (max-width: 52rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'side' 'main' 'checks';
+  }
+
+  .checks {
+    position: static;
+  }
+}

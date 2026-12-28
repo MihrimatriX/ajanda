@@ -26,6 +26,25 @@ const YER = {
   '/kariyer/fotograf': 'Kariyer › Fotoğraf',
   '/kariyer/kartvizit': 'Kariyer › Kartvizit',
   '/kariyer/imza': 'Kariyer › İmza',
+  '/kariyer/github': 'Kariyer › GitHub',
+  '/yasam': 'Yaşam › Tarifler',
+  '/yasam/antrenman': 'Yaşam › Antrenman',
+  '/yasam/hava': 'Yaşam › Hava',
+  '/mola/xox': 'Mola › XOX',
+  '/mola/tas-kagit-makas': 'Mola › Taş, kâğıt, makas',
+  '/mola/yirmi-bir': 'Mola › Yirmi bir',
+  '/mola/satranc': 'Mola › Satranç',
+  '/mola/kosu': 'Mola › Dinozor koşusu',
+  '/mola/renk': 'Mola › Renk bulma',
+  '/mola/macera': 'Mola › Macera',
+  '/mola/yazma-hizi': 'Mola › Yazma hızı',
+  '/mola/davul': 'Mola › Davul',
+  '/mola/piyano': 'Mola › Piyano',
+  '/mola/test': 'Mola › Testler',
+  '/mola/hikaye': 'Mola › Hikâyeler',
+  '/mola/gorsel-saka': 'Mola › Görsel şaka',
+  '/mola/uyum': 'Mola › Uyum hesabı',
+  '/mola/ara': 'Mola › Kısa ara',
   '/ozet': 'Özet',
   '/ayarlar': 'Ayarlar',
   '/yardim': 'Yardım',
@@ -64,7 +83,7 @@ writeFileSync(
 - **Birleşti (${say('birlesti')}):** başka bir özelliğin içinde yaşıyor ya da listedeki bir benzeriyle aynı iş.
 - **Dışarıda (${say('disarida')}):** nedeni yanında, nasıl yapılacağı yol haritasında yazıyor.
 
-Seçim ölçütü: evden çalışan tek bir kişinin gün içinde gerçekten kullanacağı, sunucu ve anahtar olmadan çalışan işler. PDF'te sağ kenarda kesilen adlar anlamına göre tamamlandı.
+Seçim ölçütü: kendi sunucusu ve anahtarı olmadan bu uygulamada düzgün yapılabilen işler. Oyun ve eğlence, iş sayfaları sade kalsın diye ayrı bir bölümde, Mola'dadır. PDF'te sağ kenarda kesilen adlar anlamına göre tamamlandı.
 
 | No | Proje | Durum | Yeri | Not |
 | ---: | --- | --- | --- | --- |

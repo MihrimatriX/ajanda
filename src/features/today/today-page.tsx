@@ -13,6 +13,7 @@ import { Goals } from './goals';
 import { Habits } from './habits';
 import { Quote } from './quote';
 import { TaskList } from './task-list';
+import { WeatherLine } from './weather-line';
 import styles from './today-page.module.css';
 
 export function TodayPage() {
@@ -23,6 +24,7 @@ export function TodayPage() {
       <title>{`${formatDay(today, 'long')} · Ajanda`}</title>
       <div className={styles.leaf}>
         <DayLeaf day={today} />
+        <WeatherLine />
       </div>
       <div className={styles.main}>
         <TaskList />

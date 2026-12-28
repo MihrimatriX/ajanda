@@ -1,7 +1,7 @@
 # Veri modeli
 
 Uygulamanın sunucusu yoktur. Bütün kayıtlar tarayıcıda, `ajanda` adlı IndexedDB veritabanında durur;
-yalnız tema ve kapak rengi `localStorage`dadır ([preferences.ts](../src/lib/preferences.ts)).
+yalnız tema, kapak rengi ve oyun sesi `localStorage`dadır, süren kısa sayaçlar `sessionStorage`dadır ([preferences.ts](../src/lib/preferences.ts)).
 Şemalar [schema.ts](../src/db/schema.ts), bağlantı ve dizinler [db.ts](../src/db/db.ts) içindedir.
 Tablo sorguları `db/` içinde değil, kaydı kullanan bölümdedir; örneğin
 [tasks.ts](../src/features/today/tasks.ts) ya da [notes.ts](../src/features/notebook/notes.ts).
@@ -11,36 +11,53 @@ Tablo sorguları `db/` içinde değil, kaydı kullanan bölümdedir; örneğin
 İlk dizin birincil anahtardır. `gün` ile yazılan alanlar `YYYY-MM-DD` metnidir; `…At` ile bitenler
 epoch milisaniyesidir. Para kuruş cinsinden tam sayıdır.
 
-| Tablo           | Dizinler                     | Alanlar                                                                                                                      |
-| --------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `tasks`         | id, day, doneDay             | `title`, `day` (gün ya da `null`: Sonra), `order`, `doneAt`, `doneDay`                                                       |
-| `goals`         | id, order                    | `title`, `unit`, `target` (sıfırdan büyük), `order`                                                                          |
-| `goalLogs`      | id, day, goalId              | `goalId`, `day`, `value`; kimlik `hedef:gün`                                                                                 |
-| `habits`        | id, order                    | `title`, `weekdays` (0 pazartesi, 6 pazar), `createdOn` (gün), `order`                                                       |
-| `habitLogs`     | id, day, habitId             | `habitId`, `day`; kimlik `alışkanlık:gün`, varlığı "yapıldı" demek                                                           |
-| `countdowns`    | id, day                      | `title`, `day`                                                                                                               |
-| `notes`         | id, updatedAt, \*tags        | `kind` (`text`, `drawing`), `title`, `body`, `tags`, `strokes`, `pinned`, `createdAt`, `updatedAt`                           |
-| `entries`       | id, day                      | `kind` (`expense`, `income`), `amount`, `category`, `memo`, `day`                                                            |
-| `budgets`       | category                     | `limit` (sıfırdan büyük, aylık)                                                                                              |
-| `rates`         | code                         | `value` (1 birimin TL karşılığı), `day`                                                                                      |
-| `decks`         | id, createdAt, applicationId | `title`, `applicationId` (mülakat destesiyse), `createdAt`                                                                   |
-| `cards`         | id, deckId, due              | `deckId`, `front`, `back`, `ease`, `interval`, `repetitions`, `due` (gün), `createdAt`                                       |
-| `reviews`       | id, day, deckId, cardId      | `cardId`, `deckId`, `day`, `remembered`; kart silinse de kalır                                                               |
-| `applications`  | id, stage                    | `company`, `role`, `stage` (`wish` … `closed`), `order`, `url`, `ad`, `notes`, `appliedOn`, `interviewOn` (gün ya da `null`) |
-| `focusSessions` | id, day, taskId              | `taskId`, `day`, `startedAt`, `minutes`; molalar yazılmaz                                                                    |
-| `documents`     | key                          | `value`: listesi olmayan, tek kopya kayıt                                                                                    |
+| Tablo           | Dizinler                     | Alanlar                                                                                                                               |
+| --------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `tasks`         | id, day, doneDay             | `title`, `day` (gün ya da `null`: Sonra), `order`, `doneAt`, `doneDay`                                                                |
+| `goals`         | id, order                    | `title`, `unit`, `target` (sıfırdan büyük), `order`                                                                                   |
+| `goalLogs`      | id, day, goalId              | `goalId`, `day`, `value`; kimlik `hedef:gün`                                                                                          |
+| `habits`        | id, order                    | `title`, `weekdays` (0 pazartesi, 6 pazar), `createdOn` (gün), `order`                                                                |
+| `habitLogs`     | id, day, habitId             | `habitId`, `day`; kimlik `alışkanlık:gün`, varlığı "yapıldı" demek                                                                    |
+| `countdowns`    | id, day                      | `title`, `day`                                                                                                                        |
+| `notes`         | id, updatedAt, \*tags        | `kind` (`text`, `drawing`), `title`, `body`, `tags`, `strokes`, `pinned`, `createdAt`, `updatedAt`                                    |
+| `entries`       | id, day                      | `kind` (`expense`, `income`), `amount`, `category`, `memo`, `day`                                                                     |
+| `budgets`       | category                     | `limit` (sıfırdan büyük, aylık)                                                                                                       |
+| `rates`         | code                         | `value` (1 birimin TL karşılığı), `day`                                                                                               |
+| `decks`         | id, createdAt, applicationId | `title`, `applicationId` (mülakat destesiyse), `createdAt`                                                                            |
+| `cards`         | id, deckId, due              | `deckId`, `front`, `back`, `ease`, `interval`, `repetitions`, `due` (gün), `createdAt`                                                |
+| `reviews`       | id, day, deckId, cardId      | `cardId`, `deckId`, `day`, `remembered`; kart silinse de kalır                                                                        |
+| `applications`  | id, stage                    | `company`, `role`, `stage` (`wish` … `closed`), `order`, `url`, `email`, `ad`, `notes`, `appliedOn`, `interviewOn` (gün ya da `null`) |
+| `focusSessions` | id, day, taskId              | `taskId`, `day`, `startedAt`, `minutes`; molalar yazılmaz                                                                             |
+| `recipes`       | id, title                    | `title`, `servings`, `minutes`, `ingredients` (`amount`, `unit`, `name`), `steps`, `notes`, `createdAt`                               |
+| `programs`      | id, order                    | `title`, `order`, `exercises` (`name`, `sets`, `reps`, `rest` saniye)                                                                 |
+| `workouts`      | id, day, programId           | `programId`, `title`, `day`, `startedAt`, `finishedAt` (`null`: sürüyor), `sets` (`exercise`, `weight` kg, `reps`, `done`)            |
+| `plays`         | id, game, day                | `game`, `day`, `playedAt`, `outcome` (`win`, `loss`, `draw` ya da `null`), `score` ya da `null`, `detail`                             |
+| `quizzes`       | id, updatedAt                | `title`, `intro`, `results`, `questions` (`options` ve her sonuca `points`), `updatedAt`                                              |
+| `stories`       | id, updatedAt                | `title`, `intro`, `startId`, `scenes` (`choices`: `to`, `gives`, `needs`, `lacks`), `updatedAt`                                       |
+| `storySaves`    | storyId                      | `sceneId`, `flags`, `path`, `updatedAt`: hikâyede kalınan yer                                                                         |
+| `remoteCache`   | key                          | `value`, `fetchedAt`: dış servislerin son yanıtı; yedeğe girmeyen tek tablo                                                           |
+| `documents`     | key                          | `value`: listesi olmayan, tek kopya kayıt                                                                                             |
 
 `documents` satırları (hiç dokunulmamışsa depoda yoktur, okuyana `emptyDocuments`taki ilk hâl döner):
 
-| Anahtar        | İçeriği                                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| `cv`           | İletişim bilgileri, özet, beceriler, diller, `experience` ve `education` dizileri, fotoğraf ve imza anahtarı |
-| `businessCard` | `pattern`, `from`, `to`, `angle`, `company`; kişisel bilgiler CV'den okunur                                  |
-| `signature`    | Çizim dizisi (`color`, `width`, `points`)                                                                    |
-| `photo`        | Data URL; fotoğraf yoksa boş metin                                                                           |
-| `bill`         | Hesap bölüşme: `people`, `items` (kuruş), `tipPercent`                                                       |
-| `savings`      | Birikim hesaplayıcının sürgüleri; kayıt değil varsayım olduğu için kuruş değil TL                            |
-| `timer`        | Odak sayacı: `phase`, `endsAt`, `remaining` (saniye), `completed`, `taskId`, `minutes`, `length`             |
+| Anahtar          | İçeriği                                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| `cv`             | İletişim bilgileri, özet, beceriler, diller, `experience` ve `education` dizileri, fotoğraf ve imza anahtarı |
+| `businessCard`   | `pattern`, `from`, `to`, `angle`, `company`; kişisel bilgiler CV'den okunur                                  |
+| `signature`      | Çizim dizisi (`color`, `width`, `points`)                                                                    |
+| `photo`          | Data URL; fotoğraf yoksa boş metin                                                                           |
+| `bill`           | Hesap bölüşme: `people`, `items` (kuruş), `tipPercent`                                                       |
+| `savings`        | Birikim hesaplayıcının sürgüleri; kayıt değil varsayım olduğu için kuruş değil TL                            |
+| `services`       | Dört dış servisin izni; hepsi `false` başlar                                                                 |
+| `weatherPlace`   | Hava için seçilen yer: `name`, `region`, `latitude`, `longitude`; seçilmediyse `null`                        |
+| `chess`          | Süren satranç oyunu: `moves`, `side`, `level`                                                                |
+| `blackjack`      | `chips`; para değil, puan                                                                                    |
+| `drums`, `piano` | Son ritim (`bpm`, `steps`) ve son kayıt (`notes`: `note`, `at`, `length`)                                    |
+| `timer`          | Odak sayacı: `phase`, `endsAt`, `remaining` (saniye), `completed`, `taskId`, `minutes`, `length`             |
+
+Malzemeler, setler, sorular ve sahneler ayrı tablo değil, kaydın içinde dizidir: hep birlikte okunur ve silinir, geri
+alma tek satırdır. Bedeli, tek alan değişince bütün kaydın yeniden yazılmasıdır. Oyunların galibiyet sayısı ve en iyi
+puanı da saklanmaz, `plays` satırlarından hesaplanır.
 
 ## Neden IndexedDB ve Dexie
 
@@ -135,7 +152,7 @@ const backupSchema = z.object({
 });
 ```
 
-1. `createBackup` bütün tabloları tek okuma işleminde alır; tablolar aynı anı gösterir.
+1. `createBackup`, `remoteCache` dışındaki bütün tabloları tek okuma işleminde alır; tablolar aynı anı gösterir.
 2. `readBackup` dosyayı denetler, kayıtlara dokunmaz. Bozuksa ilk hatanın yolunu söyler, örneğin
    `tables › tasks › 0 › day`. Bir satır bozuksa bütün dosya reddedilir.
 3. Kullanıcı yedeğin tarihini ve kayıt sayısını görüp onaylar.
@@ -147,7 +164,8 @@ Eksisi, yeni tablonun buraya elle eklenmesidir.
 
 ## Örnek kayıtlar
 
-[sample.ts](../src/db/sample.ts) yalnız istenince iner. Kimlikler `ornek-` ile başlar ve silme buna
+[sample.ts](../src/db/sample.ts) yalnız istenince iner; Yaşam'ın örnekleri [sample-life.ts](../src/db/sample-life.ts),
+Mola'nınkiler [sample-play.ts](../src/db/sample-play.ts) dosyasındadır. Örnekler dış servisleri açmaz. Kimlikler `ornek-` ile başlar ve silme buna
 bakar. Alternatif, her şemaya bir `isSample` alanı koymaktı; o alan yedeğe de girerdi. Örnek desteye
 eklenen kart gibi bağlı kayıtlar da silinir. Kimliği olmayan bütçe ve belgeler içeriğinden tanınır:
 değiştirilmemişse silinir, değiştirildiyse kullanıcınındır ve kalır. Yüklerken de var olan bütçeye ve
@@ -155,11 +173,13 @@ doldurulmuş belgeye dokunulmaz.
 
 ## Şema sürümü yükseltme
 
+Şu an ikinci sürümdedir. `version(2)` Yaşam, Mola ve önbellek tablolarını ekler, eski başvurulara boş `email` alanı yazar.
+
 Yeni tablo ya da alan eklerken sırayla:
 
 1. [schema.ts](../src/db/schema.ts): şemayı ve tipini yaz. Var olan kayda eklenen alana
    `.default(...)` ver; yoksa eski yedekler reddedilir. Belgeyse `documentSchemas`a da ekle.
-2. [db.ts](../src/db/db.ts): `version(1)` satırını silmeden altına `version(2)` ekle. `stores` yalnız
+2. [db.ts](../src/db/db.ts): `version(1)` satırını silmeden altına yenisini ekle (sıradaki `version(3)`). `stores` yalnız
    yeni ya da dizini değişen tabloları ister. Yeni tabloyu `declare` ile bildir, yeni belgenin ilk
    hâlini `emptyDocuments`a yaz.
 3. Eski satırları `.upgrade(...)` içinde doldur. Dexie şemadaki varsayılanı uygulamaz; `readDocument`

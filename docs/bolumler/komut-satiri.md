@@ -1,7 +1,7 @@
 # Hesap çubuğu
 
 Her sayfada Ctrl K (Mac'te ⌘ K) ya da üst çubuktaki “Hesapla ya da git” düğmesiyle açılan tek satır.
-Kullanıcı yazarken sonuç altta görünür: hesap, yaş, vücut kitle indeksi, sıcaklık, kur, parola. Sayfa
+Kullanıcı yazarken sonuç altta görünür: hesap, yaş, vücut kitle indeksi, sıcaklık, kur, parola, örnek kişi. Sayfa
 adı yazarsa oraya gider, `görev:` ile başlarsa bugüne görev ekler. Ok tuşları satır seçer, Enter
 seçilen satırın işini yapar (kopyala, git, ekle), Esc kapatır.
 
@@ -14,6 +14,7 @@ seçilen satırın işini yapar (kopyala, git, ekle), Esc kapatır.
 | `100 usd`, `100 usd eur`         | Senin girdiğin kurla çevirme; hedef yazılmazsa TL        |
 | `parola 20`                      | 20 karakterlik parola (8 ile 64 arası, varsayılan 20)    |
 | `parola kelime 6`                | Altı kelimelik parola (4 ile 12 arası, varsayılan 6)     |
+| `kişi`, `kişi 5`                 | Uydurma kişi bilgisi; en çok 20 kişi, kopyalanınca tablo |
 | `görev: süt al`                  | Bugün listesine görev                                    |
 | `kartv`                          | Kartvizit sayfasına gider                                |
 
@@ -27,11 +28,12 @@ seçilen satırın işini yapar (kopyala, git, ekle), Esc kapatır.
 |  10 | Calculator App            | `1250 * %18`       |
 |  37 | Password Generator        | `parola 20`        |
 |  38 | Password Generator        | 37 ile aynı        |
+|  41 | Random User Generator     | `kişi 5`           |
 |  42 | Random Word Generator     | `parola kelime 5`  |
 |  49 | Simple Calculator (Flask) | 10 ile aynı        |
 |  50 | Temperature Converter     | `72 f c`           |
 
-Listede dokuz ayrı uygulama olan bu işlerin her birine sayfa açılmadı. Hepsi “bir satır yaz, bir
+Listede on ayrı uygulama olan bu işlerin her birine sayfa açılmadı. Hepsi “bir satır yaz, bir
 sonuç al” biçimindedir; tek çubuk hem öğrenmesi hem açması kolay olandır.
 
 ## Dosyalar
@@ -42,6 +44,7 @@ sonuç al” biçimindedir; tek çubuk hem öğrenmesi hem açması kolay oland�
 | [evaluate.ts](../../src/features/command/evaluate.ts)           | Satırı yorumlar, `Result` listesi döndürür; örnekler de burada     |
 | [calculate.ts](../../src/features/command/calculate.ts)         | Hesap makinesi: parçalama ve ayrıştırma                            |
 | [password.ts](../../src/features/command/password.ts)           | Parola, kelimeli parola, güç                                       |
+| [person.ts](../../src/features/command/person.ts)               | Örnek kişi: ad, e-posta, telefon, şehir                            |
 | [words.ts](../../src/features/command/words.ts)                 | 498 kelimelik Türkçe sözlük                                        |
 | [evaluate.test.ts](../../src/features/command/evaluate.test.ts) | Hesap, komut ve parola testleri                                    |
 | [lib/random.ts](../../src/lib/random.ts)                        | Yansız rastgele sayı, seçme, karıştırma                            |
@@ -148,7 +151,7 @@ sıranın önem taşımasıdır.
 ## Bilinen sınırlar
 
 - Zorunlu dört grup, kısa parolanın gerçek gücünü yazılandan biraz düşürür; 8 karakterde fark 1 biti geçer.
-- Not ve görevlerin içinde arama yapmaz; yalnız sayfa adlarını bulur.
+- Not ve görevlerin içinde arama yapmaz; yalnız sayfa adlarını bulur (Mola'daki oyunlar da içinde).
 - Geçmiş tutulmaz; önceki sonuç yeni satırda kullanılamaz.
 
 ## Yeni bir komut ekleme

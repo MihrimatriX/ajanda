@@ -25,6 +25,24 @@ describe('Defter', () => {
     );
   });
 
+  it('emoji imlecin olduğu yere girer, not saklanır, yazmaya oradan devam edilir', async () => {
+    const { user } = await openApp('/defter');
+    await user.click((await screen.findAllByRole('button', { name: 'Yeni not' }))[0]!);
+    const text = await screen.findByLabelText<HTMLTextAreaElement>('Not');
+    await user.type(text, 'Sabah içtim');
+    text.setSelectionRange(6, 6);
+    await user.click(screen.getByRole('button', { name: 'Emoji ekle' }));
+    await user.type(await screen.findByLabelText('Ara'), 'kahve{Enter}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(text).toHaveValue('Sabah ☕içtim');
+    expect(text).toHaveFocus();
+    await user.keyboard(' ');
+    expect(text).toHaveValue('Sabah ☕ içtim');
+    await waitFor(async () =>
+      expect(await db.notes.toArray()).toMatchObject([{ body: 'Sabah ☕ içtim' }]),
+    );
+  });
+
   it('aramanın ortasına yazınca harfler yazılan yere girer, arama adrese yazılır', async () => {
     const { user, router } = await openApp('/defter?ara=ajda');
     const search = await screen.findByLabelText<HTMLInputElement>('Notlarda ara');

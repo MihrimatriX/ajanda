@@ -34,6 +34,20 @@ describe('hesap çubuğu', () => {
     await waitFor(() => expect(screen.getAllByRole('option')[0]!.textContent).not.toBe(first));
   });
 
+  it('uydurma kişi üretir, başkasını ister, tablo olarak kopyalar', async () => {
+    const app = await openApp();
+    await ask(app, 'kişi 5');
+    const option = async () => (await screen.findAllByRole('option'))[0]!.textContent;
+    const first = await option();
+    expect(first).toMatch(/^5 uydurma kişi/);
+    await app.user.click(screen.getByRole('button', { name: 'Başka üret' }));
+    await waitFor(async () => expect(await option()).not.toBe(first));
+    await app.user.keyboard('{Enter}');
+    await waitFor(async () =>
+      expect((await navigator.clipboard.readText()).split('\n')).toHaveLength(6),
+    );
+  });
+
   it('sayfa adıyla klavyeden gidilir, Esc çubuğu kapatır', async () => {
     const app = await openApp();
     await ask(app, 'birikim');

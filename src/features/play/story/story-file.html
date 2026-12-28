@@ -1,0 +1,219 @@
+<!doctype html>
+<!--
+  Ajanda'dan indirilmiş bir hikâye: metin, görünüş ve oynatıcı bu dosyanın içinde. Güvenlik kuralı
+  (CSP) dışarıya her isteği kapatır; ağ olmadan da aynı çalışır.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>%%BASLIK%%</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: light-dark(#fff, #1b1f1e);
+        --ink: light-dark(#17201d, #edf1ef);
+        --soft: light-dark(#53605b, #a7b2ad);
+        --line: light-dark(#d8dedb, #353d3a);
+        --accent: light-dark(#1d4d3f, #a8cfc2);
+        --on-accent: light-dark(#fff, #0d1311);
+        --sunk: light-dark(#f2f5f3, #242a28);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 2.5rem 1.25rem 4rem;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          1.125rem/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 38rem;
+        margin: 0 auto;
+      }
+      h1,
+      h2 {
+        margin: 0 0 1rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      p {
+        margin: 0 0 1rem;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+      :focus {
+        outline: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      [tabindex='-1']:focus-visible {
+        outline: none;
+      }
+      ul {
+        margin: 2rem 0;
+        padding: 0;
+        border-bottom: 1px solid var(--line);
+        list-style: none;
+      }
+      li {
+        border-top: 1px solid var(--line);
+      }
+      button {
+        min-height: 2.75rem;
+        padding: 0.5rem 1rem;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        color: var(--soft);
+        font: inherit;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        background: var(--sunk);
+      }
+      li button {
+        width: 100%;
+        padding: 0.75rem 0.25rem;
+        color: var(--accent);
+        font-size: 1.125rem;
+        font-weight: 600;
+        text-align: start;
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        color: var(--soft);
+        cursor: not-allowed;
+      }
+      button.primary,
+      button.primary:hover {
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 600;
+      }
+      .end {
+        margin: 2rem 0 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--accent);
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="hikaye">
+      <noscript><p>Bu hikâyeyi okumak için tarayıcında JavaScript açık olmalı.</p></noscript>
+    </main>
+    <script type="application/json" id="veri">
+      "%%HIKAYE%%"
+    </script>
+    <script>
+      (() => {
+        const story = JSON.parse(document.getElementById('veri').textContent);
+        const root = document.getElementById('hikaye');
+        // Geçilen yerler: her biri { id, flags }. Bir adım geri, sonuncuyu atmaktır.
+        let history = [];
+
+        // Metin yalnız textContent ile yazılır; hikâyedeki işaretler sayfaya karışmaz.
+        const make = (tag, text, props = {}) =>
+          Object.assign(document.createElement(tag), { textContent: text }, props);
+        const paragraphs = (text) =>
+          text
+            .split(/\n\s*\n/)
+            .map((part) => part.trim())
+            .filter(Boolean)
+            .map((part) => make('p', part));
+        const button = (text, onclick, props) =>
+          make('button', text, { type: 'button', onclick, ...props });
+        const sceneOf = (id) => story.scenes.find((scene) => scene.id === id);
+
+        const go = (next) => {
+          history = next;
+          draw();
+          const target = root.querySelector('h2, p');
+          if (target) {
+            target.tabIndex = -1;
+            target.focus();
+          }
+          window.scrollTo(0, 0);
+        };
+        const start = () => go([{ id: story.startId, flags: [] }]);
+
+        const choiceItem = (choice, flags) => {
+          const item = document.createElement('li');
+          const known = Boolean(sceneOf(choice.to));
+          const text = known
+            ? choice.text || 'Devam'
+            : `${choice.text || 'Devam'} (devamı yazılmadı)`;
+          item.append(
+            button(
+              text,
+              () =>
+                go([
+                  ...history,
+                  {
+                    id: choice.to,
+                    flags: choice.gives ? [...new Set([...flags, choice.gives])] : flags,
+                  },
+                ]),
+              { disabled: !known },
+            ),
+          );
+          return item;
+        };
+
+        const draw = () => {
+          const { id, flags } = history[history.length - 1];
+          const scene = sceneOf(id);
+          if (!scene) return;
+          const visible = scene.choices.filter(
+            ({ needs, lacks }) =>
+              (!needs || flags.includes(needs)) && (!lacks || !flags.includes(lacks)),
+          );
+          const nodes = [
+            ...(scene.title ? [make('h2', scene.title)] : []),
+            ...paragraphs(scene.text),
+          ];
+          const ended = scene.choices.length === 0;
+          if (ended) nodes.push(make('p', 'Son', { className: 'end' }));
+          if (visible.length > 0) {
+            const list = document.createElement('ul');
+            list.append(...visible.map((choice) => choiceItem(choice, flags)));
+            nodes.push(list);
+          }
+          if (history.length > 1) {
+            nodes.push(
+              button('Baştan başla', start, { className: ended ? 'primary' : '' }),
+              button('Bir adım geri', () => go(history.slice(0, -1))),
+            );
+          }
+          root.replaceChildren(...nodes);
+        };
+
+        root.replaceChildren(
+          make('h1', story.title),
+          ...paragraphs(story.intro),
+          button('Başla', start, { className: 'primary' }),
+        );
+      })();
+    </script>
+  </body>
+</html>

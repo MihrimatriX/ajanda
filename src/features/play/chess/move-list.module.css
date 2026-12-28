@@ -1,0 +1,33 @@
+.box {
+  max-height: 16rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+
+.box table {
+  font-variant-numeric: tabular-nums;
+}
+
+.box th,
+.box td {
+  padding: var(--s1) var(--s3) var(--s1) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  font-weight: 400;
+}
+
+.box td {
+  width: 45%;
+  font-weight: 600;
+}
+
+.box thead th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  font-size: var(--text-s);
+}
+
+.box th {
+  color: var(--ink-soft);
+}

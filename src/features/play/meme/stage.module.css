@@ -1,0 +1,45 @@
+.stage {
+  position: relative;
+  /* Uzun görsel ekrandan taşmasın; en, boyun sınırından hesaplanır. */
+  width: min(100%, calc(70dvh * var(--ratio)));
+  margin-inline: auto;
+  /* Beyaz görsel beyaz kâğıtta kaybolmasın. */
+  outline: 1px solid var(--line);
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stage button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  cursor: grab;
+  /* Parmak yazıyı taşırken sayfa kaymasın; görselin boş yeri kaydırmaya açıktır. */
+  touch-action: none;
+}
+
+.stage button:active {
+  cursor: grabbing;
+}
+
+/*
+ * Çerçeve kullanıcının görselinin üstündedir, rengi bilinmez: iç içe beyaz ve koyu iki çizgi her
+ * zeminde seçilir. Renkler bu yüzden sabittir.
+ */
+.stage button[data-selected] {
+  outline: 2px dashed #17201d;
+  outline-offset: 0;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.stage button:focus-visible {
+  outline: 3px solid #17201d;
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px #fff;
+}
