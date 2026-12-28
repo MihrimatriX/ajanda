@@ -62,5 +62,5 @@
       }
     }
   ],
-  "ignorePatterns": ["dist", "dist-preview", "coverage"]
+  "ignorePatterns": ["dist", "dist-preview", "dist-pages", "coverage"]
 }

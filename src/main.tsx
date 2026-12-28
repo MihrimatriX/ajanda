@@ -23,8 +23,11 @@ applyPreferences();
 const isPreview = import.meta.env.MODE === 'onizleme';
 if (isPreview) await (await import('./app/preview')).preparePreview();
 
-const createRouter = isPreview ? createMemoryRouter : createBrowserRouter;
-const router = createRouter(createRoutes());
+// GitHub Pages'te uygulama bir alt adrestedir (scripts/build-pages.mjs). Vite'ın `base` değeri
+// yönlendiriciye de verilir ki bağlantılar oradan kurulsun; öbür derlemelerde değer `/`dir.
+const router = isPreview
+  ? createMemoryRouter(createRoutes())
+  : createBrowserRouter(createRoutes(), { basename: import.meta.env.BASE_URL });
 const root = document.querySelector('#root');
 if (!root) throw new Error('#root bulunamadı');
 

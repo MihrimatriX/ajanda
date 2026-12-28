@@ -21,7 +21,7 @@ bağlantı vardır.
 Sıralamanın ölçütü: önce eldekini sağlamlaştıran, sonra çok şeyin önünü açan, en son ayrı ürün olan.
 
 1. **Güven:** A1 gerçek tarayıcı testleri, A2 telefon, A5 dış servisler, A3 otomatik denetim. Bugün en büyük bilinmeyen budur.
-2. **Kaybetmeme:** B3 yedek hatırlatması, A4 yayınlama, B1 ağsız açılış.
+2. **Kaybetmeme:** B3 yedek hatırlatması, B1 ağsız açılış, A4 güvenlik başlıkları.
 3. **Her gün hissedilen küçükler:** G1 kayıtlarda arama, H1 yinelenen harcamalar, D2 geçmiş hafta, E1 bildirim.
 4. **Dış veri:** H3 kur, 74 kripto. Katman hazır, sunucu gerekmez.
 5. **Cihazdaki yapay zekâ:** 63 çeviri. Sunucu gerekmez.

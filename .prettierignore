@@ -1,5 +1,6 @@
 dist
 dist-preview
+dist-pages
 coverage
 package-lock.json
 PROJE-LISTESI.md
