@@ -1,0 +1,40 @@
+# Haftada bir, pazartesi sabahı güncelleme PR'ı açar; her biri denetimden geçmeden birleşmez.
+# Küçük güncellemeler tek PR'da toplanır. Büyük sürüm atlayan paket ayrı gelir: kodu bozabilir, tek
+# başına okunmalı ve öbürlerini bekletmemelidir.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: Europe/Istanbul
+    groups:
+      kucuk-guncellemeler:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: Paketler
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: Europe/Istanbul
+    groups:
+      is-akislari:
+        patterns: ['*']
+    commit-message:
+      prefix: İş akışları
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: Europe/Istanbul
+    commit-message:
+      prefix: Docker
