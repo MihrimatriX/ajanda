@@ -2,9 +2,16 @@ import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+import { offline } from './scripts/offline-plugin';
 
 export default defineConfig(({ mode }) => ({
-  plugins: [tailwindcss(), react(), babel({ presets: [reactCompilerPreset()] })],
+  plugins: [
+    tailwindcss(),
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
+    // Önizleme başka bir sayfanın içinde açılır, orada saklanacak dosya yoktur.
+    mode !== 'onizleme' && offline(),
+  ],
   resolve: { tsconfigPaths: true },
   // Önizleme tek bir sayfanın içinde açılır, adresler göreli olmalı (bkz. src/main.tsx).
   base: mode === 'onizleme' ? './' : '/',

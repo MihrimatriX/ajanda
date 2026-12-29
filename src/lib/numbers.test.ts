@@ -36,7 +36,7 @@ describe('para', () => {
   });
 
   it('Türkçe yazar', () => {
-    expect(formatMoney(125_050).replaceAll(' ', ' ')).toMatch(/1\.250,50/);
+    expect(formatMoney(125_050)).toMatch(/1\.250,50/);
   });
 });
 

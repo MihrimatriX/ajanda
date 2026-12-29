@@ -5,11 +5,18 @@
  * Aynı anda tek bildirim vardır; yenisi eskisinin ve onun “Geri al”ının yerine geçer.
  */
 import { useSyncExternalStore } from 'react';
+import type { IconName } from './icon';
+
+interface ToastAction {
+  label: string;
+  icon: IconName;
+  run: () => unknown;
+}
 
 interface Toast {
   id: number;
   message: string;
-  undo?: () => unknown;
+  action?: ToastAction;
 }
 
 let current: Toast | null = null;
@@ -26,12 +33,18 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** Kısa bilgi. `undo` verilirse “Geri al” düğmesi çıkar ve daha uzun durur. */
-export function toast(message: string, undo?: () => unknown): void {
+function show(message: string, action?: ToastAction) {
   clearTimeout(timer);
-  set({ id: (current?.id ?? 0) + 1, message, ...(undo && { undo }) });
-  timer = setTimeout(() => set(null), undo ? 10_000 : 4000);
+  set({ id: (current?.id ?? 0) + 1, message, ...(action && { action }) });
+  timer = setTimeout(() => set(null), action ? 10_000 : 4000);
 }
+
+/** Kısa bilgi. `undo` verilirse “Geri al” düğmesi çıkar ve daha uzun durur. */
+export const toast = (message: string, undo?: () => unknown): void =>
+  show(message, undo && { label: 'Geri al', icon: 'undo', run: undo });
+
+/** Kaçırılması sorun olmayan bir öneri; düğmesinin adını çağıran verir. */
+export const offer = (message: string, action: ToastAction): void => show(message, action);
 
 /** Yalnız `Toaster` içindir. */
 export const useToast = (): Toast | null => useSyncExternalStore(subscribe, () => current);

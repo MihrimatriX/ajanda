@@ -7,8 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { clearAll, createBackup, readBackup, restoreBackup, type Backup } from '@/db/backup';
 import { useContentState } from '@/db/sample-state';
 import { serviceInfo, serviceNames, setService, useServices } from '@/db/services';
-import { formatDay, toDayKey } from '@/lib/dates';
-import { downloadText } from '@/lib/files';
+import { formatDay, relativeDay, toDayKey } from '@/lib/dates';
 import { formatNumber } from '@/lib/numbers';
 import { colors, setPreferences, toColor, usePreferences } from '@/lib/preferences';
 import { useToday } from '@/lib/time';
@@ -18,6 +17,7 @@ import { ColorField, Segmented, Switch } from '@/ui/field';
 import { Icon } from '@/ui/icon';
 import { Page, Section } from '@/ui/page';
 import { toast } from '@/ui/toast';
+import { downloadBackup } from './backup-reminder';
 import { addSample, removeSample } from './sample-actions';
 import { askToPersist, readStorage, type StorageState } from './storage';
 import styles from './settings-page.module.css';
@@ -79,6 +79,7 @@ function BackupSection() {
   const [error, setError] = useState('');
   const input = useRef<HTMLInputElement>(null);
   const today = useToday();
+  const { backup: record } = usePreferences();
 
   const open = async (file: File | undefined) => {
     if (!file) return;
@@ -95,7 +96,14 @@ function BackupSection() {
       setError('Yedek yüklenemedi, dosya bozuk olabilir. Kayıtların olduğu gibi duruyor.');
       return;
     }
-    toast('Yedek yüklendi.', () => restoreBackup(old));
+    // Yüklenen kayıtların kopyası zaten bu dosyadır; hatırlatma onun gününden sayar.
+    setPreferences({
+      backup: { last: toDayKey(new Date(backup.createdAt)), snoozed: null },
+    });
+    toast('Yedek yüklendi.', async () => {
+      await restoreBackup(old);
+      setPreferences({ backup: record });
+    });
   };
 
   return (
@@ -104,18 +112,14 @@ function BackupSection() {
         Kayıtların yalnız bu tarayıcıda durur, hiçbir yere gönderilmez. Tarayıcı verilerini
         temizlersen onlar da gider; arada bir yedek al. Başka cihaza taşımanın yolu da bu dosyadır.
       </p>
+      <p className="muted">
+        {record.last
+          ? `Son yedek: ${relativeDay(record.last, today)}.`
+          : 'Henüz hiç yedek almadın.'}{' '}
+        İki haftayı geçerse Bugün sayfası hatırlatır.
+      </p>
       <div className="row">
-        <Button
-          variant="primary"
-          icon="download"
-          onClick={async () =>
-            downloadText(
-              JSON.stringify(await createBackup()),
-              `ajanda-${today}.json`,
-              'application/json',
-            )
-          }
-        >
+        <Button variant="primary" icon="download" onClick={() => downloadBackup(today)}>
           Yedek indir
         </Button>
         <Button icon="upload" onClick={() => input.current?.click()}>

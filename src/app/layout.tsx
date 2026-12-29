@@ -22,6 +22,7 @@ import {
 } from 'react';
 import { NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router';
 import { FocusBadge } from '@/features/focus/focus-badge';
+import { BackupBanner } from '@/features/settings/backup-banner';
 import { SampleBanner } from '@/features/settings/sample-banner';
 import { Icon } from '@/ui/icon';
 import { Menu, MenuLink } from '@/ui/menu';
@@ -134,6 +135,9 @@ export function Layout() {
       <div className={styles.sheet} aria-busy={busy}>
         <Suspense>
           <SampleBanner />
+        </Suspense>
+        <Suspense>
+          <BackupBanner />
         </Suspense>
         {/* Tek ve kalıcı ViewTransition: sayfa değişince React eski ve yeni yaprağı kendisi
             canlandırır. Hareketin kendisi styles/base.css içindeki `sheet` sınıfındadır. */}

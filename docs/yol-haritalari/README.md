@@ -4,14 +4,14 @@ Dışarıda kalan 26 projenin ve uygulamanın kendi eksiklerinin tek tek notu. H
 yazar: neden yok, ne ister, nereye girer, hangi adımlarla yapılır, hangi seçenek neden önerilir ve ne
 zaman bitmiş sayılır.
 
-| Belge                                                | İçinde                                                             | Sayı |
-| ---------------------------------------------------- | ------------------------------------------------------------------ | ---: |
-| [uygulamanin-eksikleri.md](uygulamanin-eksikleri.md) | Ajanda'nın kendi eksikleri: test, ağsız açılış, eşitleme, bölümler |   36 |
-| [disaridan-veri.md](disaridan-veri.md)               | Film, kripto, borsa, haber                                         |    8 |
-| [sunucu-isteyenler.md](sunucu-isteyenler.md)         | Blog, yorum, anket, dosya paylaşımı, kod çalıştırma                |    7 |
-| [yapay-zeka.md](yapay-zeka.md)                       | Çeviri, yazım denetimi, sohbet, özet                               |    5 |
-| [tarayici-yetenekleri.md](tarayici-yetenekleri.md)   | Sesle yazma, sesli komut                                           |    2 |
-| [ayri-konular.md](ayri-konular.md)                   | Podcast, mağaza, cam form, arama sayfası                           |    4 |
+| Belge                                                | İçinde                                                              | Sayı |
+| ---------------------------------------------------- | ------------------------------------------------------------------- | ---: |
+| [uygulamanin-eksikleri.md](uygulamanin-eksikleri.md) | Ajanda'nın kendi eksikleri: test, şifreli yedek, eşitleme, bölümler |   33 |
+| [disaridan-veri.md](disaridan-veri.md)               | Film, kripto, borsa, haber                                          |    8 |
+| [sunucu-isteyenler.md](sunucu-isteyenler.md)         | Blog, yorum, anket, dosya paylaşımı, kod çalıştırma                 |    7 |
+| [yapay-zeka.md](yapay-zeka.md)                       | Çeviri, yazım denetimi, sohbet, özet                                |    5 |
+| [tarayici-yetenekleri.md](tarayici-yetenekleri.md)   | Sesle yazma, sesli komut                                            |    2 |
+| [ayri-konular.md](ayri-konular.md)                   | Podcast, mağaza, cam form, arama sayfası                            |    4 |
 
 100 projenin tamamı: [PROJE-LISTESI.md](../../PROJE-LISTESI.md). Dışarıda kalanların satırından buraya
 bağlantı vardır.
@@ -20,8 +20,8 @@ bağlantı vardır.
 
 Sıralamanın ölçütü: önce eldekini sağlamlaştıran, sonra çok şeyin önünü açan, en son ayrı ürün olan.
 
-1. **Güven:** A1 gerçek tarayıcı testleri, A2 telefon, A5 dış servisler, A3 denetimin kalanı. Bugün en büyük bilinmeyen budur.
-2. **Kaybetmeme:** B3 yedek hatırlatması, B1 ağsız açılış, A4 güvenlik başlıkları.
+1. **Güven:** A1 gerçek tarayıcı testleri, A2 telefon, A3 denetimin kalanı. Bugün en büyük bilinmeyen budur.
+2. **Kaybetmeme:** B3 kendiliğinden ve şifreli yedek, A4 güvenlik başlıkları.
 3. **Her gün hissedilen küçükler:** G1 kayıtlarda arama, H1 yinelenen harcamalar, D2 geçmiş hafta, E1 bildirim.
 4. **Dış veri:** H3 kur, 74 kripto. Katman hazır, sunucu gerekmez.
 5. **Cihazdaki yapay zekâ:** 63 çeviri. Sunucu gerekmez.

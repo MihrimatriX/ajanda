@@ -105,7 +105,8 @@ olursa ücretli plan gerekir. [Koşullar](https://open-meteo.com/en/terms), 28 A
 - Haftalık yemek planı ve birleşik alışveriş listesi yoktur
   ([L1](../yol-haritalari/uygulamanin-eksikleri.md#l1-haftalık-yemek-planı-ve-tek-alışveriş-listesi)).
 - Tek yerin havası tutulur.
-- Ekranı açık tutma, sayaç sesi ve hava servisi gerçek ortamda denenmedi; servis testte sahte yanıtla sınanır.
+- Ekranı açık tutma ve sayaç sesi gerçek ortamda denenmedi. Hava servisi 29 Aralık 2026'da bir kez canlı denendi, testte sahte
+  yanıtla sınanır.
 
 ## Nasıl genişletilir
 

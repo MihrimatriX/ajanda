@@ -10,6 +10,11 @@
 }
 
 /* Örnek duruyorken şerit yalnız hatırlatmadır; boş ajandada ise ilk adımın kendisidir. */
+/* İki şerit üst üste gelirse kâğıdın yuvarlak köşesi yalnız ilkindedir. */
+.banner + .banner {
+  border-radius: 0;
+}
+
 .banner[data-start] {
   padding-block: var(--s4);
   font-size: var(--text-l);
@@ -20,7 +25,9 @@
 }
 
 /* Düğmenin zemini yalnız üzerine gelince görünür; yazısı kâğıdın kenar boşluğuna hizalanır. */
-.banner:not([data-start]) button {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
   margin-inline: calc(var(--s3) * -1);
 }
 
@@ -36,6 +43,10 @@
   .banner {
     padding-inline: var(--s4);
     border-radius: 20px 20px 0 0;
+  }
+
+  .banner + .banner {
+    border-radius: 0;
   }
 }
 

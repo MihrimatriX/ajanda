@@ -12,6 +12,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { applyPreferences } from './lib/preferences';
+import { setUpOffline } from './app/offline';
 import { createRoutes } from './app/routes';
 
 // index.html'deki betik ilk boyamayı yakalar; burada aynı tercih denetlenmiş hâliyle yeniden
@@ -22,6 +23,7 @@ applyPreferences();
 // derlemede sabittir, normal derlemeye önizleme kodu girmez.
 const isPreview = import.meta.env.MODE === 'onizleme';
 if (isPreview) await (await import('./app/preview')).preparePreview();
+else if (import.meta.env.PROD) setUpOffline();
 
 // GitHub Pages'te uygulama bir alt adrestedir (scripts/build-pages.mjs). Vite'ın `base` değeri
 // yönlendiriciye de verilir ki bağlantılar oradan kurulsun; öbür derlemelerde değer `/`dir.

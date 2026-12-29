@@ -54,5 +54,8 @@ export function draftMail(
  */
 export function mailtoUrl(to: string, { subject, body }: Mail): string {
   const encode = (text: string) => encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
-  return `mailto:${encodeURIComponent(to).replace('%40', '@')}?subject=${encode(subject)}&body=${encode(body)}`;
+  // Yalnız ilk `@` açılır, gerisi kodlu kalır: adrese yapıştırılmış `?bcc=biri@…` alıcı sayılmasın.
+  const [name = '', ...rest] = encodeURIComponent(to).split('%40');
+  const address = rest.length > 0 ? `${name}@${rest.join('%40')}` : name;
+  return `mailto:${address}?subject=${encode(subject)}&body=${encode(body)}`;
 }

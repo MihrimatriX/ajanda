@@ -1,6 +1,8 @@
-import { screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { screen, waitFor, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
+import { addDays, toDayKey } from '@/lib/dates';
+import { setPreferences } from '@/lib/preferences';
 import { openApp } from '../app';
 import { watchDownloads } from '../downloads';
 
@@ -53,6 +55,47 @@ describe('Ayarlar', () => {
 
     await user.click(screen.getByRole('radio', { name: 'Renkli' }));
     await waitFor(() => expect(root.style.getPropertyValue('--one')).toBe(''));
+  });
+});
+
+describe('Yedek hatırlatması', () => {
+  const today = toDayKey(new Date());
+  const findStrip = () => screen.findByRole('complementary', { name: 'Yedek hatırlatması' });
+  const strip = () => screen.queryByRole('complementary', { name: 'Yedek hatırlatması' });
+
+  beforeEach(async () => {
+    setPreferences({ backup: { last: null, snoozed: null } });
+    await db.entries.add({
+      id: 'eski',
+      kind: 'expense',
+      amount: 1000,
+      category: 'Market',
+      memo: '',
+      day: addDays(today, -20),
+    });
+  });
+
+  it('iki haftadır yedek yoksa Bugün’de çıkar, yedek inince kalkar', async () => {
+    const lastDownload = watchDownloads();
+    const { user } = await openApp('/');
+    const banner = await findStrip();
+    expect(banner).toHaveTextContent('Henüz hiç yedek almadın.');
+    await user.click(within(banner).getByRole('button', { name: 'Yedek indir' }));
+    await waitFor(() => expect(strip()).not.toBeInTheDocument());
+    expect(lastDownload()?.name).toBe(`ajanda-${today}.json`);
+  });
+
+  it('ertelenince kalkar', async () => {
+    const { user } = await openApp('/');
+    await user.click(within(await findStrip()).getByRole('button', { name: 'Haftaya hatırlat' }));
+    await waitFor(() => expect(strip()).not.toBeInTheDocument());
+  });
+
+  it('Ayarlar son yedeğin gününü yazar, şerit orada çıkmaz', async () => {
+    setPreferences({ backup: { last: addDays(today, -16), snoozed: null } });
+    await openApp('/ayarlar');
+    expect(await screen.findByText(/Son yedek: 16 gün önce/)).toBeVisible();
+    expect(strip()).not.toBeInTheDocument();
   });
 });
 

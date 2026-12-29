@@ -1,0 +1,23 @@
+{
+  "name": "Ajanda",
+  "short_name": "Ajanda",
+  "description": "Görev, odak, defter, para, kart ve iş başvurusu için tek kişilik günlük ajanda.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#e6e0ff",
+  "background_color": "#e6e0ff",
+  "categories": ["productivity"],
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "simge-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "simge-dolu-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Odak", "url": "./odak" },
+    { "name": "Defter", "url": "./defter" },
+    { "name": "Para", "url": "./para" }
+  ]
+}

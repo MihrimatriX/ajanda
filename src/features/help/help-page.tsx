@@ -18,7 +18,27 @@ const questions: readonly { question: string; answer: ReactNode }[] = [
     answer: (
       <p>
         Yalnız bu tarayıcıda, bu cihazda. Hesap yok, sunucu yok. Tarayıcı verilerini temizlersen
-        kayıtlar da silinir; <Link to="/ayarlar">Ayarlar</Link>’dan yedek al.
+        kayıtlar da silinir; <Link to="/ayarlar">Ayarlar</Link>’dan yedek al. İki hafta yedek
+        almazsan Bugün sayfası hatırlatır.
+      </p>
+    ),
+  },
+  {
+    question: 'İnternet yokken açılır mı?',
+    answer: (
+      <p>
+        Evet. Ajandayı bir kez internetle açman yeter, sonra bağlantısız da açılır ve yazdıkların
+        kaydolur. Yalnız “Dış veri”deki dört servis yenilenmez; PDF okuyucu da ilk kullanımda iner.
+      </p>
+    ),
+  },
+  {
+    question: 'Telefona ya da bilgisayara nasıl kurarım?',
+    answer: (
+      <p>
+        Chrome ve Edge’de adres çubuğundaki kurma simgesine bas; Android’de tarayıcının menüsünden,
+        iPhone’da Safari’nin Paylaş menüsünden ana ekrana ekle. iPhone’da ana ekrandaki ajandanın
+        kayıtları Safari’dekinden ayrıdır: önce yedek indir, sonra kurduğun ajandada yükle.
       </p>
     ),
   },
