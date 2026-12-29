@@ -1,7 +1,7 @@
 # Veri modeli
 
 Uygulamanın sunucusu yoktur. Bütün kayıtlar tarayıcıda, `ajanda` adlı IndexedDB veritabanında durur;
-yalnız tema, renk ve oyun sesi `localStorage`dadır, süren kısa sayaçlar `sessionStorage`dadır ([preferences.ts](../src/lib/preferences.ts)).
+yalnız tema, renk, oyun sesi ve son yedeğin günü `localStorage`dadır, süren kısa sayaçlar `sessionStorage`dadır ([preferences.ts](../src/lib/preferences.ts)).
 Şemalar [schema.ts](../src/db/schema.ts), bağlantı ve dizinler [db.ts](../src/db/db.ts) içindedir.
 Tablo sorguları `db/` içinde değil, kaydı kullanan bölümdedir; örneğin
 [tasks.ts](../src/features/today/tasks.ts) ya da [notes.ts](../src/features/notebook/notes.ts).
@@ -195,7 +195,7 @@ Yeni tablo ya da alan eklerken sırayla:
 
 ## Bilinen sınırlar
 
-- Eşitleme ve otomatik yedek yoktur; tema ve renk de yedeğe girmez. Ayarlar'daki "Kalıcı yer
+- Eşitleme ve otomatik yedek yoktur, uygulama yalnız hatırlatır; tema ve renk de yedeğe girmez. Ayarlar'daki "Kalıcı yer
   iste", izin verilirse tarayıcının yer açmak için kayıt silmesini önler.
 - `tasks.day`, `goals.order`, `countdowns.day`, `cards.due`, `reviews.cardId` ve `focusSessions.taskId`
   dizinlerini şu an hiçbir sorgu kullanmaz.

@@ -168,7 +168,7 @@ SVG saydam zeminle iner, istenirse CV'nin altına konur. Bu çizim e-imza yerine
   (“kitap”, “kitabı”) ayrı sayılır. “React/Next.js” gibi bitişik yazımlar tek kelimedir.
 - Kartvizitte taşma payı (bleed) yoktur ve SVG'deki yazılar yola çevrilmez. Karekodun içerik seçimi saklanmaz.
 - Fotoğraf yeniden kırpılacaksa özgün dosya bir daha seçilir.
-- GitHub'dan en son güncellenen 100 depo gelir, gerisi listelenmez. Canlı servis denenmedi, testler sahte yanıtladır.
+- GitHub'dan en son güncellenen 100 depo gelir, gerisi listelenmez. Testler sahte yanıtladır; canlı servis 29 Aralık 2026'da bir kez denendi.
 
 ## Nasıl genişletilir
 

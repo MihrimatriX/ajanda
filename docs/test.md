@@ -10,6 +10,14 @@ sonuç PR'da görünür. Depodaki kural `main`e doğrudan göndermeyi kapatır, 
 Kural işleri adlarıyla tanır (`Node 22`, `Node 26`): denetlenen sürüm değişirse depo ayarlarında (Rules) o ad da
 değişmelidir, yoksa hiçbir PR birleşemez.
 
+GitHub'ın kendi denetimleri de açıktır:
+
+- **Paket güncellemeleri:** [dependabot.yml](../.github/dependabot.yml) her pazartesi PR açar. Küçük güncellemeler tek PR'dadır,
+  büyük sürüm atlayan paket ayrı gelir. Birleştirmek elledir.
+- **Kod taraması (CodeQL):** Her PR'da ve haftada bir çalışır; bulgular deponun Security sekmesindedir. Ayarı dosyada değil,
+  depo ayarlarındadır.
+- **Anahtar taraması:** Parola ya da servis anahtarı içeren gönderimi GitHub geri çevirir.
+
 ## Üç katman
 
 | Katman    | Nerede                                         | Neyi sınar                                                                                        |
@@ -36,8 +44,8 @@ arasındaki hataları kaçırırlar.
 
 jsdom ekrana çizmez. Şunlar testlerde yoktur ve gerçek bir tarayıcıda da henüz denenmedi: fare ve parmakla
 sürükleme, elle çizim, fotoğraf kırpma sonucu, yazdırma, bütün sesler, ekranı açık tutma, pdf.js'in ve satrancın
-Worker'ı, e-posta programının açılması, dört dış servisin canlı yanıtı. Yerleşim, koyu tema ve yazı karşıtlığı
-Chrome'da bir kez elle denetlendi; bunu yineleyen bir test yoktur. Planı:
+Worker'ı, e-posta programının açılması. Yerleşim, koyu tema, yazı karşıtlığı, ağsız açılış, sürüm geçişi ve dört dış
+servisin canlı yanıtı Chrome'da bir kez elle denetlendi; bunu yineleyen bir test yoktur. Planı:
 [A1 Gerçek tarayıcıda test](yol-haritalari/uygulamanin-eksikleri.md#a1-gerçek-tarayıcıda-test).
 
 Bu boşluğun bedeli görüldü: [ekran görüntüleri](ekran-goruntuleri/README.md) çıkarılırken, bütün testler

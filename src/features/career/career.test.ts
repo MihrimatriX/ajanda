@@ -37,6 +37,12 @@ React'te form, C# ve .NET, CI/CD bilgisi. TypeScript şart. Müşterinin açtı�
     expect(matchKeywords(word, text)[0]?.found).toBe(found);
   });
 
+  it('eklerden oluşan çok uzun bir kelimede takılmaz', () => {
+    const long = `test${'es'.repeat(500)}`;
+    expect(matchKeywords('test', long)[0]?.found).toBe(true);
+    expect(matchKeywords('test', `${long}b`)[0]?.found).toBe(false);
+  });
+
   it('bilinen kısa adları büyük harfle yazılınca sayar', () => {
     const words = matchKeywords('Go ve Qt bilen. We go fast, R ya da C ile.', 'Go');
     expect(words.map(({ word }) => word)).toEqual(expect.arrayContaining(['Go', 'Qt', 'R', 'C']));

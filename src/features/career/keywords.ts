@@ -51,14 +51,29 @@ const words = (text: string): string[] =>
  * (“projelerinde”), birkaç İngilizce ek (“testing”) ve “reactjs” gibi yazılışlar. Liste dilbilgisi
  * değildir; Java ile JavaScript'i ayrı, “test” ile “testleri” aynı saymaya yeter.
  */
-const suffixes =
-  /^(?:l[ae]r|[dt][ae]n?|n?[iu]n|n[ae]|m[ae]|[iu]?m(?:[iu]z)?|l[iu][gk]?|c[iu]|s[iu]z?|k[iu]|y?[aeiu]|n|s|es|ed|ing|ers?|ment|\.?js)+$/;
+const suffixes = (
+  'a e i u ya ye yi yu n s in un nin nun na ne da de dan den ta te tan ten lar ler ma me ' +
+  'm im um miz muz imiz imuz umiz umuz li lu lig lik lug luk ci cu si su siz suz ki ku ' +
+  'es ed ing er ers ment js .js'
+).split(' ');
+
+/**
+ * Metin baştan sona bu eklerin art arda gelmesinden mi oluşuyor? Tek bir `(?:lar|da|…)+` ifadesi de
+ * olurdu ama ekler birbirinin içinden çıktığı için uzun bir kelimede her bölünmeyi dener, sayfa donar.
+ */
+function isSuffixes(text: string): boolean {
+  // Başından oraya kadar eklere bölünebilen yerler.
+  const ends = new Set([0]);
+  for (const at of ends)
+    for (const suffix of suffixes) if (text.startsWith(suffix, at)) ends.add(at + suffix.length);
+  return text !== '' && ends.has(text.length);
+}
 
 /** Türkçe ekler sona gelir: kısa olan uzunun başındaysa ve kalan kısım ekse ikisi aynı köktendir. */
 function sameRoot(a: string, b: string): boolean {
   if (a === b) return true;
   const [short, long] = a.length < b.length ? [a, b] : [b, a];
-  return short.length >= 4 && long.startsWith(short) && suffixes.test(long.slice(short.length));
+  return short.length >= 4 && long.startsWith(short) && isSuffixes(long.slice(short.length));
 }
 
 /** Kısa yazılan teknoloji adları. Büyük harfle başlamalıdır; İngilizce ilandaki “go” fiildir. */

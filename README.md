@@ -9,6 +9,9 @@ odak süresi, defter, para, ezber kartları, iş başvuruları, tarif ve antrenm
 Hesap ve sunucu yoktur; her kayıt kullanılan tarayıcıda, o cihazda durur. Hava durumu, GitHub profili, kedi resmi ve
 şaka internetten gelir; dördü de kapalı başlar, Ayarlar'da neyin nereye gittiği yazar.
 
+Bir kez açıldıktan sonra [bağlantı yokken de açılır](docs/mimari.md#ağ-olmadan-açılış), telefona ve bilgisayara uygulama gibi
+kurulur. İki hafta yedek alınmazsa Bugün sayfası hatırlatır.
+
 | Bugün                                                                                                  | Özet                                                                                                                 |
 | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
 | <img src="docs/ekran-goruntuleri/bugun-bilgisayar.webp" width="430" alt="Bugün sayfası, bilgisayarda"> | <img src="docs/ekran-goruntuleri/ozet-bilgisayar-koyu.webp" width="430" alt="Özet sayfası, bilgisayarda, koyu tema"> |
@@ -80,7 +83,7 @@ Ayrıntısı: [mimari](docs/mimari.md#docker).
 | [Özet, Ayarlar, Yardım](docs/bolumler/ozet-ayarlar-yardim.md) | Dönem özeti, tema, yedek, sorular                                                        | Data Visualization Dashboard, JavaScript Color Change App, Notes App with Cloud Sync, FAQ Accordion                 |
 
 Hangi projenin nereye girdiği tek tek [PROJE-LISTESI.md](PROJE-LISTESI.md) içinde. Dışarıda kalan 26
-proje ve uygulamanın 36 eksiği için adımlar [docs/yol-haritalari](docs/yol-haritalari/README.md) altında.
+proje ve uygulamanın 33 eksiği için adımlar [docs/yol-haritalari](docs/yol-haritalari/README.md) altında.
 
 Beş proje sunucu ya da yapay zekâ istiyordu; sahte sonuç göstermek yerine şöyle değiştirilerek alındı:
 
@@ -94,20 +97,21 @@ Beş proje sunucu ya da yapay zekâ istiyordu; sahte sonuç göstermek yerine ş
 
 Sürümler 28 Aralık 2026'da npm'den ve resmî belgelerden denetlendi.
 
-| İş         | Seçim                                                                 | Yerine ne olabilirdi           | Neden                                                                                                                                                                    |
-| ---------- | --------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Çatı       | React 19.3, Vite 8.4, React Router 8.5                                | Next.js 16                     | Bütün veri tarayıcıda, sunucuda çizilecek bir şey yok. Next.js, herkese açık ve aranabilir sayfalar olsaydı doğru seçimdi                                                |
-| Performans | React Compiler 1.0                                                    | Elle `useMemo`, `useCallback`  | Belleğe almayı derleyici yapar, kod sade kalır. Babel üzerinden çalıştığı için derleme biraz uzar                                                                        |
-| Kayıt      | Dexie 4.4 (IndexedDB) ve canlı sorgu                                  | Redux, Zustand, TanStack Query | Tek doğru kaynak veritabanı; değişince ekran kendiliğinden yenilenir, ikinci kopya tutulmaz. Sunucu gelirse TanStack Query yeniden düşünülür                             |
-| Form       | `useActionState` ve Zod 4.6                                           | React Hook Form                | Formlar kısa, React'in kendi yolu yetiyor. Çok alanlı, canlı denetimli formlarda React Hook Form daha rahattır                                                           |
-| Doğrulama  | Zod'un klasik sürümü                                                  | `zod/mini`                     | Okuması kolay. `mini` paketi küçültür ama zincirleme yazımı bırakır                                                                                                      |
-| Bileşen    | shadcn/ui'dan uyarlanan parçalar, altında Radix UI 1.10               | Hepsini elle yazmak            | Pencere, menü ve kutuların klavye, odak ve ekran okuyucu davranışı hazır ve sınanmış gelir. Açılışa 52 kB (sıkıştırılmış) ekler                                          |
-| Stil       | CSS değişkenleri; ortak parçalarda Tailwind 4, sayfalarda CSS Modules | Her yerde Tailwind             | Her bölümün rengi tek özellikle (`data-tone`) değişir, bütün tonlar iki değişkenden türer. Cetvel ve takvim yaprağı gibi özel biçimler düz CSS'te daha okunur            |
-| Sürükleme  | dnd-kit 0.5                                                           | Pragmatic drag and drop        | Klavye ve dokunma hazır. 1.0 öncesi olduğu için tek dosyaya ([sortable-lists.tsx](src/ui/sortable-lists.tsx)) kapatıldı; değişirse yalnız orası değişir                  |
-| Dış veri   | `fetch`, Zod ve Dexie üstünde kendi ince katmanı                      | TanStack Query                 | Dört istek var ve önbelleğin çevrimdışı da durması gerekiyor. Tekrar deneme ve istek paylaşma sade kaldı; dış veri artarsa TanStack Query doğru seçimdir                 |
-| Satranç    | Kurallar chess.js 1.4, rakip kendi araması                            | Hazır motor (Stockfish)        | Motorun GPL lisansı uygulamayı da bağlar ve dosyası megabaytlarcadır. Kendi araması 6 kB'dır ama iyi bir oyuncuyu yenmez                                                 |
-| Denetim    | TypeScript 7.1, Oxlint 1.100                                          | ESLint 10 ve TypeScript 6      | Tip bilgili denetim saniyeler sürüyor. ESLint'in eklenti çeşidi daha geniş                                                                                               |
-| Test       | Vitest 5.1, Testing Library, axe                                      | Playwright                     | Hızlı ve kurulum istemez; ekrana çizmediği için görünümü sınayamaz. Playwright [yol haritasında](docs/yol-haritalari/uygulamanin-eksikleri.md#a1-gerçek-tarayıcıda-test) |
+| İş           | Seçim                                                                 | Yerine ne olabilirdi           | Neden                                                                                                                                                                    |
+| ------------ | --------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Çatı         | React 19.3, Vite 8.4, React Router 8.5                                | Next.js 16                     | Bütün veri tarayıcıda, sunucuda çizilecek bir şey yok. Next.js, herkese açık ve aranabilir sayfalar olsaydı doğru seçimdi                                                |
+| Performans   | React Compiler 1.0                                                    | Elle `useMemo`, `useCallback`  | Belleğe almayı derleyici yapar, kod sade kalır. Babel üzerinden çalıştığı için derleme biraz uzar                                                                        |
+| Kayıt        | Dexie 4.4 (IndexedDB) ve canlı sorgu                                  | Redux, Zustand, TanStack Query | Tek doğru kaynak veritabanı; değişince ekran kendiliğinden yenilenir, ikinci kopya tutulmaz. Sunucu gelirse TanStack Query yeniden düşünülür                             |
+| Form         | `useActionState` ve Zod 4.6                                           | React Hook Form                | Formlar kısa, React'in kendi yolu yetiyor. Çok alanlı, canlı denetimli formlarda React Hook Form daha rahattır                                                           |
+| Doğrulama    | Zod'un klasik sürümü                                                  | `zod/mini`                     | Okuması kolay. `mini` paketi küçültür ama zincirleme yazımı bırakır                                                                                                      |
+| Bileşen      | shadcn/ui'dan uyarlanan parçalar, altında Radix UI 1.10               | Hepsini elle yazmak            | Pencere, menü ve kutuların klavye, odak ve ekran okuyucu davranışı hazır ve sınanmış gelir. Açılışa 52 kB (sıkıştırılmış) ekler                                          |
+| Stil         | CSS değişkenleri; ortak parçalarda Tailwind 4, sayfalarda CSS Modules | Her yerde Tailwind             | Her bölümün rengi tek özellikle (`data-tone`) değişir, bütün tonlar iki değişkenden türer. Cetvel ve takvim yaprağı gibi özel biçimler düz CSS'te daha okunur            |
+| Sürükleme    | dnd-kit 0.5                                                           | Pragmatic drag and drop        | Klavye ve dokunma hazır. 1.0 öncesi olduğu için tek dosyaya ([sortable-lists.tsx](src/ui/sortable-lists.tsx)) kapatıldı; değişirse yalnız orası değişir                  |
+| Dış veri     | `fetch`, Zod ve Dexie üstünde kendi ince katmanı                      | TanStack Query                 | Dört istek var ve önbelleğin çevrimdışı da durması gerekiyor. Tekrar deneme ve istek paylaşma sade kaldı; dış veri artarsa TanStack Query doğru seçimdir                 |
+| Ağsız açılış | Kendi service worker'ı                                                | `vite-plugin-pwa`              | Hazır eklenti yüzlerce paket getirir, gereken bir dosya listesi ve üç kuraldır. Saklama kurallarını elle yazmak dikkat ister                                             |
+| Satranç      | Kurallar chess.js 1.4, rakip kendi araması                            | Hazır motor (Stockfish)        | Motorun GPL lisansı uygulamayı da bağlar ve dosyası megabaytlarcadır. Kendi araması 6 kB'dır ama iyi bir oyuncuyu yenmez                                                 |
+| Denetim      | TypeScript 7.1, Oxlint 1.100                                          | ESLint 10 ve TypeScript 6      | Tip bilgili denetim saniyeler sürüyor. ESLint'in eklenti çeşidi daha geniş                                                                                               |
+| Test         | Vitest 5.1, Testing Library, axe                                      | Playwright                     | Hızlı ve kurulum istemez; ekrana çizmediği için görünümü sınayamaz. Playwright [yol haritasında](docs/yol-haritalari/uygulamanin-eksikleri.md#a1-gerçek-tarayıcıda-test) |
 
 Ayrıntılı gerekçeler ilgili belgede: [mimari](docs/mimari.md), [veri modeli](docs/veri-modeli.md),
 [tasarım sistemi](docs/tasarim-sistemi.md), [testler ve lint kuralları](docs/test.md).
@@ -130,9 +134,13 @@ Adlar ve dosyalar İngilizce, ekrandaki yazılar, adresler ve açıklamalar Tür
 - **Sınandı:** Kurallar, her bölümün baştan sona kullanımı, 52 adresin boş ve dolu açılışı, erişilebilirlik
   kuralları (axe), klavyeyle sıralama, yedek alma ve yükleme. Bölüm renklerinin yazı karşıtlığı hesapla denetlenir.
 - **Gözle bakıldı:** Bütün sayfalar, koyu tema da içinde, bilgisayar ve telefon boyunda Chrome'da açılıp
-  [ekran görüntülerinde](docs/ekran-goruntuleri/README.md) gözden geçirildi.
+  [ekran görüntülerinde](docs/ekran-goruntuleri/README.md) gözden geçirildi. Ağsız açılış, sürüm geçişi ve dört dış servis
+  de Chrome'da bir kez denendi; testlerde servislerin yanıtı sahtedir.
 - **Sınanmadı:** Gerçek telefon, Firefox ve Safari. Fareyle sürükleme, çoklu dokunma, çizim, fotoğraf kırpma, yazdırma, ses,
-  PDF okuma, satrançta bilgisayarın hamlesi, ekranı açık tutma ve e-posta programının açılması denenmedi. Dört dış servis
-  canlı çağrılmadı; testler sahte yanıtladır.
+  PDF okuma, satrançta bilgisayarın hamlesi, ekranı açık tutma ve e-posta programının açılması denenmedi.
 - **Yayın:** `main`e her gönderim [GitHub Pages](docs/mimari.md#yayın)'e çıkar. Testler ayrı bir
   [denetimde](docs/test.md#kendiliğinden-denetim), her gönderimde çalışır; geçmeyen değişiklik `main`e giremez.
+
+## Lisans
+
+[MIT](LICENSE). Kullanılan kütüphanelerin ve Archivo yazı tipinin kendi lisansları geçerlidir.

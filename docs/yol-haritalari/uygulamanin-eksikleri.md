@@ -1,7 +1,8 @@
 # Ajanda'nın kendi eksikleri
 
 İçeri alınan 74 proje çalışıyor; burada, çalışan uygulamanın henüz yapmadığı işler var. Her biri bölüm
-belgelerindeki "Bilinen sınırlar"dan alındı. Kodlar (A1, B2 …) iş açarken başlık olarak kullanılabilir.
+belgelerindeki "Bilinen sınırlar"dan alındı. Kodlar (A1, B3 …) iş açarken başlık olarak kullanılabilir; biten işin kodu
+yeniden verilmez, numaralar bu yüzden atlar.
 
 Boy: **küçük** bir iki dosya, **orta** yeni bir parça ya da tablo, **büyük** yeni bir altyapı.
 
@@ -39,13 +40,11 @@ sınanmadı. Görünüm ve koyu tema Chrome'da bir kez gözden geçirildi; kendi
 ### A3 Otomatik denetimin kalanı
 
 [denetim.yml](../../.github/workflows/denetim.yml) her gönderimde `npm run check`i Node 22 ve 26 ile çalıştırır, geçmeyen
-PR `main`e giremez ([testler](../test.md#kendiliğinden-denetim)). Açık bulunan pakette GitHub uyarı verir (Dependabot
-uyarıları).
+PR `main`e giremez ([testler](../test.md#kendiliğinden-denetim)). Paket güncellemeleri haftada bir PR olarak gelir. Tarayıcı
+testleri eksiktir.
 
-- **Adımlar:**
-  1. A1'den sonra ayrı iş olarak tarayıcı testleri, yalnız `main`e giden isteklerde.
-  2. `.github/dependabot.yml`: güncelleme isteği, haftada bir ve gruplu.
-- **Boy:** küçük. **Bitti:** paket güncellemesi PR olarak geliyor ve denetimden geçiyor.
+- **Adımlar:** A1'den sonra ayrı iş olarak tarayıcı testleri, yalnız `main`e giden isteklerde.
+- **Boy:** küçük. **Bitti:** görünümü bozan bir PR kırmızı oluyor.
 
 ### A4 Yayının güvenlik başlıkları
 
@@ -54,7 +53,7 @@ kuralı ve önbellek süresi yoktur.
 
 - **Adımlar:**
   1. `Content-Security-Policy`yi derlemede `<meta http-equiv>` ile yaz: `index.html` içindeki tema betiği için hash;
-     `connect-src` ve `img-src` yalnız dört dış servise açık.
+     `connect-src` ve `img-src` yalnız dört dış servise, `worker-src` yalnız uygulamanın kendisine açık.
   2. Zod şemaları hızlandırmak için kod üretmeyi dener, kural bunu engelleyip konsola yazar: `z.config({ jitless: true })`.
   3. Kartvizit indirme, PDF okuma, satranç ve kedi resmi kural açıkken gerçek tarayıcıda denenir.
 - **Seçim:** `<meta>` yazmak barındırmayı değiştirmez ama `frame-ancestors` orada geçersizdir. Cloudflare Pages ve Netlify
@@ -62,53 +61,18 @@ kuralı ve önbellek süresi yoktur.
 - **Boy:** küçük. **Bitti:** konsolda CSP hatası yok, dört özellik de çalışıyor.
 - **Dikkat:** Kayıtlar adrese bağlıdır. Alan adı değişirse eski kayıtlar yeni adreste görünmez; önce yedek alınır.
 
-### A5 Dış servislerle canlı deneme
-
-Hava durumu, GitHub, kedi resmi ve şaka yazılırken servislere ulaşılamadı; istekler belgelerine göre kuruldu ve
-sahte yanıtlarla sınandı.
-
-- **Adımlar:**
-  1. Ayarlar › Dış veri'den dördünü tek tek aç, ağ sekmesinde yalnız yazan bilginin gittiğine bak.
-  2. Hava: yer ara, sayfayı yenile, sonra ağı kes; son değer saatiyle kalmalı.
-  3. GitHub: olan ve olmayan bir ad; saatlik 60 isteklik sınır dolunca çıkan yazı.
-  4. Yanıtın biçimi değişmişse ekranda "beklenmeyen bir yanıt" yazar; şema düzeltilir, sahte yanıt da güncellenir.
-- **Boy:** küçük. **Bitti:** dördü de gerçek yanıtla çalıştı.
-
 ## B. Kayıtların güvenliği
-
-### B1 Ağ olmadan açılış ve kurulum
-
-Kayıtlar cihazda durur ama uygulamanın kodu ağdan gelir; ağ yoksa açılmaz.
-
-- **Adımlar:**
-  1. `vite-plugin-pwa` (2.0.0): bildirim dosyası, simgeler, derleme çıktısının ön belleğe alınması.
-  2. PDF okuyucu gibi büyük parçalar ilk kullanımda önbelleğe girer, kurulumda değil.
-  3. Yeni sürüm hazır olunca "Yenile" düğmeli bildirim; odak sürerken ya da form açıkken kendiliğinden yenilenmez.
-  4. Kısayollar: "Görev ekle", "Odağı başlat".
-- **Seçim:** Serwist (9.6.0) service worker'ı kendin yazdırır, daha esnektir. Bu ihtiyaçta hazır eklenti yeter.
-- **Boy:** orta. **Bitti:** uçak kipinde açılıyor, kayıt eklenip yenilenince duruyor.
-
-### B2 Yeni sürümde açık kalmış sekme
-
-Sekme eski sürümdeyken yeni sürüm yayınlanırsa, açılmamış bir sayfanın kodu bulunamaz. Bugün hata ekranı yenilemeyi önerir.
-
-- **Adımlar:**
-  1. Vite'ın `vite:preloadError` olayını dinle, kaydedilmemiş form yoksa bir kez yenile.
-  2. Sonsuz yenilemeye karşı `sessionStorage` işareti.
-  3. B1 yapılırsa eski dosyalar önbellekte kaldığı için sorun büyük ölçüde biter; önce B1.
-- **Boy:** küçük. **Bitti:** testte bir parça silinip gezinince sayfa kendiliğinden toparlanıyor.
 
 ### B3 Kendiliğinden ve şifreli yedek
 
-Yedek bugün elle alınır, şifresizdir; tema ve renk içine girmez.
+Yedek bugün elle alınır, iki haftayı geçince Bugün hatırlatır. Dosya şifresizdir; tema ve renk içine girmez.
 
 - **Adımlar:**
-  1. Son yedeğin tarihini sakla; iki haftayı geçince Bugün'de tek satır hatırlatma.
-  2. Yedek biçimine `version: 2` ve `preferences`; eski dosyalar okunmaya devam eder.
-  3. İsteğe bağlı parola: PBKDF2 ile anahtar, AES-GCM ile şifre. Parola unutulursa dosyanın açılamayacağı açıkça yazılır.
-  4. Chrome ve Edge'de seçilen klasöre haftalık yazma (File System Access API); öbür tarayıcılarda indirme sürer.
+  1. Yedek biçimine `version: 2` ve `preferences`; eski dosyalar okunmaya devam eder.
+  2. İsteğe bağlı parola: PBKDF2 ile anahtar, AES-GCM ile şifre. Parola unutulursa dosyanın açılamayacağı açıkça yazılır.
+  3. Chrome ve Edge'de seçilen klasöre haftalık yazma (File System Access API); öbür tarayıcılarda indirme sürer.
 - **Seçim:** Bulut klasörüne yazmak eşitlemeye en ucuz yaklaşımdır: klasörü OneDrive ya da Google Drive taşır.
-- **Boy:** ilk iki adım küçük, tamamı orta. **Bitti:** yanlış parola, bozuk dosya ve eski biçim ayrı ayrı anlatılıyor.
+- **Boy:** ilk adım küçük, tamamı orta. **Bitti:** yanlış parola, bozuk dosya ve eski biçim ayrı ayrı anlatılıyor.
 
 ### B4 Cihazlar arası eşitleme
 

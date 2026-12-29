@@ -17,22 +17,24 @@ Adresler: `/ozet`, `/ayarlar`, `/yardim`.
 
 ## Dosyalar
 
-| Dosya                                                                                                                                  | İşi                                                        |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [summary.ts](../../src/features/summary/summary.ts)                                                                                    | Dönem, karşılaştırma ve dağılım hesapları; `loadSummary`   |
-| [summary-page.tsx](../../src/features/summary/summary-page.tsx)                                                                        | Dört sayı ve altı grafik                                   |
-| [columns.tsx](../../src/ui/charts/columns.tsx), [bars.tsx](../../src/ui/charts/bars.tsx)                                               | Ortak sütun ve çubuk grafik                                |
-| [settings-page.tsx](../../src/features/settings/settings-page.tsx)                                                                     | Görünüm, yedek, tarayıcıdaki yer, örnekler, silme          |
-| [services.ts](../../src/db/services.ts)                                                                                                | Dış servislerin açıklaması, izni ve önbelleği              |
-| [storage.ts](../../src/features/settings/storage.ts)                                                                                   | Kullanılan yer ve kalıcı depolama izni                     |
-| [sample-actions.ts](../../src/features/settings/sample-actions.ts), [sample-banner.tsx](../../src/features/settings/sample-banner.tsx) | Örnek ekleme ve silme, sayfa üstündeki şerit               |
-| [preferences.ts](../../src/lib/preferences.ts)                                                                                         | Tema ve renk                                               |
-| [backup.ts](../../src/db/backup.ts)                                                                                                    | Yedeğin yazılması, denetlenmesi, yüklenmesi                |
-| [help-page.tsx](../../src/features/help/help-page.tsx)                                                                                 | Sık sorulanlar ve proje listesi                            |
-| [catalog.json](../../src/features/help/catalog.json), [catalog.ts](../../src/features/help/catalog.ts)                                 | 100 projelik liste ve okuyucusu                            |
-| [write-list.mjs](../../scripts/write-list.mjs)                                                                                         | Listeden [PROJE-LISTESI.md](../../PROJE-LISTESI.md) üretir |
+| Dosya                                                                                                                                    | İşi                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [summary.ts](../../src/features/summary/summary.ts)                                                                                      | Dönem, karşılaştırma ve dağılım hesapları; `loadSummary`   |
+| [summary-page.tsx](../../src/features/summary/summary-page.tsx)                                                                          | Dört sayı ve altı grafik                                   |
+| [columns.tsx](../../src/ui/charts/columns.tsx), [bars.tsx](../../src/ui/charts/bars.tsx)                                                 | Ortak sütun ve çubuk grafik                                |
+| [settings-page.tsx](../../src/features/settings/settings-page.tsx)                                                                       | Görünüm, yedek, tarayıcıdaki yer, örnekler, silme          |
+| [services.ts](../../src/db/services.ts)                                                                                                  | Dış servislerin açıklaması, izni ve önbelleği              |
+| [storage.ts](../../src/features/settings/storage.ts)                                                                                     | Kullanılan yer ve kalıcı depolama izni                     |
+| [sample-actions.ts](../../src/features/settings/sample-actions.ts), [sample-banner.tsx](../../src/features/settings/sample-banner.tsx)   | Örnek ekleme ve silme, sayfa üstündeki şerit               |
+| [backup-reminder.ts](../../src/features/settings/backup-reminder.ts), [backup-banner.tsx](../../src/features/settings/backup-banner.tsx) | Yedeği indirme, hatırlatma hesabı ve Bugün'deki şerit      |
+| [preferences.ts](../../src/lib/preferences.ts)                                                                                           | Tema, renk ve son yedeğin günü                             |
+| [backup.ts](../../src/db/backup.ts)                                                                                                      | Yedeğin yazılması, denetlenmesi, yüklenmesi                |
+| [help-page.tsx](../../src/features/help/help-page.tsx)                                                                                   | Sık sorulanlar ve proje listesi                            |
+| [catalog.json](../../src/features/help/catalog.json), [catalog.ts](../../src/features/help/catalog.ts)                                   | 100 projelik liste ve okuyucusu                            |
+| [write-list.mjs](../../scripts/write-list.mjs)                                                                                           | Listeden [PROJE-LISTESI.md](../../PROJE-LISTESI.md) üretir |
 
-Testler: [summary.test.ts](../../src/features/summary/summary.test.ts) ve
+Testler: [summary.test.ts](../../src/features/summary/summary.test.ts),
+[backup-reminder.test.ts](../../src/features/settings/backup-reminder.test.ts) ve
 [settings.test.tsx](../../src/test/flows/settings.test.tsx) (Ayarlar ile Yardım).
 
 ## Veri akışı
@@ -42,7 +44,7 @@ Testler: [summary.test.ts](../../src/features/summary/summary.test.ts) ve
 sorguyla izler. Sorgu, seçilen dönemin yanında ondan önceki dönemi de okur. Para kayıtları ise en az altı
 ay geriye gider, çünkü aylık grafik dönemden bağımsızdır.
 
-Tema ve renk IndexedDB'de değil `localStorage`dadır (`ajanda:tercihler`).
+Tema, renk ve son yedeğin günü IndexedDB'de değil `localStorage`dadır (`ajanda:tercihler`).
 [index.html](../../index.html) içindeki kısa betik bunları ilk boyamadan önce uygular, sayfa bir an yanlış
 renkte görünmez.
 
@@ -96,6 +98,11 @@ const restore = async (backup: Backup) => {
 };
 ```
 
+**Yedek hatırlatması.** Son yedeğin, hiç alınmadıysa ilk kaydın üstünden iki hafta geçince Bugün'ün üstünde bir şerit çıkar;
+dosya oradan da iner. "Haftaya hatırlat" yedi gün susturur. İlk kaydın günü ayrıca saklanmaz, kayıtlardan okunur
+(`firstOwnDay`): bugüne kadar hiç yedek almamış biri de hatırlatmayı hemen görür. Örnekler sayılmaz. Şerit yalnız Bugün'dedir;
+her sayfada duran uyarı bir süre sonra görülmez olur. Yüklenen yedek de son yedek sayılır.
+
 **Tarayıcıdaki yer.** Kullanılan alan yazılır. Tarayıcı kalıcı depolamaya söz vermediyse izin isteme düğmesi
 çıkar; kararı tarayıcı verir. Tarayıcıda bu özellik yoksa bölüm hiç görünmez.
 
@@ -135,6 +142,8 @@ yerde de listeden hesaplanır, elle yazılmaz.
 
 ## Bilinen sınırlar
 
+- Hatırlatma dosyanın gerçekten kaydedildiğini bilemez, indirme düğmesine basılmasını yedek sayar. Yalnız tarihsiz görevi ya
+  da tarifi olan ajandada çıkmaz: ne zamandır durdukları yazılı değildir.
 - Yedek dosyası şifresizdir; notlar, CV ve fotoğraf içinde açık durur. Tema ve renk yedeğe girmez.
 - Yedek yüklemenin ve “Hepsini sil”in geri alması bütün veritabanını eski hâline döndürür; bildirim
   ekrandayken eklenen kayıt da gider. Örnekleri silmenin geri alması yalnız örnekleri geri yazar.

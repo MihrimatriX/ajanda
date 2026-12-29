@@ -12,7 +12,7 @@ Kayıtlar IndexedDB'dedir ([veri-modeli.md](veri-modeli.md)), görünümün kura
 | [src/ui](../src/ui)             | Kayıt bilmeyen bileşenler: düğme, pencere, alan, liste, grafik, bildirim   | `lib`                   |
 | [src/db](../src/db)             | Şemalar, bağlantı, yedek, örnek kayıtlar                                   | `lib`                   |
 | [src/features](../src/features) | Bölümler: sayfa, kendi bileşenleri, sorguları ve yazma işlevleri           | `db`, `ui`, `lib`       |
-| [src/app](../src/app)           | Kabuk, adres tablosu, hata ekranı, hızlı ekleme                            | `features`, `ui`, `lib` |
+| [src/app](../src/app)           | Kabuk, adres tablosu, hata ekranı, hızlı ekleme, ağsız açılış              | `features`, `ui`, `lib` |
 
 - Bölüm başka bir bölümün işlevini doğrudan içe aktarabilir; Özet harcamaları, Bugün odak sürelerini
   böyle alır. İki klasörün kendi sayfası yoktur, öbürleri kullanır: `ink` ortak çizim (Defter, Kariyer), `outside`
@@ -179,13 +179,13 @@ iki tanedir: her tuş bir yazmadır, başka sekmede yapılan değişiklik açık
 ## Bildirim ve geri alma
 
 [toast.ts](../src/ui/toast.ts) modül düzeyinde tek bir bildirim tutar; veri işlevleri bileşen olmadan
-çağırabilir. Bildirim 4, "Geri al" taşıyorsa 10 saniye durur. Yenisi eskisinin yerine geçer ve onun geri
+çağırabilir. Bildirim 4, düğme taşıyorsa ("Geri al", yeni sürümde "Yenile") 10 saniye durur. Yenisi eskisinin yerine geçer ve onun geri
 alma hakkı da biter. Alternatif, bildirim yığınıdır; tek satır daha sakindir, ama arka arkaya iki silmede
 yalnız sonuncusu geri alınır.
 
 ## Tercihler, tema ve renk
 
-[preferences.ts](../src/lib/preferences.ts) temayı, rengi ve oyun sesini `localStorage`da tutar. IndexedDB eşzamanlı
+[preferences.ts](../src/lib/preferences.ts) temayı, rengi, oyun sesini ve son yedeğin gününü `localStorage`da tutar. IndexedDB eşzamanlı
 okunamadığı için orada dursaydı sayfa bir an yanlış renkte görünürdü. Anahtarın adı ve alanları
 `index.html`deki betikte bir kez daha yazılıdır, ikisi birlikte değişmelidir. Belgeye yalnız
 `data-theme` ile, tek renk seçilmişse `--one` ve `--one-deep` yazılır; öbür renkleri `tokens.css` türetir. Bölümün
@@ -218,6 +218,34 @@ uygulama kodu değişince tarayıcı bunları yeniden indirmez:
 pdf.js, Markdown okuma görünümü, Markdown'dan HTML'e çeviri ve örnek kayıtlar `import()` ile, yalnız
 istenince iner; bunları hiç kullanmayan biri kodlarını da indirmez.
 
+## Ağ olmadan açılış
+
+Uygulama bir kez açıldıktan sonra bağlantı yokken de açılır. Bunu bir service worker yapar:
+
+| Dosya                                                  | İşi                                                                               |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| [service-worker.js](../src/app/service-worker.js)      | Dosyaları saklar, bağlantı yokken onları verir. Derlemede `sw.js` olur            |
+| [offline-plugin.ts](../scripts/offline-plugin.ts)      | Derlemenin sonunda dosya listesini çıkarıp `sw.js`ye koyar; liste elle tutulmaz   |
+| [offline.ts](../src/app/offline.ts)                    | Sayfa tarafı: kaydeder, saatte en çok bir yeni sürüm sorar, varsa "Yenile" önerir |
+| [manifest.webmanifest](../public/manifest.webmanifest) | Telefona ve bilgisayara kurulunca adı, simgesi, rengi ve kısayolları              |
+
+- **Sayfa önce ağdan istenir**, üç saniyede gelmezse saklanan açılır. Yaygın yol tersidir (önce saklanan); daha hızlı açılır
+  ama yayınlanan sürüm ancak ikinci açılışta görünür. Burada yenilemek yeni sürüm için yeter.
+- **Kod önce saklanandan gelir.** `assets/` adları içeriğin özetini taşır, aynı ad aynı içeriktir. Yeni sürüm yalnız değişen
+  dosyaları indirir.
+- **Bir önceki sürüm de saklanır.** Açık kalmış sekme, sunucudan kalkmış bir sayfanın kodunu oradan bulur. İki sürüm geride
+  kalmış sekmede hata ekranı yenilemeyi önerir.
+- **Kurulumda inmeyenler:** PDF okuyucu (1,7 MB) ve Vietnamca harfler. İlk kullanımda iner, sonra ağsız da açılır.
+- **Geliştirirken çalışmaz** (`npm run dev`), önizleme derlemesinde de yoktur. `npm run preview` ile denenir.
+- **Kayıtlar buradan geçmez**, IndexedDB'dedir. Dış servislerin istekleri de geçmez.
+
+Alternatif `vite-plugin-pwa`dır: aynı işi ayarla yapar. Workbox'la birlikte eski Babel ve Rollup'ı da içeren yüzlerce paket
+getirdiği için kullanılmadı. Eksisi, saklama kurallarının burada elle yazılı olmasıdır;
+[offline.test.ts](../src/app/offline.test.ts) onları sahte ağla sınar.
+
+Simgeler `public/favicon.svg`den çizilmiştir; o değişirse dört PNG de yeniden üretilir. `simge-dolu-512.png` köşesizdir:
+telefon onu kendi biçiminde keser, çizim bu yüzden ortadaki güvenli alandadır.
+
 ## Yayın
 
 `main`e her gönderimde [pages.yml](../.github/workflows/pages.yml) `npm run build:pages` çalıştırır ve çıkan
@@ -231,6 +259,7 @@ istenince iner; bunları hiç kullanmayan biri kodlarını da indirmez.
 
 - **Yenileme:** Pages'te "bulunamayan adres `index.html`e gider" kuralı yoktur. `/ajanda/uygulama/para` yenilenince
   `404.html` gelir, uygulama açılır ve adrese kendisi bakar. Bedeli, yanıtın 404 koduyla gelmesidir; ekranda fark etmez.
+  Service worker kurulduktan sonra bu yola hiç girilmez.
 - **Kayıtlar:** Tarayıcı depolamayı alan adına göre ayırır, yola göre değil. Aynı `github.io` alan adındaki öbür projeler
   aynı depoyu görür; adlar (`ajanda`, `ajanda:tercihler`) çakışmaz ama "site verilerini temizle" hepsini birden siler.
 - **Testler** bu iş akışında değil, [denetim.yml](../.github/workflows/denetim.yml)'de çalışır. `main`e yalnız
@@ -246,17 +275,17 @@ ve kayıtların nerede durduğunu anlatsın diye ayrıldı.
 
 - **Adresler:** [nginx.conf](../docker/nginx.conf) olmayan yolu `index.html`e gönderir, yenileme 200 döner. `assets/`
   altında olmayan dosya ise 404'tür; yoksa eski sekme, kod yerine HTML alırdı.
-- **Önbellek:** `assets/` bir yıl, `index.html` her açılışta sorulur.
-- **`.mjs`:** nginx bu uzantıyı tanımaz; türü elle yazılmazsa tarayıcı pdf.js'in Worker'ını çalıştırmaz.
+- **Önbellek:** `assets/` bir yıl, `index.html` ve `sw.js` her açılışta sorulur.
+- **`.mjs` ve `.webmanifest`:** nginx bu uzantıları tanımaz; türü elle yazılmazsa tarayıcı pdf.js'in Worker'ını çalıştırmaz.
 - **Kısıtlar:** Kapı yalnız bu bilgisayara açıktır. Kapsayıcı kök kullanıcı olmadan, salt okunur dosya sistemiyle çalışır.
 - **Telefondan açmak:** `compose.yaml`da `127.0.0.1:` silinir. `http://` ile pano ve kamera gibi yetenekler kapalı kalır.
 
 ## Bilinen sınırlar
 
-- Dış servislerin hiçbiri canlı denenmedi; testler sahte yanıtladır.
-- Service worker yoktur. Kayıtlar cihazda dursa da uygulama ağ olmadan açılmaz.
+- Dış servisler 29 Aralık 2026'da yayındaki uygulamadan bir kez denendi, dördü de yanıt verdi. Testler sahte yanıtladır;
+  servis biçimini değiştirirse test değil ekrandaki "beklenmeyen bir yanıt" haber verir.
 - İlk açılışta sayfanın kodu inene kadar yalnız bölümün rengindeki zemin görünür.
-- Yeni sürüm yayınlanınca açık kalmış sekme eski parçayı bulamayabilir; hata ekranı yenilemeyi önerir.
+- Ağsız açılış `https` ya da `localhost` ister; `http://` ile telefondan açılan adreste çalışmaz.
 - Bölümler birbirinin iç dosyalarına ulaşabilir, dışa açık bir `index.ts` sınırı yoktur.
 
 ## Yeni bir sayfa eklemek
