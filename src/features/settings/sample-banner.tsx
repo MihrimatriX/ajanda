@@ -4,7 +4,7 @@ import { useContentState } from '@/db/sample-state';
 import { useToday } from '@/lib/time';
 import { Button } from '@/ui/button';
 import { addSample, removeSample } from './sample-actions';
-import styles from './sample-banner.module.css';
+import styles from './banner.module.css';
 
 /** İlk açılışta örnek teklif eder; örnekler duruyorken bunu söyler, gerçek kayıt sanılmasın. */
 export function SampleBanner() {
@@ -15,9 +15,11 @@ export function SampleBanner() {
     return (
       <aside aria-label="Örnek kayıtlar" className={styles.banner}>
         <p className="small">Gördüklerin örnek kayıtlar.</p>
-        <Button size="s" variant="quiet" onClick={removeSample}>
-          Örnekleri sil, boş başla
-        </Button>
+        <div className={styles.actions}>
+          <Button size="s" variant="quiet" onClick={removeSample}>
+            Örnekleri sil, boş başla
+          </Button>
+        </div>
       </aside>
     );
   }

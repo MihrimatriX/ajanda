@@ -1,5 +1,5 @@
 /**
- * Cihaz tercihleri: tema, renk, oyun sesi. Bunlar localStorage'da durur, kayıtlar IndexedDB'de.
+ * Cihaz tercihleri: tema, renk, oyun sesi, son yedeğin günü. Bunlar localStorage'da durur, kayıtlar IndexedDB'de.
  * Neden: görünüm ilk boyamadan önce, eşzamanlı okunmalı; yoksa sayfa bir an yanlış renkte görünür.
  *
  * Tema ve rengi, aynı anahtar ve alan adlarıyla index.html'deki betik de okur; birini değiştiren öbürünü de
@@ -11,8 +11,10 @@
 import { useSyncExternalStore } from 'react';
 import { z } from 'zod';
 import { readableOn } from './color';
+import { isDayKey } from './dates';
 
 const hex = z.string().regex(/^#[\da-f]{6}$/i);
+const day = z.string().refine(isDayKey).nullable();
 
 // `catch`: bozuk ya da eski bir değer yalnız kendi alanını ilk hâline döndürür, öbürü kalır.
 const schema = z.object({
@@ -21,6 +23,11 @@ const schema = z.object({
   color: z.object({ vivid: hex, deep: hex }).nullable().catch(null),
   /** Mola'daki oyunların sesi; davul, piyano ve odak zili buna bakmaz. */
   sound: z.boolean().catch(true),
+  /**
+   * Son yedeğin günü ve hatırlatmaya “Sonra” denen gün. Kayıtlarla durmaz: yedek yüklenince ya da
+   * hepsi silinince bu cihazda ne zaman yedek alındığı değişmez.
+   */
+  backup: z.object({ last: day, snoozed: day }).catch({ last: null, snoozed: null }),
 });
 
 export type Preferences = z.infer<typeof schema>;

@@ -15,17 +15,17 @@ export function Toaster() {
         // Yeni `key`, aynı metin arka arkaya gelse de kutuyu yeniden kurar; geldiği görülsün.
         <div key={item.id} className={styles.toast}>
           <span>{item.message}</span>
-          {item.undo && (
+          {item.action && (
             <Button
               size="s"
               variant="quiet"
-              icon="undo"
+              icon={item.action.icon}
               onClick={() => {
-                void item.undo?.();
+                void item.action?.run();
                 dismissToast();
               }}
             >
-              Geri al
+              {item.action.label}
             </Button>
           )}
         </div>
